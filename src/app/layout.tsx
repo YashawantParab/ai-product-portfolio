@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const SITE_URL = "https://yashawantparab.dev";
-const TITLE = "Yashawant Parab | AI Product Manager Portfolio";
+const TITLE = "Yashawant Parab | Senior Product Manager · AI Strategy & Execution";
 const DESCRIPTION =
-  "Senior Product Manager portfolio showcasing AI-enabled decision systems across AdTech, energy regulation, home connectivity, and OTT/SmartTV platforms.";
+  "Senior Product Manager translating complex domains into AI-enabled product strategy, workflows, and measurable execution — across energy, AdTech, telecom, and media platforms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,14 +33,14 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: [
-    "AI Product Manager",
     "Senior Product Manager",
-    "Product Manager Berlin",
+    "AI Strategy",
     "AI Product Strategy",
-    "RAG",
-    "Agentic Workflows",
-    "AdTech Product Manager",
+    "Product Manager Berlin",
+    "HEMS Product Manager",
+    "VPP Product Manager",
     "Energy Product Manager",
+    "AdTech Product Strategy",
     "Telecom Product Manager",
     "OTT Product Manager",
   ],
@@ -61,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-navy text-slate-50">
         <Navbar />

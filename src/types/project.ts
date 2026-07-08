@@ -55,10 +55,16 @@ export interface RoadmapPhase {
   items: string[];
 }
 
-export interface TalkingPoints {
-  problem: string;
-  decision: string;
-  impact: string;
+export interface MvpScope {
+  included: string[];
+  excluded: string[];
+}
+
+export interface ProductTakeaway {
+  judgment: string;
+  tradeoff: string;
+  businessRelevance: string;
+  complexity: string;
 }
 
 export interface Project {
@@ -71,20 +77,37 @@ export interface Project {
   businessProblem: string;
   outcome: string;
   accent: "ai" | "value" | "risk" | "danger";
-  liveDemoUrl: string;
-  githubUrl: string;
 
+  /** One-line positioning shown in the case study hero. */
   positioning: string;
-  executiveSummary: string;
-  problemLong: string;
+  /** Section 1 — Strategic context: why this domain problem matters commercially. */
+  strategicContext: string;
+  /** Section 2 — Product challenge: what makes the problem hard from a PM perspective. */
+  productChallenge: string;
+  /** Section 3 — Target users and stakeholders. */
   targetUsers: Persona[];
+  /** Section 4 — Product strategy: the product bet being made. */
+  productStrategy: string;
+  /** Section 5 — Workflow design. */
   workflow: WorkflowStep[];
+  /** Section 6 — AI strategy: where AI is used. */
   aiSystem: AiSystemPrinciple[];
+  /** Section 6 — AI strategy: where AI is deliberately not used. */
+  aiNotUsed: string;
+  /** Section 7 — System architecture, framed from a product leader's perspective. */
+  architectureFraming: string;
   architecture: ArchitectureLayer[];
+  /** Section 8 — Key product decisions. */
   decisions: DecisionCardData[];
+  /** Section 9 — MVP scope: included vs. intentionally excluded. */
+  mvpScope: MvpScope;
+  /** Section 10 — Product measurement model. */
+  metricsFramingLabel: string;
   metrics: MetricData[];
   riskDistribution: RiskSlice[];
   modules: ProductModule[];
+  /** Section 11 — Roadmap. */
   roadmap: RoadmapPhase[];
-  talkingPoints: TalkingPoints;
+  /** Section 12 — Product leadership takeaway. */
+  productTakeaway: ProductTakeaway;
 }

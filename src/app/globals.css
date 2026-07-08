@@ -7,13 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-space-grotesk);
 
-  /* Portfolio brand palette */
+  /* Portfolio brand palette — executive enterprise product, navy/slate dominant */
   --color-navy: #0b1220;
   --color-navy-deep: #070c17;
+  --color-navy-blue: #172554;
   --color-slate-section: #1e293b;
   --color-surface: #f8fafc;
   --color-ink: #111827;
@@ -139,6 +140,12 @@
   }
   html {
     @apply font-sans scroll-smooth;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
   }
 }
 

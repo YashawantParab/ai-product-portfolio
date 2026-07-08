@@ -1,45 +1,13 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/section-header";
 import { CTASection } from "@/components/cta-section";
-import {
-  Cpu,
-  Zap,
-  Users,
-  Code2,
-} from "lucide-react";
+import { CareerTrackRecord } from "@/components/career-track-record";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Professional profile of Yashawant Parab, Senior Product Manager based in Berlin, focused on AI-enabled products for complex operational and regulated domains.",
 };
-
-const DOMAIN_EXPERIENCE = [
-  {
-    icon: Zap,
-    title: "Energy, HEMS & VPP",
-    description:
-      "Product work spanning home energy management systems and virtual power plant participation, where regulation, hardware constraints, and customer experience intersect directly.",
-  },
-  {
-    icon: Cpu,
-    title: "AI, RAG & agentic workflows",
-    description:
-      "Design and hands-on prototyping of retrieval-augmented and agentic systems for decisioning, always paired with confidence scoring, audit trails, and human review where accountability matters.",
-  },
-  {
-    icon: Users,
-    title: "Cross-functional execution",
-    description:
-      "Works directly with engineering, business, operations, compliance, and leadership stakeholders to move a product from problem framing to a shipped, adopted system.",
-  },
-  {
-    icon: Code2,
-    title: "Technical depth",
-    description:
-      "Hands-on with Python, FastAPI, Next.js, Postgres, pgvector, Docker, and cloud deployment — enough to prototype, review architecture, and hold a credible technical conversation with engineering.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -87,23 +55,8 @@ export default function AboutPage() {
             eyebrow="Background"
             title="Where this experience comes from"
           />
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {DOMAIN_EXPERIENCE.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-slate-section/60 p-6"
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-cyan-400/10">
-                  <item.icon className="size-5 text-cyan-400" />
-                </div>
-                <p className="mt-4 text-base font-semibold text-white">
-                  {item.title}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+          <div className="mt-10">
+            <CareerTrackRecord />
           </div>
         </div>
       </section>

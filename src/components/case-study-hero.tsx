@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TagPill } from "@/components/tag-pill";
-import { GithubIcon } from "@/components/icons";
 import type { Project } from "@/types/project";
 import { accentText } from "@/lib/accent";
 
@@ -44,18 +43,16 @@ export function CaseStudyHero({ project }: { project: Project }) {
           <Button
             variant="outline"
             className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
-            render={<a href={project.liveDemoUrl} />}
+            render={
+              <a
+                href={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
+                  `Code walkthrough request — ${project.title}`,
+                )}`}
+              />
+            }
           >
-            <ExternalLink className="size-4" />
-            Live demo
-          </Button>
-          <Button
-            variant="outline"
-            className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
-            render={<a href={project.githubUrl} />}
-          >
-            <GithubIcon className="size-4" />
-            GitHub
+            <Mail className="size-4" />
+            Request Code Walkthrough
           </Button>
           <Button
             variant="ghost"
@@ -66,6 +63,9 @@ export function CaseStudyHero({ project }: { project: Project }) {
             All case studies
           </Button>
         </div>
+        <p className="mt-3 text-xs text-slate-500">
+          Repository is private. Happy to walk through the code directly.
+        </p>
       </div>
     </section>
   );

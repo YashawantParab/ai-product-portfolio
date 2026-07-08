@@ -46,7 +46,7 @@ export function ImpactBarChart({ metrics }: { metrics: MetricData[] }) {
   return (
     <div className="h-72 w-full rounded-2xl border border-white/10 bg-slate-section/50 p-4 sm:p-6">
       <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        MVP impact model &mdash; simulated
+        Target impact model
       </p>
       <ResponsiveContainer width="100%" height="85%">
         <BarChart data={data} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>

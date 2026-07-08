@@ -13,20 +13,20 @@ const CONTACT_CHANNELS = [
   {
     icon: LinkedinIcon,
     label: "LinkedIn",
-    value: "linkedin.com/in/yashawantparab",
-    href: "#",
+    value: "linkedin.com/in/yashawant-parab-352199102",
+    href: "https://www.linkedin.com/in/yashawant-parab-352199102/",
   },
   {
     icon: GithubIcon,
     label: "GitHub",
-    value: "github.com/yashawantparab",
-    href: "#",
+    value: "github.com/YashawantParab",
+    href: "https://github.com/YashawantParab",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "hello@yashawantparab.dev",
-    href: "mailto:hello@yashawantparab.dev",
+    value: "yashawant.parab07@gmail.com",
+    href: "mailto:yashawant.parab07@gmail.com",
   },
 ];
 
@@ -45,6 +45,8 @@ export default function ContactPage() {
             <a
               key={channel.label}
               href={channel.href}
+              target={channel.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={channel.href.startsWith("mailto:") ? undefined : "noreferrer"}
               className="flex items-center gap-4 rounded-xl border border-white/10 bg-slate-section/60 p-5 transition-colors hover:border-white/20"
             >
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cyan-400/10">

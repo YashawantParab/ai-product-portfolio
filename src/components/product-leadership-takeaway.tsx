@@ -1,33 +1,40 @@
-import { MessageSquareText, Lightbulb, TrendingUp } from "lucide-react";
-import type { TalkingPoints } from "@/types/project";
+import { Lightbulb, Scale, TrendingUp, Users } from "lucide-react";
+import type { ProductTakeaway } from "@/types/project";
 
-export function InterviewTalkingPoints({ points }: { points: TalkingPoints }) {
+export function ProductLeadershipTakeaway({ takeaway }: { takeaway: ProductTakeaway }) {
   const items = [
     {
-      icon: MessageSquareText,
-      label: "Product problem",
-      text: points.problem,
+      icon: Lightbulb,
+      label: "Product judgment",
+      text: takeaway.judgment,
       accent: "text-cyan-400",
       bg: "bg-cyan-400/10",
     },
     {
-      icon: Lightbulb,
-      label: "AI / product decision",
-      text: points.decision,
+      icon: Scale,
+      label: "Tradeoff accepted",
+      text: takeaway.tradeoff,
       accent: "text-amber-500",
       bg: "bg-amber-500/10",
     },
     {
       icon: TrendingUp,
-      label: "Business impact",
-      text: points.impact,
+      label: "Business relevance",
+      text: takeaway.businessRelevance,
       accent: "text-emerald-500",
       bg: "bg-emerald-500/10",
+    },
+    {
+      icon: Users,
+      label: "Stakeholder complexity",
+      text: takeaway.complexity,
+      accent: "text-violet-400",
+      bg: "bg-violet-400/10",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {items.map((item) => (
         <div
           key={item.label}

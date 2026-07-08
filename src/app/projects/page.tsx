@@ -32,10 +32,10 @@ export default function ProjectsPage() {
       <CTASection
         title="Read the case study behind any of these systems."
         description="Every case study covers the problem, target users, product workflow, AI/system design, architecture, key decisions, and impact model."
-        primaryLabel="Download Resume"
+        primaryLabel="View Resume"
         primaryHref="/resume"
         secondaryLabel="Connect on LinkedIn"
-        secondaryHref="/contact"
+        secondaryHref="https://www.linkedin.com/in/yashawant-parab-352199102/"
       />
     </>
   );

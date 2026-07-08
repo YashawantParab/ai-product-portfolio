@@ -25,21 +25,25 @@ export function Footer() {
             </p>
             <div className="mt-4 flex items-center gap-4">
               <a
-                href="#"
+                href="https://www.linkedin.com/in/yashawant-parab-352199102/"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="LinkedIn"
                 className="text-slate-500 transition-colors hover:text-cyan-400"
               >
                 <LinkedinIcon className="size-5" />
               </a>
               <a
-                href="#"
+                href="https://github.com/YashawantParab"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="GitHub"
                 className="text-slate-500 transition-colors hover:text-cyan-400"
               >
                 <GithubIcon className="size-5" />
               </a>
               <a
-                href="mailto:hello@example.com"
+                href="mailto:yashawant.parab07@gmail.com"
                 aria-label="Email"
                 className="text-slate-500 transition-colors hover:text-cyan-400"
               >

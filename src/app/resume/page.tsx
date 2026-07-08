@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/section-header";
 import { CTASection } from "@/components/cta-section";
 import { TagPill } from "@/components/tag-pill";
+import { CareerTrackRecord } from "@/components/career-track-record";
+import { CAREER_DOMAINS } from "@/data/career";
 import { projects } from "@/data/projects";
 import { accentText } from "@/lib/accent";
 
@@ -13,26 +15,6 @@ export const metadata: Metadata = {
   description:
     "Resume overview for Yashawant Parab — Senior Product Manager focused on AI-enabled products across energy, AdTech, telecom, and media platforms.",
 };
-
-const CORE_DOMAINS = [
-  "Energy / HEMS / VPP / BESS",
-  "AdTech / AI Governance",
-  "Telecom / Home Connectivity",
-  "OTT / SmartTV / Media Platforms",
-];
-
-const CORE_SKILLS = [
-  "AI product strategy",
-  "RAG & agentic workflow design",
-  "Technical product architecture",
-  "Regulatory & compliance workflows",
-  "Cross-functional stakeholder alignment",
-  "Roadmap sequencing & delivery execution",
-  "Python & FastAPI",
-  "Next.js & TypeScript",
-  "Postgres & pgvector",
-  "Docker & cloud deployment",
-];
 
 export default function ResumePage() {
   return (
@@ -46,17 +28,19 @@ export default function ResumePage() {
             Yashawant Parab
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Senior Product Manager &middot; AI Product Strategy &middot;
+            Senior Product Manager &middot; AI Strategy &amp; Execution &middot;
             Berlin, Germany
           </p>
           <div className="mt-8">
             <Button
               size="lg"
               className="bg-cyan-400 text-navy hover:bg-cyan-300"
-              render={<a href="/resume.pdf" download />}
+              render={
+                <a href="mailto:yashawant.parab07@gmail.com?subject=Resume%20Request" />
+              }
             >
-              <Download className="size-4" />
-              Download Resume
+              <Mail className="size-4" />
+              Request Resume via Email
             </Button>
           </div>
         </div>
@@ -64,7 +48,16 @@ export default function ResumePage() {
 
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Portfolio builds" title="Selected AI product builds" />
+          <SectionHeader eyebrow="Experience" title="Career track record" />
+          <div className="mt-10">
+            <CareerTrackRecord />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="Case studies" title="Selected AI product case studies" />
           <div className="mt-8 space-y-4">
             {projects.map((project) => (
               <Link
@@ -92,29 +85,15 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className="border-b border-white/10 bg-navy">
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
-            <div>
-              <SectionHeader eyebrow="Focus areas" title="Core domains" />
-              <div className="mt-6 flex flex-wrap gap-2">
-                {CORE_DOMAINS.map((domain) => (
-                  <TagPill key={domain} className="text-sm">
-                    {domain}
-                  </TagPill>
-                ))}
-              </div>
-            </div>
-            <div>
-              <SectionHeader eyebrow="Capabilities" title="Core skills" />
-              <div className="mt-6 flex flex-wrap gap-2">
-                {CORE_SKILLS.map((skill) => (
-                  <TagPill key={skill} className="text-sm">
-                    {skill}
-                  </TagPill>
-                ))}
-              </div>
-            </div>
+          <SectionHeader eyebrow="Focus areas" title="Domains" />
+          <div className="mt-6 flex flex-wrap gap-2">
+            {CAREER_DOMAINS.map((domain) => (
+              <TagPill key={domain} className="text-sm">
+                {domain}
+              </TagPill>
+            ))}
           </div>
         </div>
       </section>
@@ -125,7 +104,7 @@ export default function ResumePage() {
         primaryLabel="Contact"
         primaryHref="/contact"
         secondaryLabel="Connect on LinkedIn"
-        secondaryHref="/contact"
+        secondaryHref="https://www.linkedin.com/in/yashawant-parab-352199102/"
       />
     </>
   );

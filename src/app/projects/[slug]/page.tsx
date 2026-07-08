@@ -7,6 +7,8 @@ import {
   UserCheck,
   FileSearch,
   GitBranch,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
 import { projects, getProjectBySlug } from "@/data/projects";
 import { CaseStudyHero } from "@/components/case-study-hero";
@@ -18,7 +20,7 @@ import { MetricCard } from "@/components/metric-card";
 import { ImpactBarChart, RiskDonutChart } from "@/components/impact-chart";
 import { ProductModuleCard } from "@/components/product-module-card";
 import { RoadmapTimeline } from "@/components/roadmap-timeline";
-import { InterviewTalkingPoints } from "@/components/interview-talking-points";
+import { ProductLeadershipTakeaway } from "@/components/product-leadership-takeaway";
 import { CTASection } from "@/components/cta-section";
 
 const AI_ICONS = [Sparkles, ShieldCheck, Gauge, UserCheck, FileSearch, GitBranch];
@@ -58,22 +60,22 @@ export default async function CaseStudyPage({
     <>
       <CaseStudyHero project={project} />
 
-      {/* Executive summary */}
+      {/* Strategic context */}
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Executive summary" title="Why this matters" />
+          <SectionHeader eyebrow="Strategic context" title="Why this matters" />
           <p className="mt-6 text-lg leading-relaxed text-slate-300">
-            {project.executiveSummary}
+            {project.strategicContext}
           </p>
         </div>
       </section>
 
-      {/* Problem */}
+      {/* Product challenge */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="The problem" title="Business and operational pain" />
+          <SectionHeader eyebrow="The problem" title="Product challenge" />
           <p className="mt-6 text-base leading-relaxed text-slate-300">
-            {project.problemLong}
+            {project.productChallenge}
           </p>
         </div>
       </section>
@@ -100,8 +102,18 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Product workflow */}
+      {/* Product strategy */}
       <section className="border-b border-white/10 bg-navy-deep">
+        <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="Product bet" title="Product strategy" />
+          <p className="mt-6 text-base leading-relaxed text-slate-300">
+            {project.productStrategy}
+          </p>
+        </div>
+      </section>
+
+      {/* Product workflow */}
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="How it works" title="Product workflow" />
           <div className="mt-10">
@@ -110,12 +122,12 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* AI / system design */}
-      <section className="border-b border-white/10 bg-navy">
+      {/* AI strategy */}
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
-            eyebrow="System design"
-            title="AI / system design"
+            eyebrow="AI strategy"
+            title="Where AI is used — and where it isn't"
             description="AI is used to assist judgment, not to replace accountability. Every recommendation is explainable and every high-risk action is reviewable."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -139,13 +151,24 @@ export default async function CaseStudyPage({
               );
             })}
           </div>
+          <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/[0.04] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-500">
+              Where AI is deliberately not used
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              {project.aiNotUsed}
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Architecture */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="System architecture" title="Architecture" />
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300">
+            {project.architectureFraming}
+          </p>
           <div className="mt-10">
             <ArchitectureDiagram layers={project.architecture} />
           </div>
@@ -153,7 +176,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Key product decisions */}
-      <section className="border-b border-white/10 bg-navy">
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Product judgment"
@@ -168,13 +191,58 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
+      {/* MVP scope */}
+      <section className="border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+          <SectionHeader
+            eyebrow="Scope discipline"
+            title="MVP scope"
+            description="What shipped in v1, and what was deliberately left out."
+          />
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="rounded-xl border border-white/10 bg-slate-section/60 p-5">
+              <div className="flex items-center gap-2 text-emerald-500">
+                <CheckCircle2 className="size-4.5" />
+                <p className="text-xs font-semibold uppercase tracking-wide">
+                  Included
+                </p>
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                {project.mvpScope.included.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                    <span className="mt-2 size-1 shrink-0 rounded-full bg-emerald-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-slate-section/60 p-5">
+              <div className="flex items-center gap-2 text-slate-500">
+                <XCircle className="size-4.5" />
+                <p className="text-xs font-semibold uppercase tracking-wide">
+                  Excluded from v1
+                </p>
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                {project.mvpScope.excluded.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-400">
+                    <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Metrics and impact model */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Impact model"
-            title="Metrics and impact model"
-            description="These figures are a simulated MVP impact model built to demonstrate how the system's output would be measured — not results from a live enterprise deployment."
+            title={project.metricsFramingLabel}
+            description="These figures are a target impact model built to show how this system's output would be measured — not results from a live enterprise deployment."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {project.metrics.map((metric, i) => (
@@ -194,7 +262,7 @@ export default async function CaseStudyPage({
           <SectionHeader
             eyebrow="Product surface"
             title="Product modules"
-            description="Portfolio build — module layouts shown here represent the product surface; live screenshots will replace these placeholders."
+            description="Case study build — module layouts shown here represent the intended product surface."
           />
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {project.modules.map((module) => (
@@ -211,33 +279,35 @@ export default async function CaseStudyPage({
       {/* Roadmap */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Roadmap" title="What I would build next" />
+          <SectionHeader eyebrow="Roadmap" title="What comes next" />
           <div className="mt-10">
             <RoadmapTimeline phases={project.roadmap} />
           </div>
         </div>
       </section>
 
-      {/* Interview talking points */}
+      {/* Product leadership takeaway */}
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
-            eyebrow="Interview prep"
-            title="How I would explain this in an interview"
+            eyebrow="Product leadership takeaway"
+            title="What this case study demonstrates"
           />
           <div className="mt-10">
-            <InterviewTalkingPoints points={project.talkingPoints} />
+            <ProductLeadershipTakeaway takeaway={project.productTakeaway} />
           </div>
         </div>
       </section>
 
       <CTASection
         title="See how this pattern applies across other domains."
-        description="Every case study in this portfolio follows the same discipline: real problem, real users, explainable AI, and a measurable impact model."
+        description="Every case study follows the same discipline: real problem, real users, explainable AI, and a measurable impact model."
         primaryLabel="View all case studies"
         primaryHref="/projects"
-        secondaryLabel="Download Resume"
-        secondaryHref="/resume"
+        secondaryLabel="Request Code Walkthrough"
+        secondaryHref={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
+          `Code walkthrough request — ${project.title}`,
+        )}`}
       />
     </>
   );

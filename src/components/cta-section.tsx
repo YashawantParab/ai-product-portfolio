@@ -7,8 +7,8 @@ export function CTASection({
   description,
   primaryLabel = "View Case Studies",
   primaryHref = "/projects",
-  secondaryLabel = "Download Resume",
-  secondaryHref = "/resume",
+  secondaryLabel = "Connect on LinkedIn",
+  secondaryHref = "https://www.linkedin.com/in/yashawant-parab-352199102/",
 }: {
   title: string;
   description?: string;
