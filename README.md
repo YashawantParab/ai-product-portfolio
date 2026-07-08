@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yashawant Parab — AI Product Manager Portfolio
 
-## Getting Started
+A portfolio website positioning Yashawant Parab for Senior / Lead Product
+Manager and AI Product Manager roles across AdTech, energy/regulation,
+telecom/connectivity, and OTT/media platforms. Built as a set of detailed
+product case studies rather than a freelance/developer showcase.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router, static generation)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **shadcn/ui** (Base UI primitives)
+- **Framer Motion** for scroll-in motion
+- **Recharts** for the impact/metric charts
+- **Lucide React** for icons
+
+## Project structure
+
+```
+src/
+  app/
+    page.tsx                 Homepage
+    projects/page.tsx        Projects overview (with domain filters)
+    projects/[slug]/page.tsx Case study template (12-section structure)
+    about/page.tsx
+    resume/page.tsx
+    contact/page.tsx
+  components/                Shared UI (Navbar, ProjectCard, DecisionCard,
+                              ArchitectureDiagram, ImpactChart, etc.)
+  data/projects.ts           All project + case-study content (source of truth)
+  types/project.ts           TypeScript shape for a project/case study
+  lib/accent.ts               Accent-color → Tailwind class mapping
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Updating project / case study content
 
-To learn more about Next.js, take a look at the following resources:
+All copy for the four case studies (AdOps Signal, Regulatory Impact Agent,
+HomeNet Assurance MVP, StreamOS Control Plane) lives in a single file:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/data/projects.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each entry is a `Project` object (shape defined in `src/types/project.ts`)
+covering the hero, executive summary, problem, personas, workflow, AI/system
+design, architecture layers, key decisions, metrics, risk distribution,
+product modules, roadmap, and interview talking points. To add a new case
+study:
 
-## Deploy on Vercel
+1. Add a new `Project` object to the `projects` array in `src/data/projects.ts`.
+2. Add its `domainFilter` to `domainFilters` if it introduces a new domain.
+3. The route `/projects/[slug]` and the `/projects` overview page pick it up
+   automatically — no page code changes needed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Metrics are explicitly labeled as a **simulated MVP impact model** — update
+the numbers, but keep that framing rather than presenting them as real
+production results.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Replacing placeholder links
+
+The following are placeholders and should be replaced with real values:
+
+- `liveDemoUrl` / `githubUrl` in `src/data/projects.ts` (currently `"#"`)
+- LinkedIn, GitHub, and email links in `src/components/footer.tsx` and
+  `src/app/contact/page.tsx`
+- `src/app/resume/page.tsx` links to `/resume.pdf` — add the actual file to
+  `public/resume.pdf`
+- `metadataBase` URL in `src/app/layout.tsx`
+
+## Build & lint
+
+```bash
+npm run lint
+npm run build
+```
+
+## Deploying on Vercel
+
+1. Push this repository to GitHub (or GitLab/Bitbucket).
+2. In Vercel, "Add New Project" → import the repository. Framework preset
+   (Next.js) is detected automatically; no environment variables are
+   required.
+3. Deploy. Every push to the default branch redeploys automatically.
+
+Alternatively, from the CLI:
+
+```bash
+npx vercel
+```

@@ -1,0 +1,91 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import type { Project } from "@/types/project";
+import { TagPill } from "@/components/tag-pill";
+import { accentText, accentBgSoft } from "@/lib/accent";
+
+export function ProjectOverviewCard({
+  project,
+  index = 0,
+}: {
+  project: Project;
+  index?: number;
+}) {
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
+      className="rounded-2xl border border-white/10 bg-slate-section/60 p-6 sm:p-7"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p
+            className={`text-xs font-semibold uppercase tracking-[0.16em] ${accentText[project.accent]}`}
+          >
+            {project.domain}
+          </p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-white">
+            {project.title}
+          </h3>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+            {project.oneLiner}
+          </p>
+        </div>
+        <div
+          className={`flex size-9 shrink-0 items-center justify-center rounded-full ${accentBgSoft[project.accent]}`}
+        >
+          <ArrowUpRight className={`size-4 ${accentText[project.accent]}`} />
+        </div>
+      </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Field label="Problem" value={project.businessProblem} />
+        <Field
+          label="Users"
+          value={project.targetUsers
+            .slice(0, 3)
+            .map((u) => u.role)
+            .join(", ")}
+        />
+        <Field
+          label="Product workflow"
+          value={`${project.workflow[0]?.title} → ... → ${
+            project.workflow[project.workflow.length - 1]?.title
+          }`}
+        />
+        <Field label="Business value" value={project.outcome} />
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {project.tags.slice(0, 6).map((tag) => (
+          <TagPill key={tag}>{tag}</TagPill>
+        ))}
+      </div>
+
+      <Link
+        href={`/projects/${project.slug}`}
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+      >
+        Read case study
+        <ArrowUpRight className="size-3.5" />
+      </Link>
+    </motion.div>
+  );
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        {label}
+      </p>
+      <p className="mt-1 text-sm leading-snug text-slate-300">{value}</p>
+    </div>
+  );
+}
