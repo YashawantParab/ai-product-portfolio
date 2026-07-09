@@ -23,13 +23,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 const SITE_URL = "https://yashawantparab.dev";
 const TITLE = "Yashawant Parab | Product Portfolio";
 const DESCRIPTION =
-  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
+  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, technical product architecture, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0c1420",
+  themeColor: "#0B1220",
 };
 
 export const metadata: Metadata = {
@@ -39,6 +39,17 @@ export const metadata: Metadata = {
     template: "%s | Yashawant Parab",
   },
   description: DESCRIPTION,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   keywords: [
     "Senior Product Manager",
     "AI Strategy",
