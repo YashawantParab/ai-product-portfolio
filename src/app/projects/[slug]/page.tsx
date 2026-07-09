@@ -61,7 +61,7 @@ export default async function CaseStudyPage({
       <CaseStudyHero project={project} />
 
       {/* Strategic context */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="strategic-context" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="Strategic context" title="Why this matters" />
           <p className="mt-6 text-lg leading-relaxed text-slate-300">
@@ -71,7 +71,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Product challenge */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="product-challenge" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="The problem" title="Product challenge" />
           <p className="mt-6 text-base leading-relaxed text-slate-300">
@@ -81,7 +81,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Target users */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="target-users" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="Who this is for" title="Target users" />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -103,7 +103,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Product strategy */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="product-strategy" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="Product bet" title="Product strategy" />
           <p className="mt-6 text-base leading-relaxed text-slate-300">
@@ -113,7 +113,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Product workflow */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="product-workflow" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="How it works" title="Product workflow" />
           <div className="mt-10">
@@ -123,7 +123,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* AI strategy */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="ai-leverage" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="AI leverage"
@@ -163,7 +163,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Core product modules */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="core-product-modules" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Product system"
@@ -180,7 +180,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Architecture */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="architecture" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="System architecture" title="Architecture" />
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300">
@@ -193,7 +193,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Key product decisions */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="key-product-decisions" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Product judgment"
@@ -209,7 +209,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* MVP scope */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="mvp-scope" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Scope discipline"
@@ -254,7 +254,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Metrics and impact model */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="product-measurement-model" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Impact model"
@@ -274,7 +274,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Roadmap */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section id="roadmap" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="Roadmap" title="What comes next" />
           <div className="mt-10">
@@ -284,7 +284,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Product leadership takeaway */}
-      <section className="border-b border-white/10 bg-navy">
+      <section id="product-leadership-takeaway" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Product leadership takeaway"

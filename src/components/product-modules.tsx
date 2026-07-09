@@ -64,7 +64,7 @@ export function ProductModules({
   accent: Accent;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {modules.map((module, i) => {
         const Icon = MODULE_ICONS[module.icon] ?? Layers;
         return (
@@ -74,50 +74,46 @@ export function ProductModules({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: i * 0.06 }}
-            className="flex flex-col rounded-2xl border border-white/10 bg-slate-section/60 p-5 transition-colors duration-200 hover:border-white/20 hover:bg-slate-section/80 sm:p-6"
+            className="flex flex-col rounded-xl border border-white/10 bg-slate-section/60 p-4 transition-colors duration-200 hover:border-white/20 hover:bg-slate-section/80"
           >
             <div className="flex items-start justify-between gap-3">
               <div
-                className={`flex size-10 shrink-0 items-center justify-center rounded-full ${accentBgSoft[accent]}`}
+                className={`flex size-9 shrink-0 items-center justify-center rounded-full ${accentBgSoft[accent]}`}
               >
-                <Icon className={`size-5 ${accentText[accent]}`} />
+                <Icon className={`size-4.5 ${accentText[accent]}`} />
               </div>
               {module.layer && (
                 <span
-                  className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${accentText[accent]} border-white/15 bg-white/5`}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${accentText[accent]} border-white/15 bg-white/5`}
                 >
                   {module.layer}
                 </span>
               )}
             </div>
 
-            <p className="mt-4 text-base font-semibold leading-snug text-white">
+            <p className="mt-3 text-base font-semibold leading-snug text-white">
               {module.name}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-sm leading-snug text-slate-300">
               {module.purpose}
             </p>
 
-            <dl className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-sm">
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                <dt className="shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Primary user:
-                </dt>
-                <dd className="leading-relaxed text-slate-200">
-                  {module.primaryUser}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                <dt
-                  className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${accentText[accent]}`}
+            <div className="mt-3 space-y-1.5 border-t border-white/5 pt-3 text-sm">
+              <p className="text-left leading-snug text-slate-200">
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  User:{" "}
+                </span>
+                {module.primaryUser}
+              </p>
+              <p className="text-left leading-snug text-slate-300">
+                <span
+                  className={`text-xs font-semibold uppercase tracking-wide ${accentText[accent]}`}
                 >
-                  Product value:
-                </dt>
-                <dd className="leading-relaxed text-slate-300">
-                  {module.productValue}
-                </dd>
-              </div>
-            </dl>
+                  Value:{" "}
+                </span>
+                {module.productValue}
+              </p>
+            </div>
           </motion.div>
         );
       })}

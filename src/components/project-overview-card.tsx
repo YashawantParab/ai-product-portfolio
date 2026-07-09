@@ -45,21 +45,17 @@ export function ProjectOverviewCard({
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Field label="Problem" value={project.businessProblem} />
+        <Field label="Problem" value={project.businessProblem} clamp />
         <Field
           label="Users"
           value={project.targetUsers
             .slice(0, 3)
             .map((u) => u.role)
             .join(", ")}
+          clamp
         />
-        <Field
-          label="Product workflow"
-          value={`${project.workflow[0]?.title} → ... → ${
-            project.workflow[project.workflow.length - 1]?.title
-          }`}
-        />
-        <Field label="Business value" value={project.outcome} />
+        <Field label="Product bet" value={project.productStrategy} clamp />
+        <Field label="Business value" value={project.outcome} clamp />
       </div>
 
       <div className="mt-5 flex flex-wrap gap-1.5">
@@ -79,13 +75,25 @@ export function ProjectOverviewCard({
   );
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({
+  label,
+  value,
+  clamp = false,
+}: {
+  label: string;
+  value: string;
+  clamp?: boolean;
+}) {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
         {label}
       </p>
-      <p className="mt-1 text-sm leading-snug text-slate-300">{value}</p>
+      <p
+        className={`mt-1 text-sm leading-snug text-slate-300 ${clamp ? "line-clamp-3" : ""}`}
+      >
+        {value}
+      </p>
     </div>
   );
 }

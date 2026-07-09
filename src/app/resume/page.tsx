@@ -24,6 +24,16 @@ const KEY_ACHIEVEMENTS = [
   "Owned 7 regulated insurance products end to end and was awarded IBM Star Performer.",
 ];
 
+const PROOF_STATS = [
+  { value: "6+", label: "Years product ownership" },
+  { value: "30,000+", label: "HEMS device base" },
+  { value: "10M+", label: "Daily event platform" },
+  { value: "€450K", label: "Annual savings delivered" },
+  { value: "7", label: "Regulated insurance products" },
+];
+
+const BULLET_PREVIEW_COUNT = 4;
+
 export default function ResumePage() {
   return (
     <>
@@ -46,26 +56,42 @@ export default function ResumePage() {
         </div>
       </section>
 
-      {/* Profile */}
+      {/* Proof strip */}
       <section className="border-b border-white/10 bg-navy-deep">
-        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-6 py-10 sm:py-12">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {PROOF_STATS.map((stat) => (
+              <div key={stat.label} className="border-t-2 border-emerald-500/40 pt-3">
+                <p className="font-mono text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs leading-snug text-slate-400">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Profile */}
+      <section className="border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-4xl px-6 py-14 sm:py-16">
           <SectionHeader eyebrow="01" title="Profile" />
-          <p className="mt-6 text-base leading-relaxed text-slate-300">
-            I am a Senior Product Manager based in Berlin, working across
-            energy, data platforms, and AI-enabled product systems. I build
-            product direction in environments where the problem is not only
-            user experience, but regulation, platforms, integrations,
-            stakeholders, and execution risk &mdash; and I carry that
-            direction through roadmap, GTM, and launch, not just a spec.
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            Senior Product Manager based in Berlin, building product
+            direction across energy, data platforms, regulated industries,
+            and AI-enabled systems &mdash; from roadmap and GTM through to
+            launch, not just a spec.
           </p>
         </div>
       </section>
 
       {/* Key achievements */}
-      <section className="border-b border-white/10 bg-navy">
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="02" title="Key Achievements" />
-          <ul className="mt-8 space-y-4">
+          <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
             {KEY_ACHIEVEMENTS.map((item) => (
               <li key={item} className="flex gap-3 text-base leading-relaxed text-slate-300">
                 <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-500" />
@@ -77,40 +103,54 @@ export default function ResumePage() {
       </section>
 
       {/* Professional experience */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="03" title="Professional Experience" />
           <div className="mt-8 space-y-5">
-            {ROLES.map((role) => (
-              <div
-                key={`${role.company}-${role.period}`}
-                className="rounded-2xl border border-white/10 bg-slate-section/60 p-6 sm:p-7"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-base font-semibold text-white">{role.title}</p>
-                  <span className="font-mono text-xs uppercase tracking-wide text-emerald-500">
-                    {role.period}
-                  </span>
+            {ROLES.map((role) => {
+              const primaryBullets = role.bullets.slice(0, BULLET_PREVIEW_COUNT);
+              const secondaryBullets = role.bullets.slice(BULLET_PREVIEW_COUNT);
+              return (
+                <div
+                  key={`${role.company}-${role.period}`}
+                  className="rounded-2xl border border-white/10 bg-slate-section/60 p-6 sm:p-7"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-base font-semibold text-white">{role.title}</p>
+                    <span className="font-mono text-xs uppercase tracking-wide text-emerald-500">
+                      {role.period}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-slate-400">
+                    {role.company} &middot; {role.location}
+                  </p>
+                  <ul className="mt-4 space-y-2.5">
+                    {primaryBullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                        <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-500" />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                  {secondaryBullets.length > 0 && (
+                    <ul className="mt-3 space-y-2 border-t border-white/5 pt-3">
+                      {secondaryBullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-3 text-xs leading-relaxed text-slate-500">
+                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-slate-600" />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <p className="mt-1 text-sm font-medium text-slate-400">
-                  {role.company} &middot; {role.location}
-                </p>
-                <ul className="mt-4 space-y-2.5">
-                  {role.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-slate-300">
-                      <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-500" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Selected product systems / projects */}
-      <section className="border-b border-white/10 bg-navy">
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="04" title="Selected Product Systems / Projects" />
           <div className="mt-8 space-y-4">
@@ -141,7 +181,7 @@ export default function ResumePage() {
       </section>
 
       {/* Skills & competencies */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="05" title="Skills &amp; Competencies" />
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -162,7 +202,7 @@ export default function ResumePage() {
       </section>
 
       {/* Contact */}
-      <section className="bg-navy">
+      <section className="bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="06" title="Contact" />
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
