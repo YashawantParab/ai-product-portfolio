@@ -33,10 +33,10 @@ export function CTASection({
             {description}
           </p>
         )}
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           <Button
             size="lg"
-            className="bg-white text-navy hover:bg-slate-200"
+            className="h-11 w-full justify-center bg-white text-navy hover:bg-slate-200 sm:h-9 sm:w-auto"
             render={<Link href={primaryHref} />}
           >
             {primaryLabel}
@@ -45,7 +45,7 @@ export function CTASection({
           <Button
             size="lg"
             variant="outline"
-            className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
+            className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-9 sm:w-auto"
             render={<Link href={secondaryHref} />}
           >
             {secondaryLabel}

@@ -40,10 +40,10 @@ export function CaseStudyHero({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button
             variant="outline"
-            className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
+            className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-8 sm:w-auto"
             render={<Link href="/contact" />}
           >
             <Mail className="size-4" />
@@ -51,7 +51,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
           </Button>
           <Button
             variant="outline"
-            className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
+            className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-8 sm:w-auto"
             render={
               <a
                 href={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
@@ -65,7 +65,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
           </Button>
           <Button
             variant="ghost"
-            className="text-slate-400 hover:text-white"
+            className="h-11 w-full justify-center text-slate-400 hover:text-white sm:h-8 sm:w-auto"
             render={
               <a
                 href="https://github.com/YashawantParab"

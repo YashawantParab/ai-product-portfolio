@@ -44,7 +44,7 @@ function FilterButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+        "flex min-h-9 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors",
         active
           ? "border-white/30 bg-white/10 text-white"
           : "border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200",

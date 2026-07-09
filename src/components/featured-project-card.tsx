@@ -29,7 +29,7 @@ export function FeaturedProjectCard({
       />
       <Link
         href={`/projects/${project.slug}`}
-        className="group relative grid grid-cols-1 gap-8 p-7 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+        className="group relative grid grid-cols-1 gap-6 p-6 sm:gap-8 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-center"
       >
         <div>
           <div className="flex items-center gap-2">
@@ -44,7 +44,7 @@ export function FeaturedProjectCard({
             </span>
           </div>
 
-          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h3 className="mt-4 text-xl font-semibold tracking-tight text-white sm:text-3xl">
             {project.title}
           </h3>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">

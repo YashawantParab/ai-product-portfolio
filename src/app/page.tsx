@@ -26,7 +26,7 @@ export default function Home() {
           style={{ background: "radial-gradient(circle, #10b981, transparent 70%)" }}
           aria-hidden
         />
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-32">
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:gap-14 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-32">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               PRODUCT JUDGMENT &middot; OPERATING MODELS &middot; AI LEVERAGE
@@ -48,7 +48,7 @@ export default function Home() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button
                 size="lg"
-                className="bg-white text-navy hover:bg-slate-200"
+                className="h-11 w-full justify-center bg-white text-navy hover:bg-slate-200 sm:h-9 sm:w-auto"
                 render={<Link href="/projects" />}
               >
                 View Projects
@@ -57,7 +57,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
+                className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-9 sm:w-auto"
                 render={<Link href="/product-approach" />}
               >
                 Product Approach
@@ -65,7 +65,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="ghost"
-                className="text-slate-300 hover:text-white"
+                className="h-11 w-full justify-center text-slate-300 hover:text-white sm:h-9 sm:w-auto"
                 render={
                   <a
                     href="https://github.com/YashawantParab"

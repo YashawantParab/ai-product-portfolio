@@ -107,3 +107,10 @@ Alternatively, from the CLI:
 ```bash
 npx vercel
 ```
+
+### Vercel project naming
+
+Recommended Vercel project name: `yashawant-parab-portfolio`
+
+Vercel project names should be lowercase and URL-safe. Use
+`yashawant-parab-portfolio` as the Vercel project name.

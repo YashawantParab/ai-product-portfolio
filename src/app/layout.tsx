@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
@@ -21,9 +21,16 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const SITE_URL = "https://yashawantparab.dev";
-const TITLE = "Yashawant Parab | Senior Product Manager Portfolio";
+const TITLE = "Yashawant Parab | Product Portfolio";
 const DESCRIPTION =
-  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, technical product architecture, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
+  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0c1420",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
