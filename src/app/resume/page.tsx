@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/section-header";
 import { CTASection } from "@/components/cta-section";
 import { TagPill } from "@/components/tag-pill";
-import { ROLES, SKILL_GROUPS } from "@/data/career";
+import { ROLES, SKILL_GROUPS, TECH_TOOL_GROUPS } from "@/data/career";
 import { projects } from "@/data/projects";
 import { accentText } from "@/lib/accent";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
@@ -24,12 +24,11 @@ const KEY_ACHIEVEMENTS = [
   "Owned 7 regulated insurance products end to end and was awarded IBM Star Performer.",
 ];
 
-const PROOF_STATS = [
-  { value: "6+", label: "Years product ownership" },
-  { value: "30,000+", label: "HEMS device base" },
-  { value: "10M+", label: "Daily event platform" },
-  { value: "€450K", label: "Annual savings delivered" },
-  { value: "7", label: "Regulated insurance products" },
+const SELECTED_HIGHLIGHTS = [
+  "Scaled HEMS product direction toward a 30,000+ device base",
+  "Owned a 10M+ daily-event platform at BMW Group",
+  "Delivered €450K annual savings through renegotiated supplier and partner terms",
+  "Owned 7 regulated insurance products end to end",
 ];
 
 const BULLET_PREVIEW_COUNT = 4;
@@ -53,23 +52,19 @@ export default function ResumePage() {
           <p className="mt-5 text-xs italic text-slate-500">
             PDF version will be added soon.
           </p>
-        </div>
-      </section>
 
-      {/* Proof strip */}
-      <section className="border-b border-white/10 bg-navy-deep">
-        <div className="mx-auto max-w-4xl px-6 py-10 sm:py-12">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {PROOF_STATS.map((stat) => (
-              <div key={stat.label} className="border-t-2 border-emerald-500/40 pt-3">
-                <p className="font-mono text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs leading-snug text-slate-400">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+          <div className="mt-8 border-t border-white/10 pt-8">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Selected highlights
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {SELECTED_HIGHLIGHTS.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                  <span className="mt-2 size-1 shrink-0 rounded-full bg-emerald-500" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -201,10 +196,31 @@ export default function ResumePage() {
         </div>
       </section>
 
+      {/* Technology & tools */}
+      <section className="border-b border-white/10 bg-navy-deep">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="06" title="Technology &amp; Tools" />
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {TECH_TOOL_GROUPS.map((group) => (
+              <div key={group.title} className="rounded-xl border border-white/10 bg-slate-section/40 p-5">
+                <p className="text-sm font-semibold text-white">{group.title}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {group.tools.map((tool) => (
+                    <TagPill key={tool} className="font-mono text-[0.7rem]">
+                      {tool}
+                    </TagPill>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact */}
       <section className="bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="06" title="Contact" />
+          <SectionHeader eyebrow="07" title="Contact" />
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href="https://www.linkedin.com/in/yashawant-parab-352199102/"

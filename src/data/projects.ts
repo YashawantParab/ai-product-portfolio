@@ -141,6 +141,38 @@ export const projects: Project[] = [
       "Pause, adjust pacing, escalate, or approve the campaign",
       "Revenue-at-risk reduction, SLA exposure, reviewer throughput",
     ],
+    techStack: [
+      {
+        category: "Frontend / Product UI",
+        tools: "Next.js, TypeScript",
+        relevance: "Keeps the reviewer-facing decision surface fast and type-safe as the workflow grows.",
+      },
+      {
+        category: "Backend / API",
+        tools: "FastAPI",
+        relevance: "Serves signal ingestion and recommendation logic behind the review queue.",
+      },
+      {
+        category: "Data / Storage",
+        tools: "PostgreSQL, pgvector",
+        relevance: "Stores structured campaign and audit data alongside the vector index used for policy retrieval.",
+      },
+      {
+        category: "AI / Retrieval",
+        tools: "RAG, LLM abstraction",
+        relevance: "Grounds recommendations in retrieved policy text instead of unsourced model output.",
+      },
+      {
+        category: "Governance",
+        tools: "Audit logs, approval workflows, risk scoring",
+        relevance: "Keeps every high-risk recommendation reviewable and attributable.",
+      },
+      {
+        category: "Deployment / Runtime",
+        tools: "Vercel, Docker where applicable",
+        relevance: "Matches how the product UI and services would actually ship.",
+      },
+    ],
     decisions: [
       {
         decision:
@@ -196,32 +228,22 @@ export const projects: Project[] = [
         "Client-facing transparency reporting",
       ],
     },
-    metricsFramingLabel: "Target operating metrics",
-    metrics: [
+    measurementFocus: [
       {
-        label: "Campaign review time",
-        value: 62,
-        unit: "% target reduction",
-        description:
-          "Target reduction in time to triage a flagged campaign versus today's manual review, once the workflow reaches steady-state adoption.",
+        label: "Campaign review speed",
+        description: "How quickly a flagged campaign moves from signal to a reviewed, actionable recommendation.",
       },
       {
         label: "High-risk decision coverage",
-        value: 94,
-        unit: "% target coverage",
-        description: "Target share of high-risk signals surfaced by the system before manual escalation is needed.",
+        description: "Share of high-risk campaign signals that reach a reviewer with evidence attached, not just a raw alert.",
       },
       {
         label: "Approval throughput",
-        value: 3.1,
-        unit: "x target throughput",
-        description: "Target increase in reviewer throughput once cases arrive pre-triaged with evidence attached.",
+        description: "How many flagged campaigns a reviewer can move through once triage and evidence are pre-assembled.",
       },
       {
-        label: "Manual escalation volume",
-        value: 41,
-        unit: "% target reduction",
-        description: "Target drop in tickets escalated without a clear next action already attached.",
+        label: "Escalation reduction",
+        description: "Fewer tickets escalated without a clear next action already attached.",
       },
     ],
     riskDistribution: [
@@ -454,6 +476,38 @@ export const projects: Project[] = [
       "Approve, reject, or request a rerun",
       "Run traceability coverage, reviewer turnaround, audit reporting",
     ],
+    techStack: [
+      {
+        category: "Backend / API",
+        tools: "FastAPI",
+        relevance: "Serves run capture, evaluation, and approval-routing logic.",
+      },
+      {
+        category: "Data / Storage",
+        tools: "PostgreSQL",
+        relevance: "Stores run records, evaluation scores, and the audit trail.",
+      },
+      {
+        category: "Vector Database",
+        tools: "Qdrant",
+        relevance: "Indexes retrieval evidence so a reviewer can check an agent's output against its source.",
+      },
+      {
+        category: "AI / Retrieval",
+        tools: "RAG traces, retrieval evidence logging",
+        relevance: "Makes an agent's reasoning and evidence inspectable, not just its final output.",
+      },
+      {
+        category: "Governance",
+        tools: "RBAC, audit logs, evaluation metrics, human review",
+        relevance: "Keeps high-risk agent actions accountable to a named reviewer.",
+      },
+      {
+        category: "Runtime / Infra",
+        tools: "Docker",
+        relevance: "Packages the trace-capture and evaluation services consistently across environments.",
+      },
+    ],
     decisions: [
       {
         decision: "Ship observability before any automation or autonomy feature.",
@@ -505,31 +559,22 @@ export const projects: Project[] = [
         "Automated expansion of agent permissions based on evaluation history",
       ],
     },
-    metricsFramingLabel: "Target governance metrics",
-    metrics: [
+    measurementFocus: [
       {
-        label: "Run traceability coverage",
-        value: 100,
-        unit: "% target coverage",
-        description: "Every agent run is designed to be captured with a full prompt, tool-call, and retrieval trace, versus partial logging today.",
+        label: "Run traceability",
+        description: "Whether every agent run's prompts, tool calls, and retrieved evidence are captured as a single reviewable trace.",
       },
       {
-        label: "High-risk runs reviewed pre-action",
-        value: 96,
-        unit: "% target coverage",
-        description: "Target share of high-risk agent runs routed to a reviewer before any downstream action is taken.",
+        label: "High-risk review coverage",
+        description: "Share of high-risk runs that reach a named reviewer before any downstream action is taken.",
       },
       {
-        label: "Groundedness score coverage",
-        value: 100,
-        unit: "% target coverage",
-        description: "Every run is designed to carry a groundedness and completeness score against its retrieved evidence.",
+        label: "Evaluation coverage",
+        description: "Share of runs scored for groundedness and completeness against their retrieved evidence.",
       },
       {
-        label: "Reviewer decision turnaround",
-        value: 58,
-        unit: "% target reduction",
-        description: "Target reduction in time for a reviewer to approve or reject a flagged run once trace and evidence are pre-assembled.",
+        label: "Reviewer turnaround",
+        description: "How quickly a reviewer can approve, reject, or request a rerun once trace and evidence are pre-assembled.",
       },
     ],
     riskDistribution: [
@@ -740,6 +785,28 @@ export const projects: Project[] = [
       "Backlog-ready action items with owner and target date",
       "Time to impact assessment, action-plan completeness",
     ],
+    techStack: [
+      {
+        category: "Document Processing",
+        tools: "Regulation / document ingestion",
+        relevance: "Turns unstructured regulatory text into a source the mapping pipeline can work from.",
+      },
+      {
+        category: "AI / Retrieval",
+        tools: "RAG, vector search",
+        relevance: "Grounds capability mapping in the organization's actual capability catalog, not a generic taxonomy.",
+      },
+      {
+        category: "Decision Logic",
+        tools: "Entity extraction, capability mapping, deadline/risk scoring",
+        relevance: "Converts legal text into a structured, prioritized set of affected capabilities.",
+      },
+      {
+        category: "Workflow Output",
+        tools: "Backlog/action generation, human review trail",
+        relevance: "Makes the output backlog-ready rather than one more document needing a second interpretation pass.",
+      },
+    ],
     decisions: [
       {
         decision: "Focus the product on impact mapping, not summarization.",
@@ -791,31 +858,22 @@ export const projects: Project[] = [
         "Scenario modeling for draft/pending regulation",
       ],
     },
-    metricsFramingLabel: "Target product metrics",
-    metrics: [
+    measurementFocus: [
       {
-        label: "Time to impact assessment",
-        value: 74,
-        unit: "% target reduction",
-        description: "Target reduction in time from document intake to a reviewed impact map.",
+        label: "Regulatory impact coverage",
+        description: "Share of extracted obligations mapped to a specific, owned product capability.",
       },
       {
-        label: "Affected capabilities detected",
-        value: 4.6,
-        unit: "avg / doc",
-        description: "Average number of product capabilities the system is expected to identify per regulatory document.",
+        label: "Deadline visibility",
+        description: "Whether every obligation carries a tracked deadline instead of living in an inbox or a static document.",
       },
       {
-        label: "Action-plan completeness",
-        value: 88,
-        unit: "% target acceptance",
-        description: "Target share of generated backlog items accepted by reviewers without material rework.",
+        label: "Backlog readiness",
+        description: "How close a generated action item is to backlog-ready without a second round of interpretation.",
       },
       {
-        label: "Deadline risk visibility",
-        value: 100,
-        unit: "% target coverage",
-        description: "Every extracted obligation is designed to carry a tracked deadline, versus ad hoc tracking today.",
+        label: "Cross-team accountability",
+        description: "Whether regulatory affairs and product both have a named owner on record for each mapped item.",
       },
     ],
     riskDistribution: [
@@ -1025,6 +1083,28 @@ export const projects: Project[] = [
       "Remote push, guided self-service, or agent-assisted remediation",
       "Verified resolution rate, support deflection, repeat-complaint reduction",
     ],
+    techStack: [
+      {
+        category: "Data Model",
+        tools: "Router / CPE / mesh / device telemetry",
+        relevance: "Gives the diagnosis layer a household-level baseline instead of a network-wide average.",
+      },
+      {
+        category: "Decision Logic",
+        tools: "Issue classification, root-cause diagnosis",
+        relevance: "Turns a raw anomaly into a specific, explainable cause an agent can act on.",
+      },
+      {
+        category: "Workflow",
+        tools: "Remediation recommendations, verification loop",
+        relevance: "Closes the loop between a proposed fix and a confirmed outcome.",
+      },
+      {
+        category: "Product Layer",
+        tools: "Support-agent explanation, customer-experience impact view",
+        relevance: "Translates telemetry into something a support agent and a product lead can both act on.",
+      },
+    ],
     decisions: [
       {
         decision: "Diagnose root cause instead of surfacing a raw anomaly alert.",
@@ -1076,31 +1156,22 @@ export const projects: Project[] = [
         "Proactive pre-degradation customer notifications",
       ],
     },
-    metricsFramingLabel: "Target operating metrics",
-    metrics: [
+    measurementFocus: [
       {
-        label: "Mean time to diagnosis",
-        value: 68,
-        unit: "% target reduction",
-        description: "Target reduction in time from anomaly detection to a confirmed root cause.",
+        label: "Root-cause accuracy",
+        description: "Whether the diagnosed cause matches what post-fix telemetry actually confirms.",
       },
       {
-        label: "Support call deflection",
-        value: 37,
-        unit: "% target rate",
-        description: "Target share of cases resolved via guided self-service before reaching a live agent.",
+        label: "Resolution speed",
+        description: "Time from anomaly detection to a confirmed, verified fix.",
       },
       {
-        label: "Repeat complaint reduction",
-        value: 44,
-        unit: "% target reduction",
-        description: "Target drop in repeat contacts from the same household within 30 days.",
+        label: "Repeat issue reduction",
+        description: "Fewer repeat contacts from the same household after a fix is marked resolved.",
       },
       {
-        label: "First-contact resolution",
-        value: 81,
-        unit: "% target rate",
-        description: "Target share of agent-handled cases resolved without a follow-up contact.",
+        label: "Support efficiency",
+        description: "How much of a case an agent can resolve with a pre-assembled diagnosis instead of raw telemetry.",
       },
     ],
     riskDistribution: [
@@ -1297,6 +1368,23 @@ export const projects: Project[] = [
       "Staged rollout, pause, or rollback execution",
       "Time to rollback decision, customer-impacted sessions avoided",
     ],
+    techStack: [
+      {
+        category: "Data Model",
+        tools: "Device / OS / app-version / playback signals",
+        relevance: "Keeps risk segmented by device and platform instead of blended into one topline number.",
+      },
+      {
+        category: "Decision Logic",
+        tools: "Release readiness, canary/staged rollout, rollback thresholds",
+        relevance: "Turns raw telemetry into a clear continue/pause/rollback recommendation.",
+      },
+      {
+        category: "Product Workflow",
+        tools: "Incident log, platform decision board, customer-impact measurement",
+        relevance: "Gives product and engineering one shared view to act on instead of separately-tracked data.",
+      },
+    ],
     decisions: [
       {
         decision: "Focus on rollout decisions, not generic observability.",
@@ -1348,31 +1436,22 @@ export const projects: Project[] = [
         "Historical incident similarity search",
       ],
     },
-    metricsFramingLabel: "Target release metrics",
-    metrics: [
+    measurementFocus: [
       {
-        label: "Playback failure rate",
-        value: 29,
-        unit: "% target reduction",
-        description: "Target reduction in playback failure rate caught before full rollout.",
+        label: "Release readiness visibility",
+        description: "Whether certification blockers and per-segment risk are visible in one place before a release ships.",
       },
       {
-        label: "Time to rollback decision",
-        value: 71,
-        unit: "% target reduction",
-        description: "Target reduction in time from anomaly detection to a confirmed rollout decision.",
+        label: "Rollback decision speed",
+        description: "Time from an anomaly appearing to a confirmed continue/pause/rollback decision.",
       },
       {
-        label: "Certification blockers caught pre-submission",
-        value: 5.2,
-        unit: "avg / release",
-        description: "Average number of certification risks the system is expected to flag before formal submission.",
+        label: "Device risk coverage",
+        description: "Share of device/OS segments with an active risk score, not just a blended platform-wide number.",
       },
       {
-        label: "Customer-impacted sessions avoided",
-        value: 33,
-        unit: "% target reduction",
-        description: "Target reduction in sessions affected by a delayed or unmanaged rollback.",
+        label: "Playback quality stability",
+        description: "Whether a release's playback and crash behavior stays within threshold across every device segment, not just in aggregate.",
       },
     ],
     riskDistribution: [

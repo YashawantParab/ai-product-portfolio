@@ -9,12 +9,7 @@ export function CareerTrackRecord() {
             key={`${role.company}-${role.period}`}
             className="rounded-2xl border border-white/10 bg-slate-section/60 p-6 sm:p-7"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-base font-semibold text-white">{role.title}</p>
-              <span className="font-mono text-xs uppercase tracking-wide text-emerald-500">
-                {role.period}
-              </span>
-            </div>
+            <p className="text-base font-semibold text-white">{role.title}</p>
             <p className="mt-1 text-sm font-medium text-slate-400">
               {role.company} &middot; {role.location}
             </p>

@@ -30,11 +30,15 @@ export interface DecisionCardData {
   impact: string;
 }
 
-export interface MetricData {
+export interface MeasurementFocusItem {
   label: string;
-  value: number;
-  unit: string;
   description: string;
+}
+
+export interface TechStackGroup {
+  category: string;
+  tools: string;
+  relevance: string;
 }
 
 export interface RiskSlice {
@@ -104,13 +108,14 @@ export interface Project {
   architectureFraming: string;
   /** Six-stage flow: Inputs/Signals, Processing/Decision Logic, AI/Automation Leverage, Human Review/Governance, Product Action, Measurement/Outcome. */
   decisionPipeline: DecisionPipeline;
+  /** Section 7.5 — Technology Behind the Product: compact, product-relevance-framed tech mapping. */
+  techStack: TechStackGroup[];
   /** Section 8 — Key product decisions. */
   decisions: DecisionCardData[];
   /** Section 9 — MVP scope: included vs. intentionally excluded. */
   mvpScope: MvpScope;
-  /** Section 10 — Product measurement model. */
-  metricsFramingLabel: string;
-  metrics: MetricData[];
+  /** Section 10 — Product measurement model: qualitative measurement focus, not invented target numbers. */
+  measurementFocus: MeasurementFocusItem[];
   riskDistribution: RiskSlice[];
   /** Section 11 — Roadmap. */
   roadmap: RoadmapPhase[];

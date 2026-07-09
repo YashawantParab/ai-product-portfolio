@@ -101,6 +101,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+export interface TechToolGroup {
+  title: string;
+  tools: string[];
+}
+
+export const TECH_TOOL_GROUPS: TechToolGroup[] = [
+  {
+    title: "Product & Delivery",
+    tools: ["Jira", "Confluence", "SAFe", "Scrum", "Roadmap planning", "PRDs"],
+  },
+  {
+    title: "Data & Platforms",
+    tools: ["SQL", "Python", "AWS", "Azure", "Palantir Foundry"],
+  },
+  {
+    title: "AI & Automation",
+    tools: ["RAG", "LLM workflows", "Claude", "Cursor", "Agentic automation"],
+  },
+  {
+    title: "Web / API Prototyping",
+    tools: ["Next.js", "TypeScript", "FastAPI", "REST APIs", "Docker"],
+  },
+  {
+    title: "Storage / Retrieval",
+    tools: ["PostgreSQL", "pgvector", "Qdrant (where used)"],
+  },
+];
+
 export const CAREER_DOMAINS = [
   "Energy / HEMS / VPP / BESS",
   "AdTech / campaign operations (case study domain)",

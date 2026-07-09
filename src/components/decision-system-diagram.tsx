@@ -90,7 +90,7 @@ export function DecisionSystemDiagram() {
       </div>
 
       <div className="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-navy/60 px-4 py-3 text-xs text-slate-400">
-        <span>Product judgment sets direction. AI is a lever inside it, not the strategy.</span>
+        <span>Product judgment sets direction. AI is one lever inside the operating model, not the strategy itself.</span>
       </div>
     </div>
   );

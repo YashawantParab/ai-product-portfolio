@@ -29,7 +29,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-32">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-              Senior Product Manager &middot; AI Product Strategy &amp; Execution
+              PRODUCT JUDGMENT &middot; OPERATING MODELS &middot; AI LEVERAGE
             </p>
             <h1 className="mt-6 text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl md:text-[3.6rem] md:leading-[1.1]">
               From Complexity to Product Clarity.

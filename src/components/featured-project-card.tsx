@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Star } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TagPill } from "@/components/tag-pill";
-import { accentText, accentBgSoft, accentHex } from "@/lib/accent";
+import { accentText, accentBg, accentBgSoft, accentHex } from "@/lib/accent";
 
 export function FeaturedProjectCard({
   project,
@@ -65,21 +65,18 @@ export function FeaturedProjectCard({
 
         <div className="border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Target operating metrics
+            Measurement focus
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {project.metrics.slice(0, 4).map((metric) => (
-              <div key={metric.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                <p className="font-mono text-2xl font-semibold leading-tight tracking-tight text-white">
-                  {metric.value}
-                  <span className={`ml-1 text-xs font-medium leading-snug ${accentText[project.accent]}`}>
-                    {metric.unit}
-                  </span>
-                </p>
-                <p className="mt-1 text-xs leading-snug text-slate-400">{metric.label}</p>
-              </div>
+          <ul className="mt-3 space-y-2.5">
+            {project.measurementFocus.slice(0, 4).map((item) => (
+              <li key={item.label} className="flex items-baseline gap-2 text-sm">
+                <span
+                  className={`mt-1.5 size-1 shrink-0 rounded-full ${accentBg[project.accent]}`}
+                />
+                <span className="text-slate-200">{item.label}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Link>
       <div

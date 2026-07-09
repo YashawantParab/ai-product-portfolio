@@ -21,9 +21,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const SITE_URL = "https://yashawantparab.dev";
-const TITLE = "Yashawant Parab | Senior Product Manager · AI Product Strategy & Execution";
+const TITLE = "Yashawant Parab | Senior Product Manager Portfolio";
 const DESCRIPTION =
-  "Senior Product Manager translating complex domains into AI-enabled product strategy, workflows, and measurable execution — across energy, AdTech, telecom, and media platforms.";
+  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, technical product architecture, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

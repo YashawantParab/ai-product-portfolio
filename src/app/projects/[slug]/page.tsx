@@ -16,8 +16,9 @@ import { SectionHeader } from "@/components/section-header";
 import { WorkflowDiagram } from "@/components/workflow-diagram";
 import { ProductDecisionPipeline } from "@/components/product-decision-pipeline";
 import { DecisionCard } from "@/components/decision-card";
-import { MetricCard } from "@/components/metric-card";
-import { ImpactBarChart, RiskDonutChart } from "@/components/impact-chart";
+import { MeasurementFocusCard } from "@/components/measurement-focus-card";
+import { RiskDonutChart } from "@/components/impact-chart";
+import { TechnologyStack } from "@/components/technology-stack";
 import { ProductModules } from "@/components/product-modules";
 import { RoadmapTimeline } from "@/components/roadmap-timeline";
 import { ProductLeadershipTakeaway } from "@/components/product-leadership-takeaway";
@@ -195,6 +196,20 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
+      {/* Technology behind the product */}
+      <section id="technology" className="scroll-mt-24 border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+          <SectionHeader
+            eyebrow="Under the hood"
+            title="Technology Behind the Product"
+            description="A compact view of what supports the product story — not a developer stack showcase."
+          />
+          <div className="mt-10">
+            <TechnologyStack groups={project.techStack} />
+          </div>
+        </div>
+      </section>
+
       {/* Key product decisions */}
       <section id="key-product-decisions" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
@@ -256,24 +271,20 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Metrics and impact model */}
+      {/* Measurement focus and impact model */}
       <section id="product-measurement-model" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Impact model"
-            title={project.metricsFramingLabel}
-            description="These figures are a target measurement model — the framework this system's output would be measured against, not results from a live enterprise deployment."
+            title="Measurement focus"
+            description="What this system's output would be measured against once in operation — a measurement framework, not results from a live enterprise deployment."
           />
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Target operating metrics
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {project.metrics.map((metric, i) => (
-              <MetricCard key={metric.label} metric={metric} index={i} />
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {project.measurementFocus.map((item, i) => (
+              <MeasurementFocusCard key={item.label} item={item} index={i} />
             ))}
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <ImpactBarChart metrics={project.metrics} />
+          <div className="mt-6 max-w-xl">
             <RiskDonutChart slices={project.riskDistribution} />
           </div>
         </div>

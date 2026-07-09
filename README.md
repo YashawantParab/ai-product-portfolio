@@ -1,9 +1,14 @@
-# Yashawant Parab — AI Product Manager Portfolio
+# Yashawant Parab — Senior Product Manager Portfolio
 
-A portfolio website positioning Yashawant Parab for Senior / Lead Product
-Manager and AI Product Manager roles across AdTech, energy/regulation,
-telecom/connectivity, and OTT/media platforms. Built as a set of detailed
-product case studies rather than a freelance/developer showcase.
+Senior Product Manager portfolio showcasing product strategy, AI-enabled
+workflows, decision pipelines, operating models, and technical product
+architecture across complex domains — AdTech operations, AI governance,
+energy regulation, telecom connectivity, and OTT/media platforms.
+
+The site is built as a set of detailed product case studies, each covering
+strategic context, target users, product strategy, workflow design, AI
+leverage, product architecture and decision pipeline, key product decisions,
+MVP scope, measurement focus, and roadmap.
 
 ## Stack
 
@@ -12,25 +17,30 @@ product case studies rather than a freelance/developer showcase.
 - **Tailwind CSS v4**
 - **shadcn/ui** (Base UI primitives)
 - **Framer Motion** for scroll-in motion
-- **Recharts** for the impact/metric charts
+- **Recharts** for the risk-distribution chart
 - **Lucide React** for icons
+
+## Pages / routes
+
+- `/` — Homepage
+- `/projects` — Projects overview (featured + domain sections, with filters)
+- `/projects/[slug]` — Case study template, one per project
+- `/product-approach` — Operating model and product approach
+- `/about` — Professional profile and background
+- `/resume` — Web resume
+- `/contact` — Contact channels
 
 ## Project structure
 
 ```
 src/
-  app/
-    page.tsx                 Homepage
-    projects/page.tsx        Projects overview (with domain filters)
-    projects/[slug]/page.tsx Case study template (12-section structure)
-    about/page.tsx
-    resume/page.tsx
-    contact/page.tsx
-  components/                Shared UI (Navbar, ProjectCard, DecisionCard,
-                              ArchitectureDiagram, ImpactChart, etc.)
-  data/projects.ts           All project + case-study content (source of truth)
-  types/project.ts           TypeScript shape for a project/case study
-  lib/accent.ts               Accent-color → Tailwind class mapping
+  app/                        Routes listed above
+  components/                 Shared UI (Navbar, ProjectCard, DecisionCard,
+                               ProductDecisionPipeline, TechnologyStack, etc.)
+  data/projects.ts             All project / case-study content (source of truth)
+  data/career.ts                Resume / career content (roles, skills, tech tools)
+  types/project.ts              TypeScript shape for a project / case study
+  lib/accent.ts                 Accent-color → Tailwind class mapping
 ```
 
 ## Getting started
@@ -44,38 +54,37 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Updating project / case study content
 
-All copy for the four case studies (AdOps Signal, Regulatory Impact Agent,
-HomeNet Assurance MVP, StreamOS Control Plane) lives in a single file:
+All copy for the five case studies (AdOps Signal, AgentOps Control Tower,
+Regulatory Impact Agent, HomeNet Assurance MVP, StreamOS Control Plane)
+lives in a single file:
 
 ```
 src/data/projects.ts
 ```
 
 Each entry is a `Project` object (shape defined in `src/types/project.ts`)
-covering the hero, executive summary, problem, personas, workflow, AI/system
-design, architecture layers, key decisions, metrics, risk distribution,
-product modules, roadmap, and interview talking points. To add a new case
-study:
+covering positioning, strategic context, product challenge, target users,
+product strategy, workflow, AI system design, product modules, the product
+architecture and decision pipeline, technology behind the product, key
+decisions, MVP scope, measurement focus, risk distribution, roadmap, and the
+product leadership takeaway. To add a new case study:
 
 1. Add a new `Project` object to the `projects` array in `src/data/projects.ts`.
 2. Add its `domainFilter` to `domainFilters` if it introduces a new domain.
 3. The route `/projects/[slug]` and the `/projects` overview page pick it up
    automatically — no page code changes needed.
 
-Metrics are explicitly labeled as a **simulated MVP impact model** — update
-the numbers, but keep that framing rather than presenting them as real
-production results.
+The **Measurement focus** section on each case study is a qualitative
+framework describing what the system's output would be measured against
+once in operation — it is not a set of achieved results, and no invented
+target percentages should be added there.
 
-## Replacing placeholder links
+## Technical walkthroughs
 
-The following are placeholders and should be replaced with real values:
-
-- `liveDemoUrl` / `githubUrl` in `src/data/projects.ts` (currently `"#"`)
-- LinkedIn, GitHub, and email links in `src/components/footer.tsx` and
-  `src/app/contact/page.tsx`
-- `src/app/resume/page.tsx` links to `/resume.pdf` — add the actual file to
-  `public/resume.pdf`
-- `metadataBase` URL in `src/app/layout.tsx`
+Individual project repositories are private. Technical walkthroughs are
+available via the GitHub profile linked from the site
+([github.com/YashawantParab](https://github.com/YashawantParab)) or on
+request through the contact links on the site.
 
 ## Build & lint
 
@@ -86,11 +95,12 @@ npm run build
 
 ## Deploying on Vercel
 
-1. Push this repository to GitHub (or GitLab/Bitbucket).
-2. In Vercel, "Add New Project" → import the repository. Framework preset
-   (Next.js) is detected automatically; no environment variables are
-   required.
-3. Deploy. Every push to the default branch redeploys automatically.
+1. Push this repository to GitHub.
+2. In Vercel, "Add New Project" → import the repository.
+3. Framework preset: **Next.js** (detected automatically).
+4. Build command: `npm run build`. Output: default Next.js output.
+5. No environment variables are required unless added later.
+6. Deploy, then verify every route and CTA on the deployed URL.
 
 Alternatively, from the CLI:
 

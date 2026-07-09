@@ -34,7 +34,7 @@ export function Navbar() {
               Yashawant Parab
             </span>
             <span className="font-mono text-[0.65rem] uppercase tracking-wide text-slate-500">
-              Senior Product Manager &middot; AI Product Strategy &amp; Execution
+              Senior Product Manager &middot; AI Product Strategy
             </span>
           </span>
         </Link>
