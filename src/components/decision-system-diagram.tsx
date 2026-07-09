@@ -20,7 +20,7 @@ const STAGES = [
   {
     icon: Compass,
     label: "Product judgment",
-    detail: "Problem framing · prioritization · roadmap alignment",
+    detail: "Problem framing · prioritization · roadmap tradeoffs · stakeholder alignment",
     accent: "text-slate-100",
     ring: "border-white/15 bg-white/[0.04]",
   },

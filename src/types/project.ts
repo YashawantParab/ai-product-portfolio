@@ -20,10 +20,8 @@ export interface AiSystemPrinciple {
   description: string;
 }
 
-export interface ArchitectureLayer {
-  layer: string;
-  items: string[];
-}
+/** Six-stage product decision pipeline: Inputs, Processing, AI leverage, Human review, Product action, Measurement. */
+export type DecisionPipeline = [string, string, string, string, string, string];
 
 export interface DecisionCardData {
   decision: string;
@@ -102,9 +100,10 @@ export interface Project {
   aiNotUsed: string;
   /** Section 6.5 — Core product modules: the product surface, shown before architecture. */
   productModules: ProductModule[];
-  /** Section 7 — System architecture, framed from a product leader's perspective. */
+  /** Section 7 — Product Architecture & Decision Pipeline, framed from a product leader's perspective. */
   architectureFraming: string;
-  architecture: ArchitectureLayer[];
+  /** Six-stage flow: Inputs/Signals, Processing/Decision Logic, AI/Automation Leverage, Human Review/Governance, Product Action, Measurement/Outcome. */
+  decisionPipeline: DecisionPipeline;
   /** Section 8 — Key product decisions. */
   decisions: DecisionCardData[];
   /** Section 9 — MVP scope: included vs. intentionally excluded. */

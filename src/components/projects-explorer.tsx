@@ -8,7 +8,7 @@ import { FeaturedProjectCard } from "@/components/featured-project-card";
 import { ProjectCard } from "@/components/project-card";
 import type { Project, DomainFilter } from "@/types/project";
 
-const FEATURED_SLUG = "adops-signal";
+const FEATURED_SLUGS = ["adops-signal", "agentops-control-tower"];
 
 export function ProjectsExplorer({
   projects,
@@ -27,20 +27,34 @@ export function ProjectsExplorer({
     [projects, active],
   );
 
-  const featured = projects.find((p) => p.slug === FEATURED_SLUG);
-  const rest = projects.filter((p) => p.slug !== FEATURED_SLUG);
+  const flagship = projects.find((p) => p.slug === "adops-signal");
+  const strategic = projects.find((p) => p.slug === "agentops-control-tower");
+  const domainProjects = projects.filter((p) => !FEATURED_SLUGS.includes(p.slug));
 
-  if (active === "all" && featured) {
+  if (active === "all" && flagship && strategic) {
     return (
       <div>
         <ProjectFilter filters={filters} active={active} onChange={setActive} />
-        <div className="mt-8">
-          <FeaturedProjectCard project={featured} />
+
+        <div className="mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Featured Projects
+          </p>
+          <div className="mt-4 flex flex-col gap-5">
+            <FeaturedProjectCard project={flagship} eyebrow="Flagship case study" />
+            <FeaturedProjectCard project={strategic} eyebrow="Strategic focus" />
+          </div>
         </div>
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {rest.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
-          ))}
+
+        <div className="mt-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Domain Projects
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {domainProjects.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     );

@@ -7,7 +7,13 @@ import type { Project } from "@/types/project";
 import { TagPill } from "@/components/tag-pill";
 import { accentText, accentBgSoft, accentHex } from "@/lib/accent";
 
-export function FeaturedProjectCard({ project }: { project: Project }) {
+export function FeaturedProjectCard({
+  project,
+  eyebrow = "Featured case study",
+}: {
+  project: Project;
+  eyebrow?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -29,7 +35,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           <div className="flex items-center gap-2">
             <span className={`flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${accentText[project.accent]}`}>
               <Star className="size-3" fill="currentColor" />
-              Featured case study
+              {eyebrow}
             </span>
             <span
               className={`text-xs font-semibold uppercase tracking-[0.16em] ${accentText[project.accent]}`}
@@ -57,18 +63,23 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          {project.metrics.slice(0, 4).map((metric) => (
-            <div key={metric.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <p className="font-mono text-2xl font-semibold tracking-tight text-white">
-                {metric.value}
-                <span className={`ml-1 text-sm font-medium ${accentText[project.accent]}`}>
-                  {metric.unit}
-                </span>
-              </p>
-              <p className="mt-1 text-xs leading-snug text-slate-400">{metric.label}</p>
-            </div>
-          ))}
+        <div className="border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Target operating metrics
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {project.metrics.slice(0, 4).map((metric) => (
+              <div key={metric.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                <p className="font-mono text-2xl font-semibold leading-tight tracking-tight text-white">
+                  {metric.value}
+                  <span className={`ml-1 text-xs font-medium leading-snug ${accentText[project.accent]}`}>
+                    {metric.unit}
+                  </span>
+                </p>
+                <p className="mt-1 text-xs leading-snug text-slate-400">{metric.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Link>
       <div

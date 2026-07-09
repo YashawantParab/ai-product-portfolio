@@ -14,7 +14,7 @@ import { projects, getProjectBySlug } from "@/data/projects";
 import { CaseStudyHero } from "@/components/case-study-hero";
 import { SectionHeader } from "@/components/section-header";
 import { WorkflowDiagram } from "@/components/workflow-diagram";
-import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { ProductDecisionPipeline } from "@/components/product-decision-pipeline";
 import { DecisionCard } from "@/components/decision-card";
 import { MetricCard } from "@/components/metric-card";
 import { ImpactBarChart, RiskDonutChart } from "@/components/impact-chart";
@@ -179,15 +179,18 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Architecture */}
+      {/* Product Architecture & Decision Pipeline */}
       <section id="architecture" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="System architecture" title="Architecture" />
+          <SectionHeader
+            eyebrow="How decisions flow"
+            title="Product Architecture &amp; Decision Pipeline"
+          />
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300">
             {project.architectureFraming}
           </p>
           <div className="mt-10">
-            <ArchitectureDiagram layers={project.architecture} />
+            <ProductDecisionPipeline pipeline={project.decisionPipeline} />
           </div>
         </div>
       </section>
@@ -259,9 +262,12 @@ export default async function CaseStudyPage({
           <SectionHeader
             eyebrow="Impact model"
             title={project.metricsFramingLabel}
-            description="These figures are a target impact model — the framework this system's output would be measured against, not results from a live enterprise deployment."
+            description="These figures are a target measurement model — the framework this system's output would be measured against, not results from a live enterprise deployment."
           />
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Target operating metrics
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {project.metrics.map((metric, i) => (
               <MetricCard key={metric.label} metric={metric} index={i} />
             ))}

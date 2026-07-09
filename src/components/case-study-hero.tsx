@@ -79,7 +79,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
           </Button>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Code walkthrough available on request for hiring teams &mdash; or see my GitHub profile.
+          Technical walkthrough available via GitHub profile or on request.
         </p>
       </div>
     </section>
