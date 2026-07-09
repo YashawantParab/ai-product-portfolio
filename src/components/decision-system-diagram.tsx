@@ -1,81 +1,88 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Radar, BrainCircuit, ShieldAlert, UserCheck, TrendingUp } from "lucide-react";
+import {
+  AlertTriangle,
+  Compass,
+  Cog,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 
-const NODES = [
+const STAGES = [
   {
-    icon: Radar,
-    label: "Data signals",
-    detail: "Telemetry, documents, campaign & regulatory events",
-    accent: "text-cyan-400",
-    dot: "bg-cyan-400",
-  },
-  {
-    icon: BrainCircuit,
-    label: "AI / RAG reasoning",
-    detail: "Retrieval-grounded analysis over policy & domain data",
-    accent: "text-cyan-400",
-    dot: "bg-cyan-400",
-  },
-  {
-    icon: ShieldAlert,
-    label: "Risk / impact scoring",
-    detail: "Confidence-weighted severity and business exposure",
+    icon: AlertTriangle,
+    label: "Domain complexity",
+    detail: "Regulatory pressure · market signals · platform constraints · user pain",
     accent: "text-amber-500",
-    dot: "bg-amber-500",
+    ring: "border-amber-500/25 bg-amber-500/[0.06]",
   },
   {
-    icon: UserCheck,
-    label: "Human approval",
-    detail: "Accountable reviewer sign-off on high-risk decisions",
-    accent: "text-emerald-500",
-    dot: "bg-emerald-500",
+    icon: Compass,
+    label: "Product judgment",
+    detail: "Problem framing · prioritization · roadmap alignment",
+    accent: "text-slate-100",
+    ring: "border-white/15 bg-white/[0.04]",
+  },
+  {
+    icon: Cog,
+    label: "Execution model",
+    detail: "Workflows · MVP scope · technical architecture · launch readiness",
+    accent: "text-slate-200",
+    ring: "border-white/12 bg-white/[0.03]",
+  },
+  {
+    icon: Sparkles,
+    label: "AI leverage",
+    detail: "RAG · rules · automation · decision support · human review",
+    accent: "text-indigo-300",
+    ring: "border-indigo-400/20 bg-indigo-400/[0.05]",
   },
   {
     icon: TrendingUp,
-    label: "Business outcome",
-    detail: "Tracked revenue, compliance, and CX impact",
+    label: "Measured outcome",
+    detail: "Reliability · efficiency · revenue protection · compliance · customer experience",
     accent: "text-emerald-500",
-    dot: "bg-emerald-500",
+    ring: "border-emerald-500/25 bg-emerald-500/[0.06]",
   },
 ];
 
 export function DecisionSystemDiagram() {
   return (
     <div className="relative rounded-2xl border border-white/10 bg-slate-section/70 p-5 shadow-2xl shadow-black/40 backdrop-blur sm:p-7">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-          Product decision system
+      <div className="border-b border-white/10 pb-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          Product operating model
         </p>
-        <span className="flex items-center gap-1.5 text-xs text-slate-500">
-          <span className="size-1.5 rounded-full bg-emerald-500" />
-          Reference architecture
-        </span>
+        <p className="mt-2 font-heading text-base font-semibold leading-snug text-white sm:text-lg">
+          Product clarity from messy systems
+        </p>
       </div>
 
       <div className="relative mt-6 flex flex-col gap-0">
         <div
-          className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-400/40 via-amber-500/30 to-emerald-500/40"
+          className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-amber-500/40 via-white/10 to-emerald-500/40"
           aria-hidden
         />
-        {NODES.map((node, i) => (
+        {STAGES.map((stage, i) => (
           <motion.div
-            key={node.label}
+            key={stage.label}
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, delay: 0.15 + i * 0.12 }}
-            className="relative flex items-start gap-4 py-3.5"
+            className={`relative flex items-start gap-4 rounded-lg py-3.5 pl-1 ${i > 0 ? "mt-1" : ""}`}
           >
             <div
-              className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-navy ${node.accent}`}
+              className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border bg-navy ${stage.ring} ${stage.accent}`}
             >
-              <node.icon className="size-4.5" />
+              <stage.icon className="size-4.5" />
             </div>
             <div className="pt-1.5">
-              <p className="text-sm font-semibold text-white">{node.label}</p>
+              <p className="text-sm font-semibold text-white">
+                {i + 1}. {stage.label}
+              </p>
               <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
-                {node.detail}
+                {stage.detail}
               </p>
             </div>
           </motion.div>
@@ -83,7 +90,7 @@ export function DecisionSystemDiagram() {
       </div>
 
       <div className="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-navy/60 px-4 py-3 text-xs text-slate-400">
-        <span>Every high-risk step is reviewable and audit-logged.</span>
+        <span>Product judgment sets direction. AI is a lever inside it, not the strategy.</span>
       </div>
     </div>
   );

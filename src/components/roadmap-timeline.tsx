@@ -16,7 +16,7 @@ export function RoadmapTimeline({ phases }: { phases: RoadmapPhase[] }) {
           className="relative flex flex-col rounded-2xl border border-white/10 bg-slate-section/60 p-5 sm:p-6"
         >
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-cyan-400/10 px-2 py-1 text-xs font-bold text-cyan-400">
+            <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-xs font-bold text-white">
               {phase.version}
             </span>
             <p className="text-sm font-semibold text-white">{phase.title}</p>

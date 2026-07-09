@@ -64,7 +64,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </div>
         </div>
 
-        <div className="mt-6 flex items-center gap-1.5 text-sm font-medium text-cyan-400">
+        <div className="mt-6 flex items-center gap-1.5 text-sm font-medium text-white">
           Read case study
           <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>

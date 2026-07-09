@@ -56,7 +56,7 @@ function LayerCard({
       transition={{ duration: 0.4, delay: index * 0.05 }}
       className={`rounded-xl border p-4 ${
         highlight
-          ? "border-cyan-400/25 bg-cyan-400/[0.04]"
+          ? "border-white/20 bg-white/[0.04]"
           : "border-white/10 bg-navy/50"
       }`}
     >

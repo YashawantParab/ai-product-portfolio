@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/product-approach", label: "Product Approach" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
@@ -29,7 +30,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="text-slate-500 transition-colors hover:text-cyan-400"
+                className="text-slate-500 transition-colors hover:text-white"
               >
                 <LinkedinIcon className="size-5" />
               </a>
@@ -38,14 +39,14 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="text-slate-500 transition-colors hover:text-cyan-400"
+                className="text-slate-500 transition-colors hover:text-white"
               >
                 <GithubIcon className="size-5" />
               </a>
               <a
                 href="mailto:yashawant.parab07@gmail.com"
                 aria-label="Email"
-                className="text-slate-500 transition-colors hover:text-cyan-400"
+                className="text-slate-500 transition-colors hover:text-white"
               >
                 <Mail className="size-5" />
               </a>
@@ -75,9 +76,9 @@ export function Footer() {
                 Focus
               </p>
               <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                <li>AI Product Strategy</li>
+                <li>AI Strategy &amp; Governance</li>
                 <li>Energy &amp; Regulation</li>
-                <li>AdTech Governance</li>
+                <li>AdTech &amp; Campaign Operations</li>
                 <li>Telecom &amp; OTT Platforms</li>
               </ul>
             </div>

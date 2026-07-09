@@ -70,7 +70,7 @@ export function ProjectOverviewCard({
 
       <Link
         href={`/projects/${project.slug}`}
-        className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-slate-300"
       >
         Read case study
         <ArrowUpRight className="size-3.5" />

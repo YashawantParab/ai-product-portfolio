@@ -18,7 +18,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { DecisionCard } from "@/components/decision-card";
 import { MetricCard } from "@/components/metric-card";
 import { ImpactBarChart, RiskDonutChart } from "@/components/impact-chart";
-import { ProductModuleCard } from "@/components/product-module-card";
+import { ProductModules } from "@/components/product-modules";
 import { RoadmapTimeline } from "@/components/roadmap-timeline";
 import { ProductLeadershipTakeaway } from "@/components/product-leadership-takeaway";
 import { CTASection } from "@/components/cta-section";
@@ -126,9 +126,9 @@ export default async function CaseStudyPage({
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
-            eyebrow="AI strategy"
+            eyebrow="AI leverage"
             title="Where AI is used — and where it isn't"
-            description="AI is used to assist judgment, not to replace accountability. Every recommendation is explainable and every high-risk action is reviewable."
+            description="AI is scoped in as one execution lever inside the product strategy, not the strategy itself. Every recommendation is explainable and every high-risk action is reviewable."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {project.aiSystem.map((item, i) => {
@@ -138,8 +138,8 @@ export default async function CaseStudyPage({
                   key={item.title}
                   className="rounded-xl border border-white/10 bg-slate-section/60 p-5"
                 >
-                  <div className="flex size-9 items-center justify-center rounded-full bg-cyan-400/10">
-                    <Icon className="size-4.5 text-cyan-400" />
+                  <div className="flex size-9 items-center justify-center rounded-full bg-indigo-400/10">
+                    <Icon className="size-4.5 text-indigo-300" />
                   </div>
                   <p className="mt-3 text-sm font-semibold text-white">
                     {item.title}
@@ -162,8 +162,25 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Architecture */}
+      {/* Core product modules */}
       <section className="border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+          <SectionHeader
+            eyebrow="Product system"
+            title="Core Product Modules"
+            description="The product broken into its core operating modules — what each one does, who it's built for, and why it matters, before the architecture behind it."
+          />
+          <div className="mt-10">
+            <ProductModules modules={project.productModules} accent={project.accent} />
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-slate-400">
+            These modules define the product surface before the architecture and roadmap decisions.
+          </p>
+        </div>
+      </section>
+
+      {/* Architecture */}
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader eyebrow="System architecture" title="Architecture" />
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300">
@@ -176,7 +193,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Key product decisions */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Product judgment"
@@ -192,7 +209,7 @@ export default async function CaseStudyPage({
       </section>
 
       {/* MVP scope */}
-      <section className="border-b border-white/10 bg-navy">
+      <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Scope discipline"
@@ -237,12 +254,12 @@ export default async function CaseStudyPage({
       </section>
 
       {/* Metrics and impact model */}
-      <section className="border-b border-white/10 bg-navy-deep">
+      <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <SectionHeader
             eyebrow="Impact model"
             title={project.metricsFramingLabel}
-            description="These figures are a target impact model built to show how this system's output would be measured — not results from a live enterprise deployment."
+            description="These figures are a target impact model — the framework this system's output would be measured against, not results from a live enterprise deployment."
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {project.metrics.map((metric, i) => (
@@ -252,26 +269,6 @@ export default async function CaseStudyPage({
           <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <ImpactBarChart metrics={project.metrics} />
             <RiskDonutChart slices={project.riskDistribution} />
-          </div>
-        </div>
-      </section>
-
-      {/* Product modules */}
-      <section className="border-b border-white/10 bg-navy">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <SectionHeader
-            eyebrow="Product surface"
-            title="Product modules"
-            description="Case study build — module layouts shown here represent the intended product surface."
-          />
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {project.modules.map((module) => (
-              <ProductModuleCard
-                key={module.title}
-                module={module}
-                accent={project.accent}
-              />
-            ))}
           </div>
         </div>
       </section>
@@ -306,7 +303,7 @@ export default async function CaseStudyPage({
         primaryHref="/projects"
         secondaryLabel="Request Code Walkthrough"
         secondaryHref={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
-          `Code walkthrough request — ${project.title}`,
+          `Code walkthrough request - ${project.title}`,
         )}`}
       />
     </>

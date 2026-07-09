@@ -67,7 +67,7 @@ export function ImpactBarChart({ metrics }: { metrics: MetricData[] }) {
           <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(148,163,184,0.06)" }} />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={56}>
             {data.map((_, i) => (
-              <Cell key={i} fill="#22d3ee" fillOpacity={1 - i * 0.12} />
+              <Cell key={i} fill="#10b981" fillOpacity={1 - i * 0.12} />
             ))}
           </Bar>
         </BarChart>

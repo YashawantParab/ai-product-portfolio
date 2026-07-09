@@ -16,7 +16,7 @@ export function WorkflowDiagram({ steps }: { steps: WorkflowStep[] }) {
           className="flex flex-col rounded-xl border border-white/10 bg-slate-section/60 p-4"
         >
           <div className="flex items-center gap-2">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-xs font-semibold text-cyan-400">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white">
               {i + 1}
             </span>
             <p className="text-sm font-semibold text-white">{step.title}</p>

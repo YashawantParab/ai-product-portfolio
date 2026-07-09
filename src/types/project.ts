@@ -1,4 +1,5 @@
 export type DomainFilter =
+  | "adtech-campaign-ops"
   | "ai-governance"
   | "energy-regulation"
   | "telecom-connectivity"
@@ -45,8 +46,13 @@ export interface RiskSlice {
 }
 
 export interface ProductModule {
-  title: string;
-  description: string;
+  name: string;
+  purpose: string;
+  primaryUser: string;
+  productValue: string;
+  icon: string;
+  /** Optional small tag, e.g. "Decision Layer", "Review Layer", "Operator View", "Insights Layer". */
+  layer?: string;
 }
 
 export interface RoadmapPhase {
@@ -76,7 +82,7 @@ export interface Project {
   tags: string[];
   businessProblem: string;
   outcome: string;
-  accent: "ai" | "value" | "risk" | "danger";
+  accent: "ai" | "value" | "risk" | "danger" | "ops";
 
   /** One-line positioning shown in the case study hero. */
   positioning: string;
@@ -94,6 +100,8 @@ export interface Project {
   aiSystem: AiSystemPrinciple[];
   /** Section 6 — AI strategy: where AI is deliberately not used. */
   aiNotUsed: string;
+  /** Section 6.5 — Core product modules: the product surface, shown before architecture. */
+  productModules: ProductModule[];
   /** Section 7 — System architecture, framed from a product leader's perspective. */
   architectureFraming: string;
   architecture: ArchitectureLayer[];
@@ -105,7 +113,6 @@ export interface Project {
   metricsFramingLabel: string;
   metrics: MetricData[];
   riskDistribution: RiskSlice[];
-  modules: ProductModule[];
   /** Section 11 — Roadmap. */
   roadmap: RoadmapPhase[];
   /** Section 12 — Product leadership takeaway. */

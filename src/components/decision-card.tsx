@@ -13,7 +13,7 @@ export function DecisionCard({ decision, index = 0 }: { decision: DecisionCardDa
       className="rounded-2xl border border-white/10 bg-slate-section/60 p-5 sm:p-6"
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-xs font-bold text-cyan-400">
+        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 font-mono text-xs font-bold text-white">
           {index + 1}
         </span>
         <p className="text-base font-semibold leading-snug text-white">

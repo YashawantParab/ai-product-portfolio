@@ -46,7 +46,7 @@ function FilterButton({
       className={cn(
         "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
         active
-          ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-300"
+          ? "border-white/30 bg-white/10 text-white"
           : "border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200",
       )}
     >

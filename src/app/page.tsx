@@ -1,139 +1,86 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/section-header";
 import { ProjectCard } from "@/components/project-card";
 import { DecisionSystemDiagram } from "@/components/decision-system-diagram";
-import { WorkflowDiagram } from "@/components/workflow-diagram";
 import { CTASection } from "@/components/cta-section";
 import { projects } from "@/data/projects";
-import { Brain, Workflow, Layers, LineChart } from "lucide-react";
+import { GithubIcon } from "@/components/icons";
 
-const TRUST_POINTS = [
-  "Senior PM / Product Owner — HEMS & VPP, Hanwha Qcells",
-  "Cross-functional across product, engineering, regulatory, and vendor ecosystems",
-  "Case studies across energy, AdTech, telecom, and OTT domains",
-  "Technical fluency: Python, SQL, APIs, cloud/data tooling",
-];
-
-const STRENGTHS = [
-  {
-    icon: Brain,
-    title: "AI Product Strategy",
-    description:
-      "Defining where AI improves decision quality versus where it introduces unmanaged risk.",
-  },
-  {
-    icon: Workflow,
-    title: "Complex Workflow Design",
-    description:
-      "Mapping messy, multi-stakeholder operational workflows into clear product flows.",
-  },
-  {
-    icon: Layers,
-    title: "Technical Product Architecture",
-    description:
-      "Working fluently across frontend, backend, data, and vector search decisions with engineering.",
-  },
-  {
-    icon: LineChart,
-    title: "Business Impact Thinking",
-    description:
-      "Connecting every product decision to revenue, compliance, or customer-experience outcomes.",
-  },
-];
-
-const OPERATING_MODEL = [
-  {
-    title: "Discover",
-    description: "User pain, business context, and technical constraints.",
-  },
-  {
-    title: "Define",
-    description: "Problem framing, scope, and success metrics.",
-  },
-  {
-    title: "Prototype",
-    description: "Clickable or product MVP with a real API/data flow.",
-  },
-  {
-    title: "Validate",
-    description: "Scenario testing, edge cases, and decision quality.",
-  },
-  {
-    title: "Launch",
-    description: "Roadmap sequencing, rollout, and stakeholder alignment.",
-  },
-  {
-    title: "Measure",
-    description: "Adoption, risk reduction, efficiency, and revenue/customer impact.",
-  },
-  {
-    title: "Iterate",
-    description: "Improve the model, workflow, UX, and governance.",
-  },
-];
+const PROOF_POINTS = ["Energy", "AdTech", "Telecom", "Media Platforms", "AI-enabled Product Systems"];
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/10 bg-navy">
-        <div className="bg-grid absolute inset-0 opacity-30" />
+        <div className="bg-grid absolute inset-0 opacity-[0.15]" />
         <div
-          className="pointer-events-none absolute -top-40 left-1/3 h-[32rem] w-[32rem] rounded-full opacity-20 blur-3xl"
-          style={{ background: "radial-gradient(circle, #22d3ee, transparent 70%)" }}
+          className="pointer-events-none absolute -top-40 left-[8%] h-[28rem] w-[28rem] rounded-full opacity-[0.07] blur-3xl"
+          style={{ background: "radial-gradient(circle, #f59e0b, transparent 70%)" }}
           aria-hidden
         />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
+        <div
+          className="pointer-events-none absolute -bottom-48 right-[6%] h-[30rem] w-[30rem] rounded-full opacity-[0.07] blur-3xl"
+          style={{ background: "radial-gradient(circle, #10b981, transparent 70%)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-32">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               Senior Product Manager &middot; AI Strategy &amp; Execution
             </p>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
-              Senior Product Manager turning complex, regulated domains into
-              AI-enabled product strategy and execution.
+            <h1 className="mt-6 text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl md:text-[3.6rem] md:leading-[1.1]">
+              From Complexity to Product Clarity.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              I turn messy business, regulatory, and technical workflows into
-              AI-enabled products with clear user value, human-in-the-loop
-              control, auditability, and measurable business impact — across
-              energy, AdTech, telecom, and media platforms. Based in Berlin.
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+              I work at the intersection of product strategy, regulated
+              domains, platform complexity, and AI-enabled execution &mdash;
+              turning ambiguous business problems into clear product
+              direction, workflows, and measurable outcomes.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.15em] text-slate-500">
+              {PROOF_POINTS.join(" · ")}
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button
                 size="lg"
-                className="bg-cyan-400 text-navy hover:bg-cyan-300"
+                className="bg-white text-navy hover:bg-slate-200"
                 render={<Link href="/projects" />}
               >
-                View Case Studies
+                View Projects
                 <ArrowRight className="ml-1.5 size-4" />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
-                render={<Link href="/resume" />}
+                render={<Link href="/product-approach" />}
               >
-                View Resume
+                Product Approach
+              </Button>
+              <Button
+                size="lg"
+                variant="ghost"
+                className="text-slate-300 hover:text-white"
+                render={
+                  <a
+                    href="https://github.com/YashawantParab"
+                    target="_blank"
+                    rel="noreferrer"
+                  />
+                }
+              >
+                <GithubIcon className="size-4" />
+                View GitHub Profile
               </Button>
             </div>
           </div>
 
           <DecisionSystemDiagram />
-        </div>
-
-        {/* Trust bar */}
-        <div className="relative border-t border-white/10">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST_POINTS.map((point) => (
-              <div key={point} className="flex items-start gap-2.5">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan-400" />
-                <p className="text-sm font-medium text-slate-300">{point}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -142,8 +89,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
           <SectionHeader
             eyebrow="Selected work"
-            title="Case studies in AI-enabled product decisions"
-            description="Four case studies, each covering a distinct operational domain and a distinct pattern of AI-assisted decision-making."
+            title="Product systems built from real operational complexity"
+            description="Five product systems, each covering a distinct domain and a distinct pattern of product judgment under regulatory, platform, or operational constraint."
           />
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {projects.map((project, i) => (
@@ -153,46 +100,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core strengths */}
+      {/* Product approach teaser */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <SectionHeader
-            eyebrow="Strengths"
-            title="Where this experience is strongest"
-            align="center"
-            className="mx-auto"
-          />
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STRENGTHS.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-white/10 bg-slate-section/50 p-6"
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-cyan-400/10">
-                  <s.icon className="size-5 text-cyan-400" />
-                </div>
-                <p className="mt-4 text-base font-semibold text-white">
-                  {s.title}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  {s.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product operating model */}
-      <section className="border-b border-white/10 bg-navy">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <SectionHeader
-            eyebrow="How I work"
-            title="Product operating model"
-            description="The same operating rhythm runs through every case study below."
-          />
-          <div className="mt-10">
-            <WorkflowDiagram steps={OPERATING_MODEL} />
+          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+                How I work
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
+                Product strategy first. AI where it earns its place.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+                Every case study follows the same discipline: frame the
+                business problem, decide the product strategy, then scope AI
+                as one execution lever among several &mdash; never the
+                starting point.
+              </p>
+            </div>
+            <Link
+              href="/product-approach"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-slate-100 transition-colors hover:border-white/30 hover:bg-white/5"
+            >
+              See the product approach
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         </div>
       </section>

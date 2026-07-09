@@ -11,44 +11,48 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export const CURRENT_ROLE: CareerRole = {
-  title: "Senior Product Manager / Product Owner — HEMS & VPP",
-  company: "Hanwha Qcells GmbH",
-  location: "Berlin, Germany",
-  period: "Current",
-  bullets: [
-    "Own the product roadmap and product ownership for Home Energy Management System (HEMS) and Virtual Power Plant (VPP)-related workstreams.",
-    "Work across product, software, service, R&D, HQ, vendor, installer, and regulatory/compliance stakeholders to align execution.",
-    "Manage multi-vendor integration and interoperability across HEMS, smart meter gateway/control-box, inverter, battery, EV charger, heat pump, and smart device ecosystems.",
-    "Direct Gen1-to-Gen2 HEMS product direction, multi-vendor strategy, dynamic tariff support, VPP readiness, grid interaction, and installer/service enablement.",
-    "Create and coordinate installer and product enablement material — quick guides, warranty/FAQ content, training support, compatibility clarification, and launch-readiness documentation.",
-    "Translate §14a EnWG and related regulatory/operational complexity into product decisions, roadmap priorities, technical requirements, and stakeholder-aligned execution.",
-  ],
-};
-
-export const EARLIER_ROLES: CareerRole[] = [
+export const ROLES: CareerRole[] = [
   {
-    title: "Software Engineer",
-    company: "",
-    location: "",
-    period: "Earlier",
+    title: "Senior Product Manager",
+    company: "Hanwha Qcells GmbH",
+    location: "Berlin, Germany",
+    period: "Jun 2023 – Sep 2025",
     bullets: [
-      "Built production software with Python, SQL, APIs, and cloud/data tooling before moving into product leadership.",
+      "Sole product owner of a Home Energy Management System (HEMS) across DACH and wider European markets.",
+      "Owned product scope across solar, battery storage, EV charging, heat pumps, dynamic tariffs, VPP readiness, smart metering/control topics, grid interaction, and regulated energy workflows.",
+      "Led roadmap, product strategy, GTM, stakeholder alignment, vendor/partner coordination, installer/service enablement, and launch-readiness work.",
+      "Scaled HEMS product direction toward a 30,000+ device base.",
+      "Delivered €450K in annual savings through renegotiated supplier and partner terms.",
+      "Improved a key partner service level to 99.1%.",
+      "Worked within the regulated German energy context, including §14a EnWG, §9 EEG, smart metering, dynamic tariffs, VPP, and Direktvermarktung.",
     ],
   },
   {
-    title: "Data Science Intern",
-    company: "",
-    location: "",
-    period: "Earlier",
-    bullets: ["Applied ML/NLP and dashboarding work to real data and reporting problems."],
+    title: "Product Manager",
+    company: "BMW Group",
+    location: "Munich, Germany",
+    period: "Jul 2021 – Mar 2023",
+    bullets: [
+      "Owned an API-driven Big Data platform built on Palantir Foundry and AWS.",
+      "Platform processed 10M+ daily events across 20+ integrated systems.",
+      "Treated the platform itself as a product, with its own roadmap and adoption metrics.",
+      "Reduced breakages by 18%, cut latency by 35%, and enabled 3x growth in platform usage.",
+      "Drove the canonical data model, standardized schemas, technical decisions, stakeholder alignment, and scaled-agile execution.",
+      "Translated technical architecture and data topics into product decisions and senior stakeholder recommendations.",
+    ],
   },
   {
-    title: "Student / Research Assistant",
-    company: "",
-    location: "",
-    period: "Earlier",
-    bullets: ["Early technical and research foundation in data and analytical methods."],
+    title: "Product Lead / Software Engineer",
+    company: "IBM India",
+    location: "Mumbai, India",
+    period: "Jun 2016 – Oct 2018",
+    bullets: [
+      "Started as a Software Engineer working with SQL, Python, and backend services.",
+      "Promoted to Product Lead.",
+      "Owned 7 regulated insurance products end to end.",
+      "Worked on product structure, pricing logic, business model, REST API integrations, and marketplace distribution.",
+      "Awarded IBM Star Performer.",
+    ],
   },
 ];
 
@@ -58,9 +62,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       "Roadmap ownership",
       "Multi-vendor & platform strategy",
-      "Gen1 → Gen2 product direction",
       "Regulatory-to-product translation",
       "MVP scoping & sequencing",
+      "GTM & launch readiness",
       "Cross-functional stakeholder alignment",
     ],
   },
@@ -79,22 +83,20 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       "Python & SQL",
       "APIs & system integration",
-      "Cloud & data tooling",
+      "Cloud & data platforms (AWS, Palantir Foundry)",
       "Technical requirements authoring",
-      "Dashboards & reporting",
+      "Canonical data modeling",
       "Architecture-literate PM execution",
     ],
   },
   {
     title: "Domain Expertise",
     skills: [
-      "HEMS",
-      "VPP / BESS readiness",
-      "Dynamic tariffs",
-      "Smart meter gateway / control-box integration",
-      "Inverter, battery, EV charger, heat pump interoperability",
-      "Grid interaction",
-      "§14a EnWG compliance",
+      "HEMS / VPP / BESS readiness",
+      "Dynamic tariffs & smart metering",
+      "Grid interaction & §14a EnWG / §9 EEG compliance",
+      "Big data platforms & canonical data models",
+      "Regulated insurance products",
       "Installer / service enablement",
     ],
   },
@@ -102,7 +104,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const CAREER_DOMAINS = [
   "Energy / HEMS / VPP / BESS",
-  "AdTech / AI governance (case study domain)",
+  "AdTech / campaign operations (case study domain)",
+  "AI governance / agent operations (case study domain)",
   "Telecom / home connectivity (case study domain)",
   "OTT / SmartTV platforms (case study domain)",
 ];

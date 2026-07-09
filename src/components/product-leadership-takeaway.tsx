@@ -7,8 +7,8 @@ export function ProductLeadershipTakeaway({ takeaway }: { takeaway: ProductTakea
       icon: Lightbulb,
       label: "Product judgment",
       text: takeaway.judgment,
-      accent: "text-cyan-400",
-      bg: "bg-cyan-400/10",
+      accent: "text-white",
+      bg: "bg-white/10",
     },
     {
       icon: Scale,

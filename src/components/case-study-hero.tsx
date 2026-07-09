@@ -3,15 +3,16 @@ import { ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TagPill } from "@/components/tag-pill";
 import type { Project } from "@/types/project";
-import { accentText } from "@/lib/accent";
+import { accentText, accentHex } from "@/lib/accent";
+import { GithubIcon } from "@/components/icons";
 
 export function CaseStudyHero({ project }: { project: Project }) {
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-navy">
       <div className="bg-grid absolute inset-0 opacity-30" />
       <div
-        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #22d3ee, transparent 70%)" }}
+        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full opacity-[0.09] blur-3xl"
+        style={{ background: `radial-gradient(circle, ${accentHex[project.accent]}, transparent 70%)` }}
         aria-hidden
       />
       <div className="relative mx-auto max-w-5xl px-6 pb-16 pt-10 sm:pb-20 sm:pt-14">
@@ -43,10 +44,18 @@ export function CaseStudyHero({ project }: { project: Project }) {
           <Button
             variant="outline"
             className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
+            render={<Link href="/contact" />}
+          >
+            <Mail className="size-4" />
+            Contact Me
+          </Button>
+          <Button
+            variant="outline"
+            className="border-white/15 bg-transparent text-slate-100 hover:bg-white/5"
             render={
               <a
                 href={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
-                  `Code walkthrough request — ${project.title}`,
+                  `Code walkthrough request - ${project.title}`,
                 )}`}
               />
             }
@@ -57,14 +66,20 @@ export function CaseStudyHero({ project }: { project: Project }) {
           <Button
             variant="ghost"
             className="text-slate-400 hover:text-white"
-            render={<Link href="/projects" />}
+            render={
+              <a
+                href="https://github.com/YashawantParab"
+                target="_blank"
+                rel="noreferrer"
+              />
+            }
           >
-            <ArrowLeft className="size-4" />
-            All case studies
+            <GithubIcon className="size-4" />
+            View GitHub Profile
           </Button>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Repository is private. Happy to walk through the code directly.
+          Project code is available on request &mdash; request a walkthrough or see my GitHub profile.
         </p>
       </div>
     </section>

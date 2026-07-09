@@ -6,7 +6,7 @@ import { CareerTrackRecord } from "@/components/career-track-record";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Professional profile of Yashawant Parab, Senior Product Manager based in Berlin, focused on AI-enabled products for complex operational and regulated domains.",
+    "I am a Senior Product Manager based in Berlin, focused on translating complex domains into product strategy, AI-enabled workflows, and measurable execution.",
 };
 
 export default function AboutPage() {
@@ -14,7 +14,7 @@ export default function AboutPage() {
     <>
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
             About
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
@@ -22,12 +22,12 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-8 text-lg leading-relaxed text-slate-300">
-            Yashawant Parab is a Senior Product Manager based in Berlin,
-            focused on AI-enabled products for complex operational and
-            regulated domains. His work combines product strategy, technical
-            architecture, hands-on prototyping, data/AI workflows, and
-            stakeholder execution across energy, AdTech, telecom, and media
-            platforms.
+            I am a Senior Product Manager based in Berlin, focused on
+            translating complex domains into product strategy, AI-enabled
+            workflows, and measurable execution. My work combines product
+            strategy, technical architecture, hands-on prototyping, data/AI
+            workflows, and stakeholder execution across energy, AdTech,
+            telecom, and media platforms.
           </p>
           <p className="mt-5 text-base leading-relaxed text-slate-400">
             The consistent thread across that work is decision quality:
@@ -40,7 +40,7 @@ export default function AboutPage() {
             answer applied everywhere.
           </p>
           <p className="mt-5 text-base leading-relaxed text-slate-400">
-            That approach carries through to how he builds: prototyping
+            That approach carries through to how I build: prototyping
             product flows and API/data models directly, reviewing
             architecture decisions with engineering rather than handing off a
             spec, and treating governance, auditability, and human-in-the-loop
@@ -63,17 +63,17 @@ export default function AboutPage() {
 
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="How he works" title="Operating principles" />
+          <SectionHeader eyebrow="How I work" title="Operating principles" />
           <ul className="mt-8 space-y-5">
             {[
-              "Start from the operational risk or business cost, not the technology — AI is scoped in only where it improves a decision that's actually being made today.",
-              "Keep a human in the loop wherever a decision is hard to reverse or carries compliance, revenue, or safety weight.",
-              "Design for auditability from the first version, not as a retrofit once something breaks.",
-              "Work close enough to the architecture to make informed tradeoffs with engineering, not just prioritize a backlog.",
-              "Tie every roadmap decision back to a measurable operational, revenue, compliance, or customer-experience outcome.",
+              "I start from the operational risk or business cost, not the technology — AI is scoped in only where it improves a decision that's actually being made today.",
+              "I keep a human in the loop wherever a decision is hard to reverse or carries compliance, revenue, or safety weight.",
+              "I design for auditability from the first version, not as a retrofit once something breaks.",
+              "I work close enough to the architecture to make informed tradeoffs with engineering, not just prioritize a backlog.",
+              "I tie every roadmap decision back to a measurable operational, revenue, compliance, or customer-experience outcome.",
             ].map((point) => (
               <li key={point} className="flex gap-3 text-base leading-relaxed text-slate-300">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-cyan-400" />
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-amber-500" />
                 {point}
               </li>
             ))}

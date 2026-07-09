@@ -7,14 +7,14 @@ export const projects: Project[] = [
   {
     slug: "adops-signal",
     title: "AdOps Signal",
-    domain: "AdTech / AI Governance",
-    domainFilter: "ai-governance",
+    domain: "AdTech / Campaign Operations",
+    domainFilter: "adtech-campaign-ops",
     oneLiner:
-      "Transforms campaign delivery signals, policy ambiguity, and brand-safety risks into explainable decisions, recommended actions, and auditable human approvals.",
+      "Transforms campaign delivery signals, pacing anomalies, policy checks, and brand-safety risks into clear operational decisions, recommended actions, and accountable approvals.",
     tags: [
-      "Campaign governance",
-      "RAG",
-      "Policy reasoning",
+      "Campaign operations",
+      "Delivery & pacing",
+      "Policy checks",
       "Risk scoring",
       "Approval workflows",
       "Audit trail",
@@ -22,12 +22,13 @@ export const projects: Project[] = [
     businessProblem:
       "Campaign teams face underdelivery, brand-safety risk, policy ambiguity, and manual approval bottlenecks.",
     outcome:
-      "Transforms campaign signals into explainable risk decisions, recommended actions, and auditable approvals.",
-    accent: "ai",
+      "Turns scattered campaign signals into clear operational decisions, recommended actions, and accountable approvals.",
+    accent: "ops",
 
-    positioning: "AI-enabled campaign governance product for AdTech teams.",
+    positioning:
+      "Campaign operations product for AdTech teams managing delivery risk, policy ambiguity, brand-safety checks, and approval workflows.",
     strategicContext:
-      "AdOps teams sit at the intersection of revenue, brand safety, and policy compliance, but they typically make high-stakes calls from scattered dashboards and tribal knowledge. AdOps Signal is a decision-system case study built to show how a senior product leader reduces decision latency without removing accountability: campaign signals are triaged automatically, policy is checked against a governed knowledge base, and every recommendation carries a confidence score and an audit trail. Nothing ships without a human approval on high-risk calls. This case study demonstrates product judgment on where AI should assist versus decide, and how to design for enterprise trust from the first version.",
+      "AdOps teams sit at the intersection of revenue, brand safety, and policy compliance, but they typically make high-stakes calls from scattered dashboards and tribal knowledge. AdOps Signal is a campaign-operations case study that shows how a senior product leader reduces decision latency without removing accountability: campaign signals are triaged automatically, policy is checked against a governed knowledge base, and every recommendation carries a confidence score and an audit trail. Nothing ships without a human approval on high-risk calls. This case study demonstrates product judgment on where AI should assist versus decide inside a media-operations workflow, and how to design for enterprise trust from the first version.",
     productChallenge:
       "AdOps teams operate with scattered signals: campaign delivery gap, spend variance, publisher policy, brand safety, targeting setup, and creative or VAST tag issues. When these signals aren't connected, small problems compound into revenue loss, policy violations, client dissatisfaction, and manual escalation overload. Reviewing a single flagged campaign today means pulling data from a delivery dashboard, a policy wiki, a spend report, and a ticket queue, then applying judgment that varies by reviewer. The risk isn't just operational delay — it's inconsistent decisions on the exact area where AdOps organizations answer directly to legal, finance, and client trust teams.",
     targetUsers: [
@@ -266,27 +267,51 @@ export const projects: Project[] = [
       },
     ],
     riskDistribution: [
-      { name: "Delivery pacing", value: 34, color: "#22d3ee" },
+      { name: "Delivery pacing", value: 34, color: "#818cf8" },
       { name: "Brand safety", value: 26, color: "#ef4444" },
       { name: "Policy ambiguity", value: 22, color: "#f59e0b" },
       { name: "Spend variance", value: 18, color: "#10b981" },
     ],
-    modules: [
+    productModules: [
       {
-        title: "Risk queue",
-        description: "Prioritized list of flagged campaigns with severity, confidence, and recommended action.",
+        name: "Campaign Risk Queue",
+        purpose: "Prioritizes campaigns with pacing, delivery, policy, or brand-safety risk.",
+        primaryUser: "AdOps Manager / Campaign Manager",
+        productValue: "Reduces manual triage and highlights revenue-risk campaigns.",
+        icon: "alertTriangle",
+        layer: "Decision Layer",
       },
       {
-        title: "Decision detail view",
-        description: "Retrieved policy citations, rule outputs, and LLM rationale behind a single recommendation.",
+        name: "Policy & Brand-Safety Check",
+        purpose: "Checks campaign setup, creative signals, targeting, and publisher constraints against policy logic.",
+        primaryUser: "Policy Reviewer / AdOps Manager",
+        productValue: "Makes approval decisions more consistent and explainable.",
+        icon: "shieldCheck",
+        layer: "Review Layer",
       },
       {
-        title: "Approval workspace",
-        description: "Reviewer interface for approving, rejecting, or requesting more evidence on a recommendation.",
+        name: "Recommendation & Action Panel",
+        purpose: "Shows recommended next actions such as approve, hold, adjust targeting, review creative, or escalate.",
+        primaryUser: "Campaign Manager",
+        productValue: "Converts risk signals into operational action.",
+        icon: "lightbulb",
+        layer: "Operator View",
       },
       {
-        title: "Portfolio impact view",
-        description: "Revenue at risk, SLA exposure, and reviewer throughput across the full campaign book.",
+        name: "Human Approval Workflow",
+        purpose: "Keeps high-risk decisions accountable through review, approval, and audit trail.",
+        primaryUser: "AdOps Lead / Reviewer",
+        productValue: "Balances speed with brand, revenue, and compliance risk.",
+        icon: "userCheck",
+        layer: "Review Layer",
+      },
+      {
+        name: "Campaign Impact View",
+        purpose: "Links risk decisions to delivery gap, spend variance, SLA pressure, and affected campaigns.",
+        primaryUser: "Revenue Operations / Product Lead",
+        productValue: "Connects AdOps decisions to business impact.",
+        icon: "barChart",
+        layer: "Insights Layer",
       },
     ],
     roadmap: [
@@ -556,26 +581,50 @@ export const projects: Project[] = [
     ],
     riskDistribution: [
       { name: "Tariff & pricing rules", value: 30, color: "#f59e0b" },
-      { name: "Grid participation (VPP/BESS)", value: 28, color: "#22d3ee" },
+      { name: "Grid participation (VPP/BESS)", value: 28, color: "#818cf8" },
       { name: "Metering & data reporting", value: 24, color: "#10b981" },
       { name: "Consumer protection", value: 18, color: "#ef4444" },
     ],
-    modules: [
+    productModules: [
       {
-        title: "Document intake",
-        description: "Upload and parsing view for incoming regulatory publications and amendments.",
+        name: "Regulation Intake",
+        purpose: "Ingests regulatory documents, consultation papers, or policy changes.",
+        primaryUser: "Regulatory Affairs / Product Manager",
+        productValue: "Creates a structured entry point for regulation-to-product analysis.",
+        icon: "inbox",
+        layer: "Operator View",
       },
       {
-        title: "Impact map",
-        description: "Visual mapping of a regulation to affected capabilities, owners, and severity.",
+        name: "Obligation & Entity Extraction",
+        purpose: "Extracts affected obligations, deadlines, market actors, assets, and control requirements.",
+        primaryUser: "Compliance Lead / Product Owner",
+        productValue: "Reduces ambiguity in regulatory interpretation.",
+        icon: "fileSearch",
+        layer: "Decision Layer",
       },
       {
-        title: "Review workspace",
-        description: "Side-by-side source text and extracted obligations for regulatory affairs sign-off.",
+        name: "Product Capability Mapping",
+        purpose: "Maps regulatory changes to affected product features, integrations, devices, and workflows.",
+        primaryUser: "Energy Product Manager",
+        productValue: "Turns regulation into product scope.",
+        icon: "workflow",
+        layer: "Decision Layer",
       },
       {
-        title: "Compliance portfolio view",
-        description: "Cross-regulation dashboard of deadlines, open actions, and exposure by market.",
+        name: "Risk & Deadline Prioritization",
+        purpose: "Scores urgency, compliance risk, customer impact, and roadmap pressure.",
+        primaryUser: "Product Leadership / Strategy Lead",
+        productValue: "Helps sequence the roadmap under regulatory pressure.",
+        icon: "alertTriangle",
+        layer: "Insights Layer",
+      },
+      {
+        name: "Backlog Action Generator",
+        purpose: "Converts impact findings into backlog-ready actions with owner, priority, and rationale.",
+        primaryUser: "Product Owner / Delivery Lead",
+        productValue: "Bridges regulatory analysis and execution.",
+        icon: "listTodo",
+        layer: "Operator View",
       },
     ],
     roadmap: [
@@ -641,7 +690,7 @@ export const projects: Project[] = [
 
     positioning: "Closed-loop connectivity assurance product for telecom teams.",
     strategicContext:
-      "Most telecom operators find out about a home connectivity problem when the customer calls in already frustrated. HomeNet Assurance is a concept-to-MVP case study that shows how to close that loop: telemetry from routers and mesh devices is classified into likely root causes, support agents get an explainable diagnosis instead of a raw alert, and every fix is verified rather than assumed. This case study is built to show product thinking that connects a technical signal all the way through to customer experience and support cost — the discipline telecom product organizations most need from a senior PM in this space.",
+      "Most telecom operators find out about a home connectivity problem when the customer calls in already frustrated. HomeNet Assurance is a concept-to-MVP case study that shows how to close that loop: telemetry from routers and mesh devices is classified into likely root causes, support agents get an explainable diagnosis instead of a raw alert, and every fix is verified rather than assumed. This case study shows product thinking that connects a technical signal all the way through to customer experience and support cost — the discipline telecom product organizations most need from a senior PM in this space.",
     productChallenge:
       "Home connectivity teams often learn about a customer's Wi-Fi or connectivity problem only after the customer complains, by which point the experience has already degraded and a support cost has already been incurred. Router, mesh, and device telemetry exists, but it typically sits in a network operations view disconnected from customer experience and support tooling. Product and support teams need earlier detection, a reliable root-cause diagnosis rather than a raw alert, and a way to guide remediation and confirm it actually worked — without turning every household into a truck roll.",
     targetUsers: [
@@ -842,27 +891,51 @@ export const projects: Project[] = [
       },
     ],
     riskDistribution: [
-      { name: "Coverage gap", value: 32, color: "#22d3ee" },
+      { name: "Coverage gap", value: 32, color: "#818cf8" },
       { name: "Interference", value: 26, color: "#f59e0b" },
       { name: "Firmware", value: 22, color: "#10b981" },
       { name: "Device-specific", value: 20, color: "#ef4444" },
     ],
-    modules: [
+    productModules: [
       {
-        title: "Household health view",
-        description: "Real-time connectivity status and history for a single household.",
+        name: "Home Network Health View",
+        purpose: "Shows router, mesh, Wi-Fi, device, and connectivity health in one place.",
+        primaryUser: "Home Connectivity Product Manager / Support Lead",
+        productValue: "Converts technical telemetry into customer experience visibility.",
+        icon: "activity",
+        layer: "Insights Layer",
       },
       {
-        title: "Diagnosis panel",
-        description: "Agent-facing root-cause explanation with confidence score and recommended fix.",
+        name: "Issue Detection Engine",
+        purpose: "Detects repeated drops, weak Wi-Fi zones, mesh instability, device congestion, and CPE anomalies.",
+        primaryUser: "Network Operations / Support Agent",
+        productValue: "Finds issues before or during customer escalation.",
+        icon: "radar",
+        layer: "Decision Layer",
       },
       {
-        title: "Remediation tracker",
-        description: "Status of applied fixes and post-fix verification results.",
+        name: "Root-Cause Diagnosis",
+        purpose: "Classifies likely causes such as coverage, interference, device load, firmware, or WAN instability.",
+        primaryUser: "Support Agent / Field Service",
+        productValue: "Reduces guesswork and improves first-contact resolution.",
+        icon: "stethoscope",
+        layer: "Decision Layer",
       },
       {
-        title: "Portfolio quality dashboard",
-        description: "Aggregated Wi-Fi quality score, deflection rate, and repeat-issue trends.",
+        name: "Remediation Workflow",
+        purpose: "Recommends actions such as channel change, mesh repositioning, firmware check, reboot, or escalation.",
+        primaryUser: "Support Agent / Customer Operations",
+        productValue: "Turns diagnosis into guided resolution.",
+        icon: "wrench",
+        layer: "Operator View",
+      },
+      {
+        name: "Verification Loop",
+        purpose: "Confirms whether the issue improved after remediation.",
+        primaryUser: "Product Operations / Support Lead",
+        productValue: "Creates a closed-loop assurance model instead of one-time troubleshooting.",
+        icon: "refreshCcw",
+        layer: "Review Layer",
       },
     ],
     roadmap: [
@@ -924,7 +997,7 @@ export const projects: Project[] = [
 
     positioning: "OTT/SmartTV platform control product for release and quality decisions.",
     strategicContext:
-      "OTT and SmartTV platforms ship into an unusually fragmented device landscape — different OS versions, player SDKs, certification requirements, and network conditions — where a release that's clean on one platform can silently break playback on another. StreamOS Control Plane is a product operating model focused on the release-decision problem specifically: it scores rollout risk by device segment, flags certification blockers, and gives product and engineering leaders one view to decide whether to continue, pause, or roll back a release. It is built to show governance thinking applied to platform releases, not just KPI monitoring.",
+      "OTT and SmartTV platforms ship into an unusually fragmented device landscape — different OS versions, player SDKs, certification requirements, and network conditions — where a release that's clean on one platform can silently break playback on another. StreamOS Control Plane is a product operating model focused on the release-decision problem specifically: it scores rollout risk by device segment, flags certification blockers, and gives product and engineering leaders one view to decide whether to continue, pause, or roll back a release. It shows governance thinking applied to platform releases, not just KPI monitoring.",
     productChallenge:
       "OTT and SmartTV products run across fragmented devices, OS versions, app versions, player SDKs, network conditions, and certification constraints imposed by device manufacturers and platform stores. A release that works cleanly on one platform segment can break playback, cause crashes, or fail certification on another, and by the time aggregate KPIs show a problem, a large share of the affected audience has already had a bad experience. Product teams need rollout control and decision visibility that's segmented by device and platform, not just a single blended dashboard that hides where the real risk sits.",
     targetUsers: [
@@ -1114,25 +1187,49 @@ export const projects: Project[] = [
     riskDistribution: [
       { name: "Playback failure", value: 30, color: "#ef4444" },
       { name: "Crash rate", value: 27, color: "#f59e0b" },
-      { name: "Certification blocker", value: 24, color: "#22d3ee" },
+      { name: "Certification blocker", value: 24, color: "#818cf8" },
       { name: "Network/CDN variance", value: 19, color: "#10b981" },
     ],
-    modules: [
+    productModules: [
       {
-        title: "Rollout control dashboard",
-        description: "Segment-level release risk score with continue/pause/rollback recommendation.",
+        name: "Device & OS Fragmentation View",
+        purpose: "Tracks app quality across device families, OS versions, app versions, and player environments.",
+        primaryUser: "OTT Product Manager / Platform Lead",
+        productValue: "Makes fragmentation visible before release decisions.",
+        icon: "monitorSmartphone",
+        layer: "Insights Layer",
       },
       {
-        title: "Device segment drill-down",
-        description: "Playback and crash detail filtered by device, OS version, and app build.",
+        name: "Playback Quality Monitor",
+        purpose: "Tracks startup failure, buffering, crash rate, playback errors, and session impact.",
+        primaryUser: "Playback Engineering / Product Operations",
+        productValue: "Links technical quality to customer experience.",
+        icon: "playCircle",
+        layer: "Insights Layer",
       },
       {
-        title: "Certification readiness panel",
-        description: "Known blockers and platform-specific constraints checked against the current build.",
+        name: "Release Readiness Board",
+        purpose: "Combines certification blockers, QA status, platform risk, and rollout readiness.",
+        primaryUser: "Product Owner / QA Lead",
+        productValue: "Improves go/no-go release decisions.",
+        icon: "clipboardCheck",
+        layer: "Decision Layer",
       },
       {
-        title: "Incident summary view",
-        description: "Plain-language incident report generated from raw metric deltas for leadership review.",
+        name: "Rollout & Canary Control",
+        purpose: "Supports staged rollout, hold, expand, pause, or rollback decisions.",
+        primaryUser: "Platform Product Manager / Engineering Lead",
+        productValue: "Reduces blast radius from platform-specific failures.",
+        icon: "rocket",
+        layer: "Operator View",
+      },
+      {
+        name: "Incident & Decision Log",
+        purpose: "Records release decisions, rollback triggers, affected devices, and business impact.",
+        primaryUser: "Product Leadership / Engineering Manager",
+        productValue: "Creates accountability across product and engineering.",
+        icon: "history",
+        layer: "Review Layer",
       },
     ],
     roadmap: [
@@ -1175,6 +1272,340 @@ export const projects: Project[] = [
         "Required getting product, QA/certification, and playback engineering to work from one shared readiness view instead of three separately-tracked data sets, especially under release-deadline pressure.",
     },
   },
+
+  // ---------------------------------------------------------------------
+  // 5. AgentOps Control Tower
+  // ---------------------------------------------------------------------
+  {
+    slug: "agentops-control-tower",
+    title: "AgentOps Control Tower",
+    domain: "AI Governance / Agent Operations",
+    domainFilter: "ai-governance",
+    oneLiner:
+      "Helps teams monitor AI-agent runs, inspect reasoning and retrieval traces, evaluate groundedness and completeness, enforce approval controls, and maintain accountable AI operations.",
+    tags: [
+      "Agent observability",
+      "Evaluation metrics",
+      "RBAC",
+      "Approval controls",
+      "Audit trail",
+      "Human review",
+    ],
+    businessProblem:
+      "Teams adopting AI agents lack visibility into what an agent actually did, why, and whether the output can be trusted before it reaches a customer or a system of record.",
+    outcome:
+      "Gives AI platform owners a governance layer that makes agent behavior traceable, measurable, and accountable before autonomy is extended.",
+    accent: "ai",
+
+    positioning:
+      "Governance layer for AI agents and LLM workflows, focused on traceability, approval controls, retrieval evidence, evaluation metrics, and auditability.",
+    strategicContext:
+      "Most organizations adopting AI agents move faster on capability than on governance: agents get more tools and more autonomy before anyone can reliably answer what did this agent do, on what evidence, and who signed off. AgentOps Control Tower is a governance case study built on the opposite sequencing — instrument the run, ground the output in retrieved evidence, score it, and route anything high-risk to a named reviewer, before extending what an agent is allowed to do on its own. It is the direct counterpart to AdOps Signal: where that system governs a media-operations workflow, this one governs the AI systems themselves.",
+    productChallenge:
+      "Agent and LLM runs are opaque by default: prompts, tool calls, and retrieved context typically live in separate logs that are never reassembled into a single reviewable trace. When an agent produces a wrong or unsafe output, answering why usually means manually cross-referencing a prompt log, a vector-store query log, and a tool-call log — if they were even captured. Without consistent evaluation of groundedness and completeness, teams can't tell whether an agent is reliably correct or just usually lucky, and without role-based approval and an audit trail, no one can prove a high-risk agent action was actually reviewed. That combination blocks safe scaling of agentic workflows in any environment with real compliance, security, or brand exposure.",
+    targetUsers: [
+      {
+        role: "AI Platform Product Manager",
+        description:
+          "Owns the rollout policy for agents across the organization and needs to prove any deployed agent is observable and reviewable before its autonomy is extended.",
+      },
+      {
+        role: "ML / Applied AI Engineer (internal stakeholder)",
+        description:
+          "Builds and tunes the agents and needs trace-level detail on individual failures, not just an aggregate accuracy number.",
+      },
+      {
+        role: "Risk & Compliance Reviewer (internal stakeholder)",
+        description:
+          "Approves high-risk agent actions and needs retrieval evidence and a reasoning trace, not just a final output to sign off on.",
+      },
+      {
+        role: "Engineering Leadership (internal stakeholder)",
+        description:
+          "Decides how much autonomy to grant a given agent and needs evaluation metrics to justify that call to the business.",
+      },
+      {
+        role: "Support / Operations Lead (internal stakeholder)",
+        description:
+          "Consumes agent output inside a live workflow and needs to know, run by run, when to trust it versus escalate to a person.",
+      },
+    ],
+    productStrategy:
+      "The product bet is that AI-agent adoption is gated by observability and evaluation, not by model capability: teams that can see what an agent did, ground it in evidence, score it, and route high-risk output to a human will scale agent usage faster and more safely than teams that chase more autonomy first.",
+    workflow: [
+      {
+        title: "Agent run capture",
+        description:
+          "Every agent or LLM run — prompts, tool calls, and intermediate steps — is captured as it executes, not reconstructed after the fact.",
+      },
+      {
+        title: "Retrieval evidence logging",
+        description:
+          "Any documents or context retrieved by the agent are logged and linked directly to the run that used them.",
+      },
+      {
+        title: "Evaluation scoring",
+        description:
+          "Groundedness, completeness, and task-success metrics are computed against the retrieved evidence and the stated task.",
+      },
+      {
+        title: "Risk classification",
+        description:
+          "Runs are classified by risk level based on action type, model confidence, and evaluation scores.",
+      },
+      {
+        title: "Approval routing",
+        description:
+          "High-risk runs route to a reviewer with the right role before any downstream action is taken.",
+      },
+      {
+        title: "Human review",
+        description:
+          "Reviewers inspect the trace, the evidence, and the score, then approve, reject, or request a rerun.",
+      },
+      {
+        title: "Audit logging",
+        description:
+          "Every run, score, and reviewer decision is stored for compliance review and post-incident analysis.",
+      },
+      {
+        title: "Reporting",
+        description:
+          "Aggregated dashboards show approval throughput, evaluation trends, and risk exposure across all agents.",
+      },
+    ],
+    aiSystem: [
+      {
+        title: "Trace capture across prompts and tool calls",
+        description:
+          "The full sequence of an agent's reasoning and tool use is recorded, not just its final output.",
+      },
+      {
+        title: "Retrieval evidence linking",
+        description:
+          "Retrieved context is attached directly to the run it informed, so a reviewer can check the output against its source.",
+      },
+      {
+        title: "Automated groundedness / completeness scoring",
+        description:
+          "Every run is scored against its retrieved evidence and task definition, surfacing likely hallucination or omission before a human reviews it.",
+      },
+      {
+        title: "Risk classification informed by evaluation output",
+        description:
+          "Action type, confidence, and evaluation scores combine into a risk tier that determines review priority.",
+      },
+      {
+        title: "Role-based approval routing",
+        description:
+          "High-risk runs are routed to the reviewer role accountable for that action, not a generic queue.",
+      },
+      {
+        title: "Human review for high-risk agent actions",
+        description:
+          "Automation stops at evidence and scoring. Anything high-risk requires a named reviewer's decision before it proceeds.",
+      },
+    ],
+    aiNotUsed:
+      "AI is not used to approve its own output or to expand its own permitted actions based on a passing evaluation score. Evaluation metrics inform a human or policy decision — they never replace one — and widening what an agent is allowed to do is a deliberate, reviewed change, never an automatic one.",
+    architectureFraming:
+      "The architecture exists to answer one question before any agent is granted more autonomy: can we see what it did, ground it in evidence, and prove someone reviewed the runs that mattered? Observability and evaluation come first; automating the review step itself is a later, separately justified decision.",
+    architecture: [
+      {
+        layer: "Agent / LLM run ingestion",
+        items: ["Prompts, model responses, and execution metadata captured per run"],
+      },
+      {
+        layer: "Prompt and tool-call trace capture",
+        items: ["Full sequence of tool calls and intermediate reasoning steps recorded"],
+      },
+      {
+        layer: "Retrieval evidence logging",
+        items: ["Retrieved documents and context linked directly to the run that used them"],
+      },
+      {
+        layer: "Evaluation metrics layer",
+        items: ["Task-success, latency, and cost metrics computed per run"],
+      },
+      {
+        layer: "Groundedness / completeness scoring",
+        items: ["Output checked against retrieved evidence and the stated task"],
+      },
+      {
+        layer: "Risk and approval policy engine",
+        items: ["Risk tier assigned from action type, confidence, and evaluation scores"],
+      },
+      {
+        layer: "Role-based review workflow",
+        items: ["Reviewer queue routed by role and risk tier"],
+      },
+      {
+        layer: "Audit trail and reporting dashboard",
+        items: ["Full run history, scores, and reviewer decisions for compliance reporting"],
+      },
+    ],
+    decisions: [
+      {
+        decision: "Ship observability before any automation or autonomy feature.",
+        why: "Teams can't govern what they can't see; without trace and evidence capture, every later control — evaluation, approval, audit — has nothing to act on.",
+        tradeoff: "Delays visible agent-capability features in favor of instrumentation work with no direct user-facing payoff in v1.",
+        impact: "Makes every later governance decision defensible because it's backed by a full run record, not a sample or a guess.",
+      },
+      {
+        decision: "Route high-risk agent outputs to human review instead of letting the agent act autonomously.",
+        why: "An incorrect autonomous action from an agent is harder to catch and reverse than a slower, reviewed one, especially early in trust-building.",
+        tradeoff: "Reduces the speed advantage autonomy is supposed to deliver, and requires sustained reviewer capacity.",
+        impact: "Lets the business extend agent usage into higher-stakes workflows without betting the outcome on unverified model behavior.",
+      },
+      {
+        decision: "Require evaluation metrics to clear a defined bar before scaling an agent to more volume or more autonomy.",
+        why: "Small pilots rarely reveal failure modes that only show up at scale; a defined evaluation bar turns 'looks good in the demo' into a measurable gate.",
+        tradeoff: "Slows the path from pilot to production for agents that look promising but haven't cleared the bar yet.",
+        impact: "Prevents the common failure pattern of scaling an agent on anecdotal success and discovering systemic errors after rollout.",
+      },
+      {
+        decision: "Build role-based access control and full auditability into the schema from day one.",
+        why: "Retrofitting RBAC and audit trails after an agent is already handling real workflows is expensive and leaves a gap risk and security teams will flag.",
+        tradeoff: "Adds upfront data-modeling and permissions work before any agent-facing feature ships.",
+        impact: "Makes the platform adoptable by risk, compliance, and security stakeholders instead of only by the team that built the agent.",
+      },
+      {
+        decision: "Combine deterministic rules, evaluation scores, and human review instead of relying on agent autonomy alone.",
+        why: "No single layer is sufficient by itself: rules miss novel failure modes, evaluation scores can be blind-spotted, and human review alone doesn't scale.",
+        tradeoff: "More moving parts to build, tune, and keep in agreement than a single-layer approach.",
+        impact: "Produces a control system that's more resilient to any one layer's failure than betting entirely on model judgment.",
+      },
+      {
+        decision: "Scope MVP to traceability, review, and decision quality — explicitly excluding autonomous optimization.",
+        why: "Proving the system can make agent behavior visible and reviewable has to come before adding a feature that acts on that visibility on its own.",
+        tradeoff: "The MVP doesn't yet reduce reviewer workload through automation, so early operating cost stays higher.",
+        impact: "Keeps the first release focused on the trust-building work that everything else — including future automation — depends on.",
+      },
+    ],
+    mvpScope: {
+      included: [
+        "Agent/LLM run capture with full prompt and tool-call trace",
+        "Retrieval evidence logging linked to each run",
+        "Groundedness/completeness evaluation scoring",
+        "Role-based approval queue for high-risk runs with full audit trail",
+      ],
+      excluded: [
+        "Autonomous remediation or self-correction by agents",
+        "Cross-agent orchestration and multi-agent workflow governance",
+        "Automated expansion of agent permissions based on evaluation history",
+      ],
+    },
+    metricsFramingLabel: "Target governance metrics",
+    metrics: [
+      {
+        label: "Run traceability coverage",
+        value: 100,
+        unit: "% of runs",
+        description: "Every agent run is designed to be captured with a full prompt, tool-call, and retrieval trace, versus partial logging today.",
+      },
+      {
+        label: "High-risk runs reviewed pre-action",
+        value: 96,
+        unit: "%",
+        description: "Target share of high-risk agent runs routed to a reviewer before any downstream action is taken.",
+      },
+      {
+        label: "Groundedness score coverage",
+        value: 100,
+        unit: "% scored",
+        description: "Every run is designed to carry a groundedness and completeness score against its retrieved evidence.",
+      },
+      {
+        label: "Reviewer decision turnaround",
+        value: 58,
+        unit: "% faster",
+        description: "Target reduction in time for a reviewer to approve or reject a flagged run once trace and evidence are pre-assembled.",
+      },
+    ],
+    riskDistribution: [
+      { name: "Ungrounded output", value: 33, color: "#f59e0b" },
+      { name: "Tool-call failure", value: 24, color: "#818cf8" },
+      { name: "Low-confidence retrieval", value: 23, color: "#818cf8" },
+      { name: "Policy/permission violation", value: 20, color: "#ef4444" },
+    ],
+    productModules: [
+      {
+        name: "Agent Run Monitor",
+        purpose: "Tracks agent and LLM workflow runs, status, latency, and completion outcomes.",
+        primaryUser: "AI Product Manager / Platform Owner",
+        productValue: "Makes AI workflow behavior observable.",
+        icon: "bot",
+        layer: "Insights Layer",
+      },
+      {
+        name: "Trace & Retrieval Inspector",
+        purpose: "Shows prompts, tool calls, retrieval evidence, citations, and reasoning steps.",
+        primaryUser: "Reviewer / AI Engineer / Product Owner",
+        productValue: "Helps teams understand why an AI output was produced.",
+        icon: "fileSearch",
+        layer: "Review Layer",
+      },
+      {
+        name: "Evaluation Metrics Layer",
+        purpose: "Measures groundedness, completeness, citation quality, risk, and confidence.",
+        primaryUser: "AI Governance Lead / Product Manager",
+        productValue: "Creates decision-quality signals before scaling AI workflows.",
+        icon: "gauge",
+        layer: "Decision Layer",
+      },
+      {
+        name: "Approval & Escalation Queue",
+        purpose: "Routes high-risk or low-confidence outputs to human reviewers.",
+        primaryUser: "Human Reviewer / Operations Lead",
+        productValue: "Keeps accountability in high-risk AI workflows.",
+        icon: "userCheck",
+        layer: "Review Layer",
+      },
+      {
+        name: "Audit & Governance Log",
+        purpose: "Records decisions, approvals, evidence, reviewer actions, and policy outcomes.",
+        primaryUser: "Compliance / Product Leadership",
+        productValue: "Supports responsible AI operations and enterprise readiness.",
+        icon: "scrollText",
+        layer: "Review Layer",
+      },
+    ],
+    roadmap: [
+      {
+        version: "V1",
+        title: "Traceability and review MVP",
+        items: ["Run capture and retrieval evidence logging", "Groundedness/completeness scoring", "Role-based approval queue with audit trail"],
+      },
+      {
+        version: "V2",
+        title: "Governance at scale",
+        items: [
+          "Cross-agent evaluation benchmarking",
+          "Configurable risk policies per agent / use case",
+          "Reviewer performance and SLA analytics",
+        ],
+      },
+      {
+        version: "V3",
+        title: "Guarded autonomy",
+        items: [
+          "Policy-gated autonomous actions for proven-low-risk cases",
+          "Continuous evaluation-driven permission review",
+          "Predictive risk alerts before a run reaches a customer-facing step",
+        ],
+      },
+    ],
+    productTakeaway: {
+      judgment:
+        "Recognized that the bottleneck to safe agent adoption wasn't model capability, it was the absence of a governance layer that could make agent behavior visible, measurable, and reviewable.",
+      tradeoff:
+        "Prioritized observability and evaluation infrastructure over autonomy-expanding features, accepting a slower path to 'more capable agents' in exchange for a defensible trust foundation.",
+      businessRelevance:
+        "Directly de-risks AI agent adoption for the business by making agent behavior auditable and reviewable — the prerequisite compliance, security, and engineering leadership actually ask for before approving wider rollout.",
+      complexity:
+        "Required aligning AI/ML engineering, risk and compliance, and operations stakeholders around one shared evidence and evaluation model instead of each function tracking agent behavior separately.",
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -1182,7 +1613,8 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export const domainFilters: { value: Project["domainFilter"]; label: string }[] = [
-  { value: "ai-governance", label: "AI governance" },
+  { value: "adtech-campaign-ops", label: "AdTech / campaign ops" },
+  { value: "ai-governance", label: "AI governance / AgentOps" },
   { value: "energy-regulation", label: "Energy / regulation" },
   { value: "telecom-connectivity", label: "Telecom / connectivity" },
   { value: "ott-platform", label: "OTT / platform" },

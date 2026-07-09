@@ -1,63 +1,118 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/section-header";
 import { CTASection } from "@/components/cta-section";
 import { TagPill } from "@/components/tag-pill";
-import { CareerTrackRecord } from "@/components/career-track-record";
-import { CAREER_DOMAINS } from "@/data/career";
+import { ROLES, SKILL_GROUPS } from "@/data/career";
 import { projects } from "@/data/projects";
 import { accentText } from "@/lib/accent";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume overview for Yashawant Parab — Senior Product Manager focused on AI-enabled products across energy, AdTech, telecom, and media platforms.",
+    "Resume for Yashawant Parab — product leadership across energy, data platforms, regulated insurance products, and AI-enabled product strategy.",
 };
+
+const KEY_ACHIEVEMENTS = [
+  "Scaled Home Energy Management System product direction toward a 30,000+ device base across DACH and wider European markets.",
+  "Delivered €450K in annual savings through renegotiated supplier and partner terms.",
+  "Improved a key partner service level to 99.1%.",
+  "Owned an API-driven Big Data platform on Palantir Foundry and AWS, processing 10M+ daily events across 20+ integrated systems.",
+  "Reduced platform breakages by 18%, cut latency by 35%, and enabled 3x growth in platform usage.",
+  "Owned 7 regulated insurance products end to end and was awarded IBM Star Performer.",
+];
 
 export default function ResumePage() {
   return (
     <>
+      {/* Header */}
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
             Resume
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
-            Yashawant Parab
+            Resume
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Senior Product Manager &middot; AI Strategy &amp; Execution &middot;
-            Berlin, Germany
+            Product leadership across energy, data platforms, regulated
+            insurance products, and AI-enabled product strategy.
           </p>
-          <div className="mt-8">
-            <Button
-              size="lg"
-              className="bg-cyan-400 text-navy hover:bg-cyan-300"
-              render={
-                <a href="mailto:yashawant.parab07@gmail.com?subject=Resume%20Request" />
-              }
-            >
-              <Mail className="size-4" />
-              Request Resume via Email
-            </Button>
-          </div>
+          <p className="mt-5 text-xs italic text-slate-500">
+            PDF version will be added soon.
+          </p>
         </div>
       </section>
 
+      {/* Profile */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Experience" title="Career track record" />
-          <div className="mt-10">
-            <CareerTrackRecord />
+          <SectionHeader eyebrow="01" title="Profile" />
+          <p className="mt-6 text-base leading-relaxed text-slate-300">
+            I am a Senior Product Manager based in Berlin, working across
+            energy, data platforms, and AI-enabled product systems. I build
+            product direction in environments where the problem is not only
+            user experience, but regulation, platforms, integrations,
+            stakeholders, and execution risk &mdash; and I carry that
+            direction through roadmap, GTM, and launch, not just a spec.
+          </p>
+        </div>
+      </section>
+
+      {/* Key achievements */}
+      <section className="border-b border-white/10 bg-navy">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="02" title="Key Achievements" />
+          <ul className="mt-8 space-y-4">
+            {KEY_ACHIEVEMENTS.map((item) => (
+              <li key={item} className="flex gap-3 text-base leading-relaxed text-slate-300">
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-500" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Professional experience */}
+      <section className="border-b border-white/10 bg-navy-deep">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="03" title="Professional Experience" />
+          <div className="mt-8 space-y-5">
+            {ROLES.map((role) => (
+              <div
+                key={`${role.company}-${role.period}`}
+                className="rounded-2xl border border-white/10 bg-slate-section/60 p-6 sm:p-7"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-base font-semibold text-white">{role.title}</p>
+                  <span className="font-mono text-xs uppercase tracking-wide text-emerald-500">
+                    {role.period}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm font-medium text-slate-400">
+                  {role.company} &middot; {role.location}
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-500" />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* Selected product systems / projects */}
       <section className="border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Case studies" title="Selected AI product case studies" />
+          <SectionHeader eyebrow="04" title="Selected Product Systems / Projects" />
           <div className="mt-8 space-y-4">
             {projects.map((project) => (
               <Link
@@ -78,22 +133,68 @@ export default function ResumePage() {
                     {project.oneLiner}
                   </p>
                 </div>
-                <ArrowUpRight className="size-5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-400" />
+                <ArrowUpRight className="size-5 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Skills & competencies */}
       <section className="border-b border-white/10 bg-navy-deep">
         <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Focus areas" title="Domains" />
-          <div className="mt-6 flex flex-wrap gap-2">
-            {CAREER_DOMAINS.map((domain) => (
-              <TagPill key={domain} className="text-sm">
-                {domain}
-              </TagPill>
+          <SectionHeader eyebrow="05" title="Skills &amp; Competencies" />
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.title} className="rounded-xl border border-white/10 bg-slate-section/40 p-5">
+                <p className="text-sm font-semibold text-white">{group.title}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <TagPill key={skill} className="font-mono text-[0.7rem]">
+                      {skill}
+                    </TagPill>
+                  ))}
+                </div>
+              </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="bg-navy">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+          <SectionHeader eyebrow="06" title="Contact" />
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              href="https://www.linkedin.com/in/yashawant-parab-352199102/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-section/60 p-4 transition-colors hover:border-white/20"
+            >
+              <LinkedinIcon className="size-4.5 text-slate-300" />
+              <span className="text-sm text-slate-200">LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/YashawantParab"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-section/60 p-4 transition-colors hover:border-white/20"
+            >
+              <GithubIcon className="size-4.5 text-slate-300" />
+              <span className="text-sm text-slate-200">GitHub</span>
+            </a>
+            <a
+              href="mailto:yashawant.parab07@gmail.com"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-section/60 p-4 transition-colors hover:border-white/20"
+            >
+              <Mail className="size-4.5 text-slate-300" />
+              <span className="text-sm text-slate-200">yashawant.parab07@gmail.com</span>
+            </a>
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-section/60 p-4">
+              <MapPin className="size-4.5 text-slate-300" />
+              <span className="text-sm text-slate-200">Berlin, Germany</span>
+            </div>
           </div>
         </div>
       </section>

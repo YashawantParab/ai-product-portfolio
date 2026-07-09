@@ -49,8 +49,8 @@ export default function ContactPage() {
               rel={channel.href.startsWith("mailto:") ? undefined : "noreferrer"}
               className="flex items-center gap-4 rounded-xl border border-white/10 bg-slate-section/60 p-5 transition-colors hover:border-white/20"
             >
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cyan-400/10">
-                <channel.icon className="size-4.5 text-cyan-400" />
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+                <channel.icon className="size-4.5 text-white" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">

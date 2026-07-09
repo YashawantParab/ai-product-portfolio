@@ -21,7 +21,7 @@ export function CTASection({
     <section className="relative overflow-hidden border-y border-white/10 bg-navy-deep">
       <div className="bg-grid absolute inset-0 opacity-40" />
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+        className="pointer-events-none absolute left-1/2 top-0 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent"
         aria-hidden
       />
       <div className="relative mx-auto max-w-4xl px-6 py-20 text-center sm:py-24">
@@ -36,7 +36,7 @@ export function CTASection({
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button
             size="lg"
-            className="bg-cyan-400 text-navy hover:bg-cyan-300"
+            className="bg-white text-navy hover:bg-slate-200"
             render={<Link href={primaryHref} />}
           >
             {primaryLabel}
