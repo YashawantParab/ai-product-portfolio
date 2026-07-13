@@ -1,6 +1,6 @@
 export type DomainFilter =
   | "adtech-campaign-ops"
-  | "ai-governance"
+  | "energy-hems"
   | "energy-regulation"
   | "telecom-connectivity"
   | "ott-platform";
@@ -58,7 +58,7 @@ export interface ProductModule {
 }
 
 export interface RoadmapPhase {
-  version: "V1" | "V2" | "V3";
+  version: string;
   title: string;
   items: string[];
 }

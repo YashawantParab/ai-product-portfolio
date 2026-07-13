@@ -54,9 +54,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Updating project / case study content
 
-All copy for the five case studies (AdOps Signal, AgentOps Control Tower,
-Regulatory Impact Agent, HomeNet Assurance MVP, StreamOS Control Plane)
-lives in a single file:
+All copy for the five case studies (SignalOps AI, Qcells HEMS, VPP & Smart
+Meter Gateway Platform, Regulatory Impact Agent, HomeNet Assurance MVP,
+StreamOS Control Plane) lives in a single file:
 
 ```
 src/data/projects.ts
@@ -73,6 +73,16 @@ product leadership takeaway. To add a new case study:
 2. Add its `domainFilter` to `domainFilters` if it introduces a new domain.
 3. The route `/projects/[slug]` and the `/projects` overview page pick it up
    automatically — no page code changes needed.
+
+The Qcells HEMS, VPP & Smart Meter Gateway Platform case study (`qcells-hems-vpp-smgw`)
+is the one exception: its content structure doesn't match the shared AI-product
+template, so it has a dedicated static route at
+`src/app/projects/qcells-hems-vpp-smgw/page.tsx`, and its slug is excluded from
+`generateStaticParams` in `src/app/projects/[slug]/page.tsx` to avoid a
+duplicate-route conflict at build time. Its `Project` object in
+`src/data/projects.ts` still exists and is used for the homepage/projects-page
+cards, the hero, and a few shared sections (workflow, decisions, roadmap,
+measurement focus, tech stack).
 
 The **Measurement focus** section on each case study is a qualitative
 framework describing what the system's output would be measured against

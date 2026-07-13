@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/projects/signalops-ai",
         permanent: true,
       },
+      {
+        source: "/projects/agentops-control-tower",
+        destination: "/projects/qcells-hems-vpp-smgw",
+        permanent: true,
+      },
     ];
   },
 };

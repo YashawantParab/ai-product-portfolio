@@ -26,8 +26,13 @@ import { CTASection } from "@/components/cta-section";
 
 const AI_ICONS = [Sparkles, ShieldCheck, Gauge, UserCheck, FileSearch, GitBranch];
 
+// "qcells-hems-vpp-smgw" has its own dedicated static route at
+// src/app/projects/qcells-hems-vpp-smgw/page.tsx and must be excluded here
+// to avoid a duplicate-route conflict at build time.
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects
+    .filter((p) => p.slug !== "qcells-hems-vpp-smgw")
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

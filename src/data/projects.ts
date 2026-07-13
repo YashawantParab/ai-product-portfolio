@@ -413,333 +413,380 @@ export const projects: Project[] = [
   },
 
   // ---------------------------------------------------------------------
-  // 2. AgentOps Control Tower
+  // 2. Qcells HEMS, VPP & Smart Meter Gateway Platform
   // ---------------------------------------------------------------------
   {
-    slug: "agentops-control-tower",
-    title: "AgentOps Control Tower",
-    domain: "AI Governance / Agent Operations",
-    domainFilter: "ai-governance",
+    slug: "qcells-hems-vpp-smgw",
+    title: "Qcells HEMS, VPP & Smart Meter Gateway Platform",
+    domain: "Energy · HEMS · §14a · Smart Meter Gateway · VPP Readiness",
+    domainFilter: "energy-hems",
     oneLiner:
-      "Helps teams monitor AI-agent runs, inspect reasoning and retrieval traces, evaluate groundedness and completeness, enforce approval controls, and maintain accountable AI operations.",
+      "Product ownership for a regulated home energy management platform across PV, battery, EV charging, heat pumps, §14a controllability, dynamic tariffs, Smart Meter Gateway rollout, and VPP readiness.",
     tags: [
-      "Agent observability",
-      "Evaluation metrics",
-      "RBAC",
-      "Approval controls",
-      "Audit trail",
-      "Human review",
+      "HEMS",
+      "§14a EnWG",
+      "Smart Meter Gateway",
+      "Dynamic Tariffs",
+      "VPP Readiness",
+      "Installer UX",
+      "Vendor Selection",
+      "Gen1 → Gen2 Roadmap",
     ],
     businessProblem:
-      "Teams adopting AI agents lack visibility into what an agent actually did, why, and whether the output can be trusted before it reaches a customer or a system of record.",
+      "German homeowners were adopting PV, battery, EV charging, and heat pumps faster than the software connecting them could keep up, while §14a controllability and Smart Meter Gateway rollout were turning home energy management from a convenience feature into a regulatory obligation.",
     outcome:
-      "Gives AI platform owners a governance layer that makes agent behavior traceable, measurable, and accountable before autonomy is extended.",
+      "Product direction that turned a fragmented device ecosystem, installer field reality, and emerging grid-controllability rules into a scoped Gen1 platform and a Gen2 roadmap built for multi-vendor support and VPP readiness.",
     accent: "ai",
+    metaTitle: "Qcells HEMS, VPP & Smart Meter Gateway Platform | Yashawant Parab",
+    metaDescription:
+      "Real product leadership case study covering HEMS product ownership in Germany across PV, battery, EV charging, heat pumps, dynamic tariffs, §14a controllability, Smart Meter Gateway rollout thinking, installer commissioning, vendor selection, and Gen1 to Gen2 roadmap execution.",
 
     positioning:
-      "Governance layer for AI agents and LLM workflows, focused on traceability, approval controls, retrieval evidence, evaluation metrics, and auditability.",
+      "Product ownership for a regulated home energy management platform across PV, battery, EV charging, heat pumps, §14a controllability, dynamic tariffs, Smart Meter Gateway rollout, and VPP readiness.",
     strategicContext:
-      "Most organizations adopting AI agents move faster on capability than on governance: agents get more tools and more autonomy before anyone can reliably answer what did this agent do, on what evidence, and who signed off. AgentOps Control Tower is a governance case study built on the opposite sequencing — instrument the run, ground the output in retrieved evidence, score it, and route anything high-risk to a named reviewer, before extending what an agent is allowed to do on its own. It is the direct counterpart to SignalOps AI: where that system governs an AdOps/MCP campaign-operations workflow, this one governs the AI systems themselves.",
+      "Germany's residential energy market is shifting from passive solar installation toward active home energy orchestration. A household with PV, a battery, an EV, and a heat pump isn't four separate purchases anymore — it's a system that has to coordinate self-consumption, charging behavior, comfort, and increasingly, grid obligations. This HEMS platform sat at the center of that shift: PV self-consumption optimization, battery charge/discharge logic, EV charging coordination, heat pump controllability, dynamic electricity tariffs, §14a EnWG controllable-load requirements, Smart Meter Gateway and CLS control-path readiness, installer commissioning quality, device compatibility across a fragmented firmware landscape, and future VPP and flexibility readiness all had to be reconciled inside one roadmap. The product wasn't just an app layered on top of hardware — it was the operating system for how a home's energy behaves, and it had to work inside constraints set by device OEMs, metering infrastructure, grid operators, and regulation, not just by what was technically elegant to build.",
     productChallenge:
-      "Agent and LLM runs are opaque by default: prompts, tool calls, and retrieved context typically live in separate logs that are never reassembled into a single reviewable trace. When an agent produces a wrong or unsafe output, answering why usually means manually cross-referencing a prompt log, a vector-store query log, and a tool-call log — if they were even captured. Without consistent evaluation of groundedness and completeness, teams can't tell whether an agent is reliably correct or just usually lucky, and without role-based approval and an audit trail, no one can prove a high-risk agent action was actually reviewed. That combination blocks safe scaling of agentic workflows in any environment with real compliance, security, or brand exposure.",
+      "A homeowner wants one system that just works. The actual product depends on a fragmented ecosystem the HEMS vendor does not fully control: an inverter from one manufacturer, a battery with its own firmware cadence, an EV wallbox with a separate app and protocol, a heat pump that may or may not be SG-Ready, a smart meter and Smart Meter Gateway path governed by a metering operator and grid operator, and an installer in the field who has to wire, configure, and commission all of it correctly the first time. The product risk was never only whether a feature worked in software. The risk was whether the complete chain worked in the field: device, wiring, protocol, gateway, installer setup, tariff signal, control logic, fallback behavior, and support diagnosis. Any one weak link — a firmware mismatch, a miscabled CT clamp, a gateway that isn't provisioned yet, a tariff signal the local controller can't interpret — turns into a homeowner who stops trusting an automated system to touch their most expensive household assets.",
     targetUsers: [
       {
-        role: "AI Platform Product Manager",
+        role: "Homeowner",
         description:
-          "Owns the rollout policy for agents across the organization and needs to prove any deployed agent is observable and reviewable before its autonomy is extended.",
+          "Wants PV, battery, EV, and heat pump to work together automatically and needs to trust that automated control of expensive household assets is safe and comprehensible.",
       },
       {
-        role: "ML / Applied AI Engineer (internal stakeholder)",
+        role: "Installer / Field Technician",
         description:
-          "Builds and tunes the agents and needs trace-level detail on individual failures, not just an aggregate accuracy number.",
+          "Commissions the system in the field and needs clear compatibility rules, a repeatable setup flow, and fast diagnosis when something doesn't behave as wired up.",
       },
       {
-        role: "Risk & Compliance Reviewer (internal stakeholder)",
+        role: "Grid & Regulatory Stakeholder (internal stakeholder)",
         description:
-          "Approves high-risk agent actions and needs retrieval evidence and a reasoning trace, not just a final output to sign off on.",
+          "Needs §14a controllability and Smart Meter Gateway readiness translated into concrete product scope and sequencing, not treated as a late compliance review.",
       },
       {
-        role: "Engineering Leadership (internal stakeholder)",
+        role: "Service & Support Team (internal stakeholder)",
         description:
-          "Decides how much autonomy to grant a given agent and needs evaluation metrics to justify that call to the business.",
+          "Diagnoses field issues across device, network, and gateway layers and needs product-level visibility into where the chain most commonly breaks.",
       },
       {
-        role: "Support / Operations Lead (internal stakeholder)",
+        role: "Energy Tariff / VPP Stakeholder (internal stakeholder)",
         description:
-          "Consumes agent output inside a live workflow and needs to know, run by run, when to trust it versus escalate to a person.",
+          "Is building toward dynamic tariffs and flexibility participation and needs the home-level control foundation to be reliable before any market-facing product is viable.",
       },
     ],
     productStrategy:
-      "The product bet is that AI-agent adoption is gated by observability and evaluation, not by model capability: teams that can see what an agent did, ground it in evidence, score it, and route high-risk output to a human will scale agent usage faster and more safely than teams that chase more autonomy first.",
+      "The product bet was that HEMS adoption in Germany would be won or lost on reliability and installer trust before it was won on feature breadth — so the roadmap prioritized a device abstraction layer, local-first fallback behavior, and installer commissioning quality ahead of speculative VPP or aggregation features, while still building the controllability and metering foundations that §14a and Smart Meter Gateway rollout would eventually require.",
     workflow: [
       {
-        title: "Agent run capture",
+        title: "Input signals",
         description:
-          "Every agent or LLM run — prompts, tool calls, and intermediate steps — is captured as it executes, not reconstructed after the fact.",
+          "PV generation, battery state, household load, EV and heat-pump demand, tariff and grid-controllability signals, device availability, user preference, installer configuration, and communication status feed the decision layer.",
       },
       {
-        title: "Retrieval evidence logging",
+        title: "Decision logic",
         description:
-          "Any documents or context retrieved by the agent are logged and linked directly to the run that used them.",
+          "Logic optimizes self-consumption, preserves comfort and device safety, respects grid controllability constraints, supports tariff-aware behavior, and avoids over-automation whenever device or signal state is uncertain.",
       },
       {
-        title: "Evaluation scoring",
+        title: "Execution",
         description:
-          "Groundedness, completeness, and task-success metrics are computed against the retrieved evidence and the stated task.",
+          "Local control handles behavior that must survive a network or cloud outage; cloud orchestration coordinates broader optimization; the SMGW/CLS path carries regulated control signals where the ecosystem requires it.",
       },
       {
-        title: "Risk classification",
+        title: "Feedback loop",
         description:
-          "Runs are classified by risk level based on action type, model confidence, and evaluation scores.",
-      },
-      {
-        title: "Approval routing",
-        description:
-          "High-risk runs route to a reviewer with the right role before any downstream action is taken.",
-      },
-      {
-        title: "Human review",
-        description:
-          "Reviewers inspect the trace, the evidence, and the score, then approve, reject, or request a rerun.",
-      },
-      {
-        title: "Audit logging",
-        description:
-          "Every run, score, and reviewer decision is stored for compliance review and post-incident analysis.",
-      },
-      {
-        title: "Reporting",
-        description:
-          "Aggregated dashboards show approval throughput, evaluation trends, and risk exposure across all agents.",
+          "Device responses, failed commands, commissioning issues, and service tickets feed back into compatibility rules and roadmap priorities instead of disappearing into a support queue.",
       },
     ],
     aiSystem: [
       {
-        title: "Trace capture across prompts and tool calls",
+        title: "Rule-based local optimization",
         description:
-          "The full sequence of an agent's reasoning and tool use is recorded, not just its final output.",
+          "Self-consumption and charge/discharge sequencing run on deterministic logic tuned to device state and safety limits, not a black-box model.",
       },
       {
-        title: "Retrieval evidence linking",
+        title: "Tariff-aware decision boundaries",
         description:
-          "Retrieved context is attached directly to the run it informed, so a reviewer can check the output against its source.",
+          "Dynamic price signals are converted into bounded control actions, with comfort and device-safety constraints checked before any optimization step executes.",
       },
       {
-        title: "Automated groundedness / completeness scoring",
+        title: "Confidence-gated automation",
         description:
-          "Every run is scored against its retrieved evidence and task definition, surfacing likely hallucination or omission before a human reviews it.",
-      },
-      {
-        title: "Risk classification informed by evaluation output",
-        description:
-          "Action type, confidence, and evaluation scores combine into a risk tier that determines review priority.",
-      },
-      {
-        title: "Role-based approval routing",
-        description:
-          "High-risk runs are routed to the reviewer role accountable for that action, not a generic queue.",
-      },
-      {
-        title: "Human review for high-risk agent actions",
-        description:
-          "Automation stops at evidence and scoring. Anything high-risk requires a named reviewer's decision before it proceeds.",
+          "When device or communication state is uncertain, the system favors a conservative fallback over an automated action rather than guessing.",
       },
     ],
     aiNotUsed:
-      "AI is not used to approve its own output or to expand its own permitted actions based on a passing evaluation score. Evaluation metrics inform a human or policy decision — they never replace one — and widening what an agent is allowed to do is a deliberate, reviewed change, never an automatic one.",
+      "This platform's controllability and optimization logic is rule-based, not a machine-learned model. The product discipline here is about making deterministic control safe, explainable, and field-reliable across a fragmented device ecosystem — not about applying generative AI to home energy decisions.",
     architectureFraming:
-      "The architecture exists to answer one question before any agent is granted more autonomy: can we see what it did, ground it in evidence, and prove someone reviewed the runs that mattered? Observability and evaluation come first; automating the review step itself is a later, separately justified decision.",
+      "The architecture had to answer one question before any device got trusted with automated control: what happens when a signal is missing, a device is offline, or the gateway path isn't available yet — and does the system still behave safely.",
     decisionPipeline: [
-      "Agent run capture — prompts, tool calls, retrieved evidence",
-      "Groundedness, completeness, and risk-tier scoring per run",
-      "Automated evaluation scoring against retrieved evidence and task",
-      "Role-based reviewer approval for high-risk runs",
-      "Approve, reject, or request a rerun",
-      "Run traceability coverage, reviewer turnaround, audit reporting",
+      "PV, battery, EV, heat-pump, tariff, and grid-controllability signals per household",
+      "Local optimization logic plus cloud orchestration for tariff and fleet-level context",
+      "Device abstraction across EEBUS/SPINE, Modbus/SunSpec, SG-Ready, and vendor APIs",
+      "Installer commissioning validation and service diagnosis as a designed feedback loop",
+      "Optimize, preserve comfort, respect controllability constraints, or fall back safely",
+      "Commissioning success, compatibility coverage, controllability readiness, fallback reliability",
     ],
     techStack: [
       {
-        category: "Backend / API",
-        tools: "FastAPI",
-        relevance: "Serves run capture, evaluation, and approval-routing logic.",
+        category: "Device Interfaces",
+        tools: "EEBUS/SPINE, Modbus/SunSpec, SG-Ready, vendor APIs",
+        relevance: "Normalizes PV, battery, wallbox, and heat-pump communication into one abstraction the roadmap could plan against.",
       },
       {
-        category: "Data / Storage",
-        tools: "PostgreSQL",
-        relevance: "Stores run records, evaluation scores, and the audit trail.",
+        category: "EV Charging Context",
+        tools: "ISO 15118 (context-aware)",
+        relevance: "Relevant wherever EV charging coordination and future controllability scenarios were assessed.",
       },
       {
-        category: "Vector Database",
-        tools: "Qdrant",
-        relevance: "Indexes retrieval evidence so a reviewer can check an agent's output against its source.",
+        category: "Metering & Gateway Path",
+        tools: "Smart Meter Gateway / CLS channel, BSI TR-03109 constraints",
+        relevance: "Defines the regulated control path for §14a and future grid-signal delivery.",
       },
       {
-        category: "AI / Retrieval",
-        tools: "RAG traces, retrieval evidence logging",
-        relevance: "Makes an agent's reasoning and evidence inspectable, not just its final output.",
+        category: "Grid Controllability",
+        tools: "§14a EnWG controllable-load framework, FNN Steuerbox context",
+        relevance: "Shapes which load types need a defined fallback and override behavior.",
       },
       {
-        category: "Governance",
-        tools: "RBAC, audit logs, evaluation metrics, human review",
-        relevance: "Keeps high-risk agent actions accountable to a named reviewer.",
-      },
-      {
-        category: "Runtime / Infra",
-        tools: "Docker",
-        relevance: "Packages the trace-capture and evaluation services consistently across environments.",
+        category: "Tariff & Market Signals",
+        tools: "Dynamic tariff ingestion, VNB control signals",
+        relevance: "Feeds the decision layer's tariff-aware and grid-aware optimization boundaries.",
       },
     ],
     decisions: [
       {
-        decision: "Ship observability before any automation or autonomy feature.",
-        why: "Teams can't govern what they can't see; without trace and evidence capture, every later control — evaluation, approval, audit — has nothing to act on.",
-        tradeoff: "Delays visible agent-capability features in favor of instrumentation work with no direct user-facing payoff in v1.",
-        impact: "Makes every later governance decision defensible because it's backed by a full run record, not a sample or a guess.",
+        decision: "Local-first control with cloud orchestration",
+        why: "Energy control cannot depend entirely on cloud availability. Basic behavior must survive internet, API, or cloud issues.",
+        tradeoff: "Local control increases device integration and commissioning complexity, but improves reliability and trust.",
+        impact: "The roadmap needed clear fallback behavior, local device communication assumptions, and service diagnostics.",
       },
       {
-        decision: "Route high-risk agent outputs to human review instead of letting the agent act autonomously.",
-        why: "An incorrect autonomous action from an agent is harder to catch and reverse than a slower, reviewed one, especially early in trust-building.",
-        tradeoff: "Reduces the speed advantage autonomy is supposed to deliver, and requires sustained reviewer capacity.",
-        impact: "Lets the business extend agent usage into higher-stakes workflows without betting the outcome on unverified model behavior.",
+        decision: "Treat §14a controllability as a product requirement, not only a compliance topic",
+        why: "§14a changes how controllable loads such as EV chargers and heat pumps are planned and operated.",
+        tradeoff: "Roadmap complexity increases because grid controllability, homeowner comfort, and device behavior must be considered together.",
+        impact: "The product needed to define controllability scenarios, fallback states, installer setup implications, and user communication.",
       },
       {
-        decision: "Require evaluation metrics to clear a defined bar before scaling an agent to more volume or more autonomy.",
-        why: "Small pilots rarely reveal failure modes that only show up at scale; a defined evaluation bar turns 'looks good in the demo' into a measurable gate.",
-        tradeoff: "Slows the path from pilot to production for agents that look promising but haven't cleared the bar yet.",
-        impact: "Prevents the common failure pattern of scaling an agent on anecdotal success and discovering systemic errors after rollout.",
+        decision: "Smart Meter Gateway and CLS readiness as a staged capability",
+        why: "SMGW rollout, GWA/MSB dependencies, CLS channel readiness, and ecosystem timing are not fully controlled by the HEMS product team.",
+        tradeoff: "A single 'launch everything' plan would be fragile. A staged readiness roadmap is more realistic.",
+        impact: "The product had to separate near-term HEMS value from future gateway-based control path readiness.",
       },
       {
-        decision: "Build role-based access control and full auditability into the schema from day one.",
-        why: "Retrofitting RBAC and audit trails after an agent is already handling real workflows is expensive and leaves a gap risk and security teams will flag.",
-        tradeoff: "Adds upfront data-modeling and permissions work before any agent-facing feature ships.",
-        impact: "Makes the platform adoptable by risk, compliance, and security stakeholders instead of only by the team that built the agent.",
+        decision: "Device abstraction layer over one-off integrations",
+        why: "PV inverter, battery, wallbox, and heat pump vendors expose different protocols, firmware behavior, and data quality — spanning EEBUS/SPINE, Modbus/SunSpec, SG-Ready, vendor APIs, and ISO 15118 context.",
+        tradeoff: "Abstraction requires upfront architecture and testing effort, but avoids a fragile collection of one-off integrations.",
+        impact: "Compatibility, test coverage, and device onboarding became product-level roadmap topics, not only engineering tasks.",
       },
       {
-        decision: "Combine deterministic rules, evaluation scores, and human review instead of relying on agent autonomy alone.",
-        why: "No single layer is sufficient by itself: rules miss novel failure modes, evaluation scores can be blind-spotted, and human review alone doesn't scale.",
-        tradeoff: "More moving parts to build, tune, and keep in agreement than a single-layer approach.",
-        impact: "Produces a control system that's more resilient to any one layer's failure than betting entirely on model judgment.",
+        decision: "Installer commissioning as a first-class product surface",
+        why: "Many field failures are caused by wiring, configuration, network setup, device compatibility, or handover gaps, not pure software defects.",
+        tradeoff: "Investing in installer UX and documentation takes effort away from end-user visible features, but improves real-world product reliability.",
+        impact: "Quick guides, compatibility rules, commissioning checks, service diagnosis, and installer enablement became part of the product scope.",
       },
       {
-        decision: "Scope MVP to traceability, review, and decision quality — explicitly excluding autonomous optimization.",
-        why: "Proving the system can make agent behavior visible and reviewable has to come before adding a feature that acts on that visibility on its own.",
-        tradeoff: "The MVP doesn't yet reduce reviewer workload through automation, so early operating cost stays higher.",
-        impact: "Keeps the first release focused on the trust-building work that everything else — including future automation — depends on.",
+        decision: "Dynamic tariffs as a control input, not only a pricing feature",
+        why: "Dynamic tariffs only create value when the HEMS can convert price signals into reliable device behavior.",
+        tradeoff: "Tariff optimization has to be balanced against comfort, battery strategy, EV needs, heat pump behavior, and local fallback constraints.",
+        impact: "The product needed a decision model for when to optimize, when to preserve comfort, and when to avoid risky automation.",
+      },
+      {
+        decision: "VPP readiness without overloading the home product",
+        why: "Future VPP and flexibility use cases require device visibility, controllability, reliable telemetry, and user trust.",
+        tradeoff: "Building VPP too early can overload the HEMS roadmap and confuse the customer proposition.",
+        impact: "The roadmap needed to prepare the device and control foundation while keeping the current product focused on home value, reliability, and regulatory readiness.",
+      },
+      {
+        decision: "Vendor selection as a product strategy decision",
+        why: "HEMS success depends heavily on external vendors, device ecosystems, certification readiness, support capability, roadmap alignment, and commercial fit.",
+        tradeoff: "The best technical vendor is not always the best product partner if support, roadmap, interoperability, or market readiness are weak.",
+        impact: "Vendor evaluation needed to include product-market fit, integration depth, operational support, compliance readiness, and Gen1 → Gen2 scalability.",
+      },
+      {
+        decision: "Gen1 → Gen2 roadmap discipline",
+        why: "The first generation needed to prove core value and market readiness. The second generation needed to improve scalability, multi-vendor support, regulatory readiness, and smarter energy orchestration.",
+        tradeoff: "Trying to solve every future capability in Gen1 would slow launch and create complexity.",
+        impact: "The roadmap had to separate launch-critical capabilities from platform foundations and future differentiated capabilities.",
       },
     ],
     mvpScope: {
       included: [
-        "Agent/LLM run capture with full prompt and tool-call trace",
-        "Retrieval evidence logging linked to each run",
-        "Groundedness/completeness evaluation scoring",
-        "Role-based approval queue for high-risk runs with full audit trail",
+        "PV + battery coordination and installer commissioning flow",
+        "Controllable-load scenarios for EV wallbox and SG-Ready heat pumps",
+        "Device abstraction across core PV, battery, wallbox, and heat-pump protocols",
+        "Service/support feedback loop tied to compatibility and commissioning data",
       ],
       excluded: [
-        "Autonomous remediation or self-correction by agents",
-        "Cross-agent orchestration and multi-agent workflow governance",
-        "Automated expansion of agent permissions based on evaluation history",
+        "Full Smart Meter Gateway / CLS control-path activation ahead of ecosystem readiness",
+        "Live VPP / flexibility market participation",
+        "Automated multi-vendor onboarding without a defined compatibility review",
       ],
     },
     measurementFocus: [
       {
-        label: "Run traceability",
-        description: "Whether every agent run's prompts, tool calls, and retrieved evidence are captured as a single reviewable trace.",
+        label: "Verified §14a controllability",
+        description: "Whether controllable-load scenarios behave correctly under test, not just on paper.",
       },
       {
-        label: "High-risk review coverage",
-        description: "Share of high-risk runs that reach a named reviewer before any downstream action is taken.",
+        label: "Commissioning success rate",
+        description: "How often a field installation completes without a callback or rework.",
       },
       {
-        label: "Evaluation coverage",
-        description: "Share of runs scored for groundedness and completeness against their retrieved evidence.",
+        label: "Device & compatibility coverage",
+        description: "Share of PV, battery, wallbox, and heat-pump models the platform can reliably onboard.",
       },
       {
-        label: "Reviewer turnaround",
-        description: "How quickly a reviewer can approve, reject, or request a rerun once trace and evidence are pre-assembled.",
+        label: "Local fallback reliability",
+        description: "Whether core behavior holds up when cloud, network, or gateway connectivity drops.",
+      },
+      {
+        label: "Smart Meter Gateway readiness",
+        description: "Progress against defined SMGW/CLS milestones, not a single launch date.",
+      },
+      {
+        label: "Tariff optimization availability",
+        description: "Share of households where dynamic-tariff-aware control is actually usable.",
+      },
+      {
+        label: "Service diagnosis quality",
+        description: "How precisely a support ticket can be traced to device, wiring, or gateway root cause.",
+      },
+      {
+        label: "VPP readiness as a foundation",
+        description: "Telemetry quality and controllability confidence — not a claimed market-participation result.",
       },
     ],
     riskDistribution: [
-      { name: "Ungrounded output", value: 33, color: "#f59e0b" },
-      { name: "Tool-call failure", value: 24, color: "#818cf8" },
-      { name: "Low-confidence retrieval", value: 23, color: "#818cf8" },
-      { name: "Policy/permission violation", value: 20, color: "#ef4444" },
+      { name: "Device/firmware compatibility", value: 30, color: "#818cf8" },
+      { name: "Installer commissioning", value: 26, color: "#f59e0b" },
+      { name: "Gateway/metering readiness", value: 24, color: "#10b981" },
+      { name: "Tariff & controllability logic", value: 20, color: "#ef4444" },
     ],
     productModules: [
       {
-        name: "Agent Run Monitor",
-        purpose: "Tracks agent and LLM workflow runs, status, latency, and completion outcomes.",
-        primaryUser: "AI Product Manager / Platform Owner",
-        productValue: "Makes AI workflow behavior observable.",
-        icon: "bot",
+        name: "Home Energy Overview",
+        purpose: "Gives the homeowner one view of PV, battery, EV, and heat-pump behavior.",
+        primaryUser: "Homeowner",
+        productValue: "Turns fragmented device data into one trusted picture.",
+        icon: "activity",
         layer: "Insights Layer",
       },
       {
-        name: "Trace & Retrieval Inspector",
-        purpose: "Shows prompts, tool calls, retrieval evidence, citations, and reasoning steps.",
-        primaryUser: "Reviewer / AI Engineer / Product Owner",
-        productValue: "Helps teams understand why an AI output was produced.",
-        icon: "fileSearch",
-        layer: "Review Layer",
-      },
-      {
-        name: "Evaluation Metrics Layer",
-        purpose: "Measures groundedness, completeness, citation quality, risk, and confidence.",
-        primaryUser: "AI Governance Lead / Product Manager",
-        productValue: "Creates decision-quality signals before scaling AI workflows.",
-        icon: "gauge",
+        name: "Device Abstraction Layer",
+        purpose: "Normalizes PV, battery, wallbox, and heat-pump vendor protocols into one control model.",
+        primaryUser: "Product & Engineering",
+        productValue: "Keeps new device onboarding a configuration exercise, not a rebuild.",
+        icon: "workflow",
         layer: "Decision Layer",
       },
       {
-        name: "Approval & Escalation Queue",
-        purpose: "Routes high-risk or low-confidence outputs to human reviewers.",
-        primaryUser: "Human Reviewer / Operations Lead",
-        productValue: "Keeps accountability in high-risk AI workflows.",
-        icon: "userCheck",
-        layer: "Review Layer",
+        name: "Installer Commissioning Flow",
+        purpose: "Guides field setup, compatibility checks, and handover validation.",
+        primaryUser: "Installer / Field Technician",
+        productValue: "Reduces field failures that originate outside the software.",
+        icon: "wrench",
+        layer: "Operator View",
       },
       {
-        name: "Audit & Governance Log",
-        purpose: "Records decisions, approvals, evidence, reviewer actions, and policy outcomes.",
-        primaryUser: "Compliance / Product Leadership",
-        productValue: "Supports responsible AI operations and enterprise readiness.",
-        icon: "scrollText",
+        name: "Controllability & §14a Scenario Engine",
+        purpose: "Encodes controllable-load scenarios, fallback states, and override behavior.",
+        primaryUser: "Grid & Regulatory Stakeholder",
+        productValue: "Makes grid controllability a designed behavior, not a bolt-on.",
+        icon: "shieldCheck",
+        layer: "Decision Layer",
+      },
+      {
+        name: "Service Diagnostics",
+        purpose: "Surfaces where a device, network, or gateway chain broke.",
+        primaryUser: "Service & Support Team",
+        productValue: "Shortens the path from complaint to root cause.",
+        icon: "stethoscope",
         layer: "Review Layer",
       },
     ],
     roadmap: [
       {
-        version: "V1",
-        title: "Traceability and review MVP",
-        items: ["Run capture and retrieval evidence logging", "Groundedness/completeness scoring", "Role-based approval queue with audit trail"],
-      },
-      {
-        version: "V2",
-        title: "Governance at scale",
+        version: "Phase 1",
+        title: "Core HEMS foundation",
         items: [
-          "Cross-agent evaluation benchmarking",
-          "Configurable risk policies per agent / use case",
-          "Reviewer performance and SLA analytics",
+          "PV + battery coordination",
+          "Basic energy visualization",
+          "Core device integration",
+          "Installer setup flow",
+          "First compatibility list",
+          "Service/support feedback loop",
         ],
       },
       {
-        version: "V3",
-        title: "Guarded autonomy",
+        version: "Phase 2",
+        title: "Controllable load expansion",
         items: [
-          "Policy-gated autonomous actions for proven-low-risk cases",
-          "Continuous evaluation-driven permission review",
-          "Predictive risk alerts before a run reaches a customer-facing step",
+          "EV wallbox integration",
+          "Heat pump / SG-Ready support",
+          "Controllable-load scenarios",
+          "User preference handling",
+          "Fallback behavior",
+          "Commissioning validation",
+        ],
+      },
+      {
+        version: "Phase 3",
+        title: "Dynamic tariff readiness",
+        items: [
+          "Tariff signal ingestion",
+          "Tariff-aware control logic",
+          "Battery/EV/heat-pump optimization boundaries",
+          "User communication",
+          "Service diagnosis for tariff-driven behavior",
+        ],
+      },
+      {
+        version: "Phase 4",
+        title: "§14a and SMGW readiness",
+        items: [
+          "Controllability scenarios",
+          "Smart Meter Gateway / CLS path readiness",
+          "VNB/GWA/MSB dependency mapping",
+          "FNN Steuerbox context",
+          "Compliance and certification planning",
+          "Fallback and override logic",
+        ],
+      },
+      {
+        version: "Phase 5",
+        title: "Gen2 platform direction",
+        items: [
+          "Stronger device abstraction",
+          "Multi-vendor support",
+          "Improved installer tooling",
+          "Smarter diagnostics",
+          "Regulatory readiness",
+          "VPP/flexibility foundation without overpromising market participation",
+        ],
+      },
+      {
+        version: "Phase 6",
+        title: "Future VPP readiness",
+        items: [
+          "Telemetry quality",
+          "Controllability confidence",
+          "User consent and transparency model",
+          "Aggregator/EMT role context",
+          "Fleet-level readiness assumptions",
+          "Clear separation between home optimization and market participation",
         ],
       },
     ],
     productTakeaway: {
       judgment:
-        "Recognized that the bottleneck to safe agent adoption wasn't model capability, it was the absence of a governance layer that could make agent behavior visible, measurable, and reviewable.",
+        "Recognized that HEMS product leverage sits at the boundaries — device abstraction, installer commissioning, and controllability sequencing — more than in any single visible feature.",
       tradeoff:
-        "Prioritized observability and evaluation infrastructure over autonomy-expanding features, accepting a slower path to 'more capable agents' in exchange for a defensible trust foundation.",
+        "Prioritized local-first reliability and installer trust over faster feature breadth, accepting a slower path to a fully automated experience in exchange for a system homeowners could actually trust.",
       businessRelevance:
-        "Directly de-risks AI agent adoption for the business by making agent behavior auditable and reviewable — the prerequisite compliance, security, and engineering leadership actually ask for before approving wider rollout.",
+        "Directly shaped whether §14a controllability and Smart Meter Gateway readiness became roadmap-sequenced work instead of a late compliance scramble.",
       complexity:
-        "Required aligning AI/ML engineering, risk and compliance, and operations stakeholders around one shared evidence and evaluation model instead of each function tracking agent behavior separately.",
+        "Required reconciling homeowner comfort, installer reality, device OEM constraints, grid operator requirements, and regulatory timelines inside one coherent roadmap.",
     },
   },
   // ---------------------------------------------------------------------
@@ -1631,7 +1678,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 
 export const domainFilters: { value: Project["domainFilter"]; label: string }[] = [
   { value: "adtech-campaign-ops", label: "AdTech / campaign ops" },
-  { value: "ai-governance", label: "AI governance / AgentOps" },
+  { value: "energy-hems", label: "Energy / HEMS" },
   { value: "energy-regulation", label: "Energy / regulation" },
   { value: "telecom-connectivity", label: "Telecom / connectivity" },
   { value: "ott-platform", label: "OTT / platform" },
