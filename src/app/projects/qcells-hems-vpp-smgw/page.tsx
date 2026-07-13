@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2, XCircle, MinusCircle, Handshake } from "lucide-react";
+import { CheckCircle2, ShieldCheck, MinusCircle, Handshake } from "lucide-react";
 import { getProjectBySlug } from "@/data/projects";
 import { CaseStudyHero } from "@/components/case-study-hero";
 import { SectionHeader } from "@/components/section-header";
@@ -224,6 +224,7 @@ const OWNED = [
   "Feature prioritization",
   "Compatibility and integration priorities",
   "Installer-facing product needs",
+  "Beta testing and field-feedback loops",
   "Service/support feedback integration",
   "Product documentation and enablement direction",
   "Cross-functional coordination across software, service, sales, and external partners",
@@ -232,24 +233,28 @@ const OWNED = [
 
 const INFLUENCED = [
   "Architecture tradeoffs",
+  "Local vs. cloud control model",
+  "Device abstraction strategy",
   "Regulatory requirement translation",
   "SMGW / §14a readiness planning",
-  "Partner / vendor selection",
+  "Partner/vendor selection",
   "Device integration priorities",
-  "Commissioning process",
-  "Commercial / product tradeoffs",
+  "Commissioning process design",
+  "Commercial and product tradeoffs",
   "Future VPP readiness assumptions",
+  "Engineering implementation approach at product and architecture level",
 ];
 
-const DID_NOT_OWN = [
-  "Grid operator systems",
-  "Smart meter infrastructure rollout",
-  "Certification bodies",
-  "External regulatory timelines",
-  "Third-party firmware",
-  "Installer execution quality in every field installation",
-  "Vendor commercial terms as a sole decision-maker",
-  "All engineering implementation details",
+const MANAGED_DEPENDENCIES = [
+  "Third-party firmware variability through compatibility lists, testing, and vendor follow-up",
+  "Installer execution quality through beta testing, commissioning guidance, and setup documentation",
+  "Smart meter infrastructure rollout through staged roadmap assumptions",
+  "Grid operator and VNB requirements through controllability scenarios and product boundaries",
+  "Certification and regulatory constraints through roadmap planning and compliance-aware requirements",
+  "Device OEM limitations through protocol abstraction and integration prioritization",
+  "External regulatory timelines through phased readiness planning",
+  "Vendor commercial constraints through product-side negotiation support",
+  "Engineering detail depth through close technical collaboration without claiming sole implementation ownership",
 ];
 
 const LEADERSHIP_TAKEAWAYS = [
@@ -280,7 +285,7 @@ export default function QcellsHemsCaseStudyPage() {
 
   return (
     <>
-      <CaseStudyHero project={project} />
+      <CaseStudyHero project={project} variant="product" />
 
       {/* 1. Executive Summary */}
       <section id="executive-summary" className="scroll-mt-24 border-b border-white/10 bg-navy">
@@ -399,7 +404,11 @@ export default function QcellsHemsCaseStudyPage() {
             <FlowDiagram stages={ARCHITECTURE_STAGES} />
           </div>
           <p className="mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Interfaces and standards the architecture had to account for
+            Technology and Domain Interfaces
+          </p>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
+            Product ownership across the system interfaces and standards this platform had to account for —
+            not a claim of writing every implementation line.
           </p>
           <div className="mt-4">
             <TechnologyStack groups={project.techStack} />
@@ -516,10 +525,10 @@ export default function QcellsHemsCaseStudyPage() {
         </div>
       </section>
 
-      {/* 11. What I Owned vs. What I Influenced */}
+      {/* 11. Scope of Accountability */}
       <section id="ownership" className="scroll-mt-24 border-b border-white/10 bg-navy">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <SectionHeader eyebrow="Scope of accountability" title="What I Owned vs. What I Influenced" />
+          <SectionHeader eyebrow="Scope of accountability" title="What I Owned, Influenced, and Managed" />
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-slate-section/60 p-5">
               <div className="flex items-center gap-2 text-emerald-500">
@@ -549,15 +558,15 @@ export default function QcellsHemsCaseStudyPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-white/10 bg-slate-section/60 p-5">
-              <div className="flex items-center gap-2 text-slate-500">
-                <XCircle className="size-4.5" />
-                <p className="text-xs font-semibold uppercase tracking-wide">Did not own</p>
+            <div className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] p-5">
+              <div className="flex items-center gap-2 text-amber-500">
+                <ShieldCheck className="size-4.5" />
+                <p className="text-xs font-semibold uppercase tracking-wide">Managed Dependencies</p>
               </div>
               <ul className="mt-4 space-y-2.5">
-                {DID_NOT_OWN.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-400">
-                    <span className="mt-2 size-1 shrink-0 rounded-full bg-slate-600" />
+                {MANAGED_DEPENDENCIES.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-500" />
                     {item}
                   </li>
                 ))}
@@ -633,10 +642,8 @@ export default function QcellsHemsCaseStudyPage() {
         description="Every case study follows the same discipline: real problem, real constraints, real product judgment, and an honest measurement model."
         primaryLabel="View all case studies"
         primaryHref="/projects"
-        secondaryLabel="Request Code Walkthrough"
-        secondaryHref={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
-          `Case study discussion - ${project.title}`,
-        )}`}
+        secondaryLabel="Contact"
+        secondaryHref="/contact"
       />
     </>
   );

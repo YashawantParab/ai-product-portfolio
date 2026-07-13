@@ -529,7 +529,17 @@ export const projects: Project[] = [
     ],
     techStack: [
       {
-        category: "Device Interfaces",
+        category: "Home Devices",
+        tools: "PV inverter, battery storage, EV wallbox, heat pump / SG-Ready",
+        relevance: "The physical asset layer the HEMS product had to coordinate as one system, not five separate integrations.",
+      },
+      {
+        category: "HEMS Controller",
+        tools: "Local EMS / HEMS controller",
+        relevance: "Owns local optimization and fallback behavior when cloud connectivity or a vendor API is unavailable.",
+      },
+      {
+        category: "Device Abstraction",
         tools: "EEBUS/SPINE, Modbus/SunSpec, SG-Ready, vendor APIs",
         relevance: "Normalizes PV, battery, wallbox, and heat-pump communication into one abstraction the roadmap could plan against.",
       },
@@ -539,19 +549,39 @@ export const projects: Project[] = [
         relevance: "Relevant wherever EV charging coordination and future controllability scenarios were assessed.",
       },
       {
-        category: "Metering & Gateway Path",
-        tools: "Smart Meter Gateway / CLS channel, BSI TR-03109 constraints",
+        category: "Smart Meter Integration",
+        tools: "Metering data ingestion and format handling",
+        relevance: "Feeds the consumption and generation data the decision layer needs for tariff- and grid-aware behavior.",
+      },
+      {
+        category: "Smart Meter Gateway / CLS Readiness",
+        tools: "SMGW / CLS channel, BSI TR-03109 constraints",
         relevance: "Defines the regulated control path for §14a and future grid-signal delivery.",
       },
       {
-        category: "Grid Controllability",
+        category: "Grid Controllability (§14a)",
         tools: "§14a EnWG controllable-load framework, FNN Steuerbox context",
         relevance: "Shapes which load types need a defined fallback and override behavior.",
       },
       {
-        category: "Tariff & Market Signals",
-        tools: "Dynamic tariff ingestion, VNB control signals",
+        category: "Dynamic Tariff Signals",
+        tools: "Tariff ingestion, VNB control signals",
         relevance: "Feeds the decision layer's tariff-aware and grid-aware optimization boundaries.",
+      },
+      {
+        category: "Installer Commissioning",
+        tools: "Compatibility rules, setup flow, commissioning checks",
+        relevance: "One of the highest-leverage product surfaces for real-world field reliability.",
+      },
+      {
+        category: "Service & Support Diagnostics",
+        tools: "Field issue diagnosis across device, network, and gateway layers",
+        relevance: "Feeds compatibility learnings and roadmap priorities back from real installations.",
+      },
+      {
+        category: "VPP Readiness Foundation",
+        tools: "Telemetry reliability, controllability confidence",
+        relevance: "The home-level foundation any future flexibility or aggregation layer would be built on.",
       },
     ],
     decisions: [
