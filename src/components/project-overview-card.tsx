@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TagPill } from "@/components/tag-pill";
 import { accentText, accentBgSoft } from "@/lib/accent";
+import { GithubIcon } from "@/components/icons";
 
 export function ProjectOverviewCard({
   project,
@@ -64,13 +65,26 @@ export function ProjectOverviewCard({
         ))}
       </div>
 
-      <Link
-        href={`/projects/${project.slug}`}
-        className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-slate-300"
-      >
-        Read case study
-        <ArrowUpRight className="size-3.5" />
-      </Link>
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-slate-300"
+        >
+          Read case study
+          <ArrowUpRight className="size-3.5" />
+        </Link>
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <GithubIcon className="size-3.5" />
+            View GitHub Repo
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 }

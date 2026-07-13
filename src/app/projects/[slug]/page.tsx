@@ -38,12 +38,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
+  const description = project.metaDescription ?? project.oneLiner;
+  const openGraphTitle = project.metaTitle ?? `${project.title} | Yashawant Parab`;
   return {
-    title: project.title,
-    description: project.oneLiner,
+    // A custom metaTitle is already a full compound title, so it bypasses
+    // the root layout's "%s | Yashawant Parab" template via `absolute`.
+    title: project.metaTitle ? { absolute: project.metaTitle } : project.title,
+    description,
     openGraph: {
-      title: `${project.title} | Yashawant Parab`,
-      description: project.oneLiner,
+      title: openGraphTitle,
+      description,
     },
   };
 }
@@ -179,6 +183,40 @@ export default async function CaseStudyPage({
           </p>
         </div>
       </section>
+
+      {/* MCP Governance Architecture */}
+      {project.mcpArchitecture && (
+        <section id="mcp-architecture" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
+          <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+            <SectionHeader
+              eyebrow="Governed AI access"
+              title="MCP Governance Architecture"
+              description="How the decision workspace, backend APIs, MCP layer, and human review fit together. Agents propose; they do not execute high-risk actions on their own."
+            />
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {project.mcpArchitecture.map((item, i) => {
+                const Icon = AI_ICONS[i % AI_ICONS.length];
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-white/10 bg-slate-section/60 p-5"
+                  >
+                    <div className="flex size-9 items-center justify-center rounded-full bg-indigo-400/10">
+                      <Icon className="size-4.5 text-indigo-300" />
+                    </div>
+                    <p className="mt-3 text-sm font-semibold text-white">
+                      {item.title}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                      {item.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Product Architecture & Decision Pipeline */}
       <section id="architecture" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">

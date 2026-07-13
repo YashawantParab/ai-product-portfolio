@@ -2,332 +2,413 @@ import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------------
-  // 1. AdOps Signal
+  // 1. SignalOps AI
   // ---------------------------------------------------------------------
   {
-    slug: "adops-signal",
-    title: "AdOps Signal",
-    domain: "AdTech / Campaign Operations",
+    slug: "signalops-ai",
+    title: "SignalOps AI",
+    domain: "AdTech · MCP Governance · AdOps Agents",
     domainFilter: "adtech-campaign-ops",
     oneLiner:
-      "Transforms campaign delivery signals, pacing anomalies, policy checks, and brand-safety risks into clear operational decisions, recommended actions, and accountable approvals.",
+      "MCP governance control plane for AdOps agents, helping campaign operations teams manage delivery risk, VAST validation, approval workflows, governed tool access, and audit-ready decision trails.",
     tags: [
-      "Campaign operations",
-      "Delivery & pacing",
-      "Policy checks",
-      "Risk scoring",
-      "Approval workflows",
-      "Audit trail",
+      "AdTech",
+      "MCP",
+      "AdOps Agents",
+      "Approval Workflows",
+      "VAST Validation",
+      "Audit Trails",
     ],
     businessProblem:
-      "Campaign teams face underdelivery, brand-safety risk, policy ambiguity, and manual approval bottlenecks.",
+      "AdOps teams manage campaign delivery risk, VAST validation, approval workflows, and audit requirements across fragmented, disconnected tooling.",
     outcome:
-      "Turns scattered campaign signals into clear operational decisions, recommended actions, and accountable approvals.",
+      "A prototype MCP-enabled governance control plane that structures campaign signals, governed tool access, and human-in-the-loop approvals into an audit-ready decision trail.",
     accent: "ops",
+    githubUrl: "https://github.com/YashawantParab/adops-signal-mcp-governance",
+    metaTitle: "SignalOps AI | MCP Governance Control Plane for AdOps Agents",
+    metaDescription:
+      "SignalOps AI is a Senior Product Manager portfolio project showing an MCP-enabled governance control plane for AdOps agents, covering campaign operations, governed tool access, delivery risk, VAST validation, approval workflows, and audit-ready decision trails.",
 
-    positioning:
-      "Campaign operations product for AdTech teams managing delivery risk, policy ambiguity, brand-safety checks, and approval workflows.",
+    positioning: "MCP Governance Control Plane for AdOps Agents",
     strategicContext:
-      "AdOps teams sit at the intersection of revenue, brand safety, and policy compliance, but they typically make high-stakes calls from scattered dashboards and tribal knowledge. AdOps Signal is a campaign-operations case study that shows how a senior product leader reduces decision latency without removing accountability: campaign signals are triaged automatically, policy is checked against a governed knowledge base, and every recommendation carries a confidence score and an audit trail. Nothing ships without a human approval on high-risk calls. This case study demonstrates product judgment on where AI should assist versus decide inside a media-operations workflow, and how to design for enterprise trust from the first version.",
+      "SignalOps AI is a product concept and working prototype for AdTech operations teams exploring how MCP-style governed tool access can support safer campaign decisions. The platform acts as a governance control plane where campaign signals, tool calls, recommendations, approvals, and audit trails are structured inside a human-in-the-loop operating model.",
     productChallenge:
-      "AdOps teams operate with scattered signals: campaign delivery gap, spend variance, publisher policy, brand safety, targeting setup, and creative or VAST tag issues. When these signals aren't connected, small problems compound into revenue loss, policy violations, client dissatisfaction, and manual escalation overload. Reviewing a single flagged campaign today means pulling data from a delivery dashboard, a policy wiki, a spend report, and a ticket queue, then applying judgment that varies by reviewer. The risk isn't just operational delay — it's inconsistent decisions on the exact area where AdOps organizations answer directly to legal, finance, and client trust teams.",
+      "AdOps teams often manage campaign delivery, VAST errors, publisher quality, brand-safety checks, pacing risk, targeting constraints, and manual approvals across fragmented systems. This creates slow diagnosis, unclear ownership, inconsistent review, and limited auditability.",
     targetUsers: [
       {
-        role: "AdOps Manager",
+        role: "Campaign Operations Manager",
         description:
-          "Owns day-to-day campaign health and needs a single, trustworthy view of which campaigns require attention today.",
+          "Owns delivery and pacing health across the campaign book and needs a governed view of which campaigns carry delivery, VAST, or brand-safety risk today.",
       },
       {
-        role: "Campaign Manager",
+        role: "AdOps Specialist",
         description:
-          "Responsible for delivery and pacing on individual accounts, needs fast, explainable answers on why a campaign is flagged.",
+          "Runs day-to-day campaign diagnosis and needs an explainable, evidence-backed recommendation before acting on a flagged campaign.",
       },
       {
-        role: "Product Manager for AdTech Platform (internal stakeholder)",
+        role: "Publisher Operations Lead",
         description:
-          "Owns the roadmap for internal tooling and needs to justify where automation reduces cost without increasing risk.",
+          "Manages publisher-side delivery and creative quality and needs VAST validation and inventory findings surfaced alongside campaign risk.",
       },
       {
-        role: "Trust & Safety / Policy Reviewer (internal stakeholder)",
+        role: "Revenue Operations / Yield Manager",
         description:
-          "Approves or rejects high-risk decisions and needs evidence, not just a verdict, to stay accountable to policy.",
+          "Tracks delivery-at-risk and makegood exposure across the portfolio and needs governed tool access without direct write control.",
       },
       {
-        role: "Revenue Operations Lead (internal stakeholder)",
+        role: "Product / Compliance Reviewer",
         description:
-          "Cares about revenue at risk and SLA exposure across the full campaign portfolio, not a single flagged case.",
+          "Approves or rejects high-risk agent recommendations and needs a full audit trail of tool calls, evidence, and rationale before signing off.",
       },
     ],
     productStrategy:
-      "The product bet is that AdOps teams don't need more dashboards — they need a governed decision layer that turns scattered signals into one explainable, reviewable recommendation per flagged campaign, so decision quality improves without removing human accountability for revenue and brand-safety calls.",
+      "SignalOps AI does not position AI as the product. The product is the control plane for campaign operations decisions. MCP and agents are used as controlled leverage inside the workflow: exposing approved tools, retrieving campaign signals, preparing recommendations, and routing high-risk actions to human reviewers.",
     workflow: [
       {
-        title: "Campaign signal ingestion",
+        title: "Campaign risk prioritization",
         description:
-          "Delivery pacing, spend variance, targeting configuration, and creative metadata are normalized into a single campaign signal record.",
+          "A delivery-risk queue ranks campaigns by pacing exposure, VAST errors, and brand-safety findings, so operators start from the highest-risk case.",
       },
       {
-        title: "Policy / RAG check",
+        title: "Governed evidence retrieval",
         description:
-          "Signals are checked against a retrieval-augmented index of publisher policy, brand-safety guidelines, and internal SLA documentation.",
+          "An MCP-enabled agent calls a bounded set of read-only tools — campaign health, pacing, VAST validation, brand-safety findings, and policy search — before any reasoning begins.",
       },
       {
-        title: "Risk classification",
+        title: "Structured diagnosis",
         description:
-          "Deterministic rules and LLM reasoning combine to classify the issue by type and severity, with a confidence score attached.",
+          "Retrieved evidence and AdOps playbook context are synthesized into a ranked root-cause diagnosis with confidence and cited evidence.",
       },
       {
-        title: "Recommended action",
+        title: "Deterministic risk scoring",
         description:
-          "The system proposes a specific next action — pause, adjust pacing, escalate to policy, or no action — with a plain-language rationale.",
+          "Every proposed action is scored by an additive risk function, not model judgment, to classify it as low, medium, high, or critical.",
       },
       {
-        title: "Human approval",
+        title: "Human-in-the-loop approval",
         description:
-          "Medium- and high-risk recommendations route to the right reviewer before any change is applied.",
+          "High-risk actions open an approval request; only authorized reviewer roles can approve or reject, and every decision requires a written rationale.",
       },
       {
-        title: "Audit log",
+        title: "Audit-ready decision trail",
         description:
-          "Every signal, recommendation, reviewer decision, and outcome is recorded for governance and post-hoc review.",
-      },
-      {
-        title: "Impact tracking",
-        description:
-          "Resolved cases feed back into a portfolio-level view of revenue protected, SLA exposure, and reviewer throughput.",
+          "Tool calls, evidence, risk scores, and reviewer decisions are logged so a governed run is fully reconstructable after the fact.",
       },
     ],
     aiSystem: [
       {
-        title: "RAG over campaign and policy documents",
+        title: "MCP-enabled governed tool access",
         description:
-          "Used only where explainability and traceability matter: publisher policy, brand-safety rules, and SLA terms are retrieved so recommendations cite the specific clause behind a decision.",
+          "An agent calls a bounded, MCP-shaped set of read-only tools for campaign health, pacing, VAST validation, and brand-safety findings — never a raw database connection.",
       },
       {
-        title: "Rules for deterministic checks",
+        title: "RAG over AdOps playbooks",
         description:
-          "Hard thresholds (pacing bands, spend variance, SLA deadlines) are enforced with rules, not left to model judgment.",
+          "Retrieved operating-playbook context grounds the diagnosis in documented practice rather than unsourced model output.",
       },
       {
-        title: "LLM for explanation and recommendation",
+        title: "Structured LLM reasoning",
         description:
-          "The LLM synthesizes rule output and retrieved policy into a reviewer-readable explanation and a recommended next action.",
+          "The reasoning step returns a strict, schema-validated diagnosis; any cause that can't cite valid evidence is discarded.",
       },
       {
-        title: "Confidence scoring",
+        title: "Deterministic risk scoring",
         description:
-          "Each recommendation carries a confidence score derived from signal completeness and policy-match strength, shown directly to the reviewer.",
+          "Risk classification is computed by a rule-based scoring function over pacing, creative rejection, VAST errors, and brand-safety severity — not left to model judgment.",
       },
       {
-        title: "Human approval for high-risk decisions",
+        title: "Grounded fallback for availability",
         description:
-          "Automation stops at the recommendation. Anything touching spend, brand safety, or client-facing delivery requires sign-off.",
+          "If the model provider is unavailable, the same evidence and tool-call pipeline still returns a clearly labeled deterministic diagnosis rather than failing silently.",
       },
       {
-        title: "Audit trail for governance",
+        title: "Human approval for high-risk actions",
         description:
-          "Full decision provenance — inputs, retrieved policy, model output, reviewer action — is stored for compliance review.",
+          "Automation stops at the recommendation. Any action scored high-risk requires an authorized reviewer's approval before it proceeds.",
       },
     ],
     aiNotUsed:
-      "AI is not used to execute pause, spend, or brand-safety actions autonomously, and it does not override hard policy or SLA thresholds — those stay deterministic rules. The model's role is confined to explanation, synthesis, and recommendation.",
+      "AI does not receive database credentials, write access, or an action-execution tool, and it cannot approve or escalate its own output. Critical-risk actions are blocked outright rather than routed for approval, and every recommendation remains a proposal until a named reviewer signs off.",
     architectureFraming:
-      "The architecture is built around one question a reviewer asks under time pressure: why is this campaign flagged, and what evidence backs the recommendation? Each stage exists to answer that question with less manual digging, not to automate the decision itself.",
+      "The architecture is built around one question a reviewer asks under time pressure: why is this campaign flagged, what evidence backs the recommendation, and who is accountable for the tool calls behind it? Each stage exists to answer that question through governed, inspectable steps — not to automate the decision itself.",
     decisionPipeline: [
-      "Delivery pacing, spend variance, targeting, and policy/brand-safety signals",
-      "Risk classification against policy and SLA thresholds",
-      "RAG-grounded policy explanation with confidence scoring",
-      "Reviewer approval required for medium- and high-risk actions",
-      "Pause, adjust pacing, escalate, or approve the campaign",
-      "Revenue-at-risk reduction, SLA exposure, reviewer throughput",
+      "Campaign delivery, pacing, VAST, and brand-safety signals for a flagged campaign",
+      "Deterministic risk scoring plus retrieval against AdOps playbooks and the MCP tool registry",
+      "Governed, read-only MCP tool calls feed a structured LLM diagnosis with cited evidence",
+      "High-risk recommendations open an approval request requiring an authorized reviewer's written rationale",
+      "Approve, reject, or — for critical-risk actions — block outright before anything reaches the campaign",
+      "Audit-ready decision trail: every tool call, risk score, and reviewer decision reconstructable after the fact",
     ],
     techStack: [
       {
         category: "Frontend / Product UI",
         tools: "Next.js, TypeScript",
-        relevance: "Keeps the reviewer-facing decision surface fast and type-safe as the workflow grows.",
+        relevance: "Serves the authenticated decision workspace: campaign health, risk queues, diagnosis, and approvals.",
       },
       {
         category: "Backend / API",
-        tools: "FastAPI",
-        relevance: "Serves signal ingestion and recommendation logic behind the review queue.",
+        tools: "FastAPI, JWT auth, RBAC",
+        relevance: "Serves campaign, risk, VAST validation, and approval APIs behind role-gated access.",
       },
       {
         category: "Data / Storage",
         tools: "PostgreSQL, pgvector",
-        relevance: "Stores structured campaign and audit data alongside the vector index used for policy retrieval.",
+        relevance: "Stores campaign, governance, and audit records alongside the vector index used for playbook retrieval.",
       },
       {
         category: "AI / Retrieval",
-        tools: "RAG, LLM abstraction",
-        relevance: "Grounds recommendations in retrieved policy text instead of unsourced model output.",
+        tools: "RAG over AdOps playbooks, structured LLM output, deterministic fallback",
+        relevance: "Grounds diagnosis in retrieved playbook evidence, with a labeled fallback path when no model provider is available.",
+      },
+      {
+        category: "MCP / Agent Layer",
+        tools: "Standalone MCP server (FastMCP) with seven read-only tools; embedded MCP governance API",
+        relevance: "Exposes governed, enumerable tool access instead of open agent permissions.",
       },
       {
         category: "Governance",
-        tools: "Audit logs, approval workflows, risk scoring",
-        relevance: "Keeps every high-risk recommendation reviewable and attributable.",
+        tools: "Deterministic risk scoring, human approval queue, audit logging",
+        relevance: "Keeps every high-risk recommendation reviewable and every governed run auditable.",
       },
       {
         category: "Deployment / Runtime",
-        tools: "Vercel, Docker where applicable",
-        relevance: "Matches how the product UI and services would actually ship.",
+        tools: "Docker, Docker Compose, Vercel, Render, GitHub Actions CI",
+        relevance: "Matches how the frontend, backend, and MCP server actually run and ship.",
+      },
+    ],
+    mcpArchitecture: [
+      {
+        title: "Decision workspace (frontend)",
+        description:
+          "The Next.js frontend is the decision workspace for AdOps users — campaign health, risk queues, diagnosis, approvals, and governance records in one governed surface.",
+      },
+      {
+        title: "Governance APIs (backend)",
+        description:
+          "A FastAPI backend exposes campaign, risk, VAST validation, and approval APIs behind JWT authentication and role-based access control.",
+      },
+      {
+        title: "MCP layer",
+        description:
+          "A standalone MCP server exposes a bounded set of read-only tools that an agent or MCP-compatible host can call — nothing beyond what's registered.",
+      },
+      {
+        title: "Tool registry",
+        description:
+          "The tool registry defines each available tool's name, description, input schema, and output contract, so agent access stays enumerable and governable.",
+      },
+      {
+        title: "Agent boundary",
+        description:
+          "The agent has no database credentials, no write access, and no action-execution tool — it proposes a diagnosis, it doesn't act on it.",
+      },
+      {
+        title: "Human approval",
+        description:
+          "High-risk proposed actions open an approval request; only authorized reviewer roles can approve or reject, and every decision requires a written rationale.",
+      },
+      {
+        title: "Audit-ready decision trail",
+        description:
+          "Every tool call, risk score, policy check, and reviewer decision is persisted, so a governed run is fully reconstructable after the fact.",
       },
     ],
     decisions: [
       {
         decision:
-          "Keep every medium- and high-risk recommendation behind human approval instead of full automation.",
-        why: "An incorrect automated action on spend or brand safety is more costly and harder to reverse than a slower, reviewed one.",
-        tradeoff: "Slower resolution than full automation, and it requires sustained reviewer capacity.",
-        impact: "Builds the trust with operations and policy teams that adoption actually depends on.",
+          "Expose agent tool access through an MCP-shaped, enumerable tool registry instead of ad hoc function calling.",
+        why: "Ungoverned function-calling makes it impossible to answer what can this agent call, and what does each call return — MCP's standard shape (name, input schema, output contract) makes that answerable and reusable across future agents.",
+        tradeoff: "More upfront investment in a registry and contract layer than wiring a single agent's tools directly.",
+        impact: "Turns tool governance into infrastructure that scales across agents instead of bespoke code per agent.",
       },
       {
-        decision:
-          "Use RAG only where explainability and traceability matter, and keep deterministic rules for policy and SLA thresholds.",
-        why: "Hard thresholds need to be enforced exactly; the model's value is explaining and synthesizing, not doing arithmetic on pacing bands.",
-        tradeoff: "More implementation complexity than a single-model approach.",
-        impact: "A more defensible system than a pure-LLM design, which matters when a reviewer has to justify a call to legal or finance.",
+        decision: "Score risk with a deterministic, additive function instead of model judgment.",
+        why: "A risk score that gates human approval has to be explainable and reproducible, not a probabilistic guess.",
+        tradeoff: "The scoring model needs calibration against real pacing, creative, and brand-safety thresholds to stay accurate.",
+        impact: "Makes the approval gate defensible to a reviewer and consistent across every run.",
       },
       {
-        decision:
-          "Choose revenue-at-risk and SLA exposure reduced as the north-star metrics, not raw automation volume.",
-        why: "AdOps and revenue leaders act on dollars and SLA exposure; a high 'cases auto-handled' number says nothing about whether the right calls were made.",
-        tradeoff: "Requires explicit, labeled impact estimates rather than a simpler throughput count.",
-        impact: "Keeps the roadmap pointed at the outcome the business actually cares about.",
+        decision: "Block critical-risk actions outright instead of routing everything to human approval.",
+        why: "Not every risk level deserves the same response; a single approval queue for all risk would bury genuinely urgent cases.",
+        tradeoff: "Requires a well-calibrated critical threshold, since a false block delays a legitimate action.",
+        impact: "Keeps the approval queue focused on the decisions that actually need a human judgment call.",
       },
       {
-        decision: "Design auditability into the schema from day one, not as a later add-on.",
-        why: "AI-influenced decisions touching revenue and brand safety must be reviewable after the fact.",
-        tradeoff: "More upfront data modeling effort before any feature work ships.",
-        impact: "Removes a rework cycle later and signals enterprise-readiness to compliance stakeholders early.",
+        decision: "Keep the agent's tool surface strictly read-only, with no database credentials or write access.",
+        why: "An agent that can both diagnose and act removes the human checkpoint the governance model depends on.",
+        tradeoff: "Every remediation still requires a separate, human-initiated action outside the agent's reach.",
+        impact: "Makes the system safe to expose to a wider set of operators without expanding what could go wrong.",
       },
       {
-        decision:
-          "Route decisions through the reviewer roles that already own the outcome, instead of introducing a new approval authority.",
-        why: "Policy and revenue teams were unlikely to adopt a system that changed who was accountable for a call.",
-        tradeoff: "Slower initial rollout while trust in the recommendations is established.",
-        impact: "Lowers adoption risk by fitting into an existing accountability structure rather than fighting it.",
+        decision: "Ship a labeled deterministic fallback instead of failing when no model provider is available.",
+        why: "A governance workflow that breaks whenever a provider is down isn't trustworthy enough to depend on.",
+        tradeoff: "The fallback path needs to stay meaningfully useful, not just a placeholder, since it's a real operating mode.",
+        impact: "Keeps the diagnosis and approval workflow usable regardless of model-provider availability.",
       },
       {
-        decision: "Exclude autonomous execution of any campaign-changing action from MVP scope.",
-        why: "Proving recommendation quality has to come before removing the human step, not after.",
-        tradeoff: "The MVP moves slower than a fully automated pipeline would.",
-        impact: "Keeps the first release low-risk enough to actually get approved for a real campaign book.",
+        decision: "Require a written rationale on every approval or rejection, with no override on a re-decided request.",
+        why: "An audit trail without a stated reason, or one that can be silently overwritten, doesn't hold up to compliance review.",
+        tradeoff: "Adds friction to the reviewer's workflow compared to a single-click approve/reject.",
+        impact: "Produces a decision trail a compliance or revenue stakeholder can actually trust after the fact.",
       },
     ],
     mvpScope: {
       included: [
-        "Rule-based signal classification for pacing, spend, and SLA thresholds",
-        "RAG-backed policy explanation with citations",
-        "Manual reviewer approval queue for medium/high-risk cases",
-        "Portfolio-level revenue-at-risk and SLA dashboard",
+        "Governed, read-only MCP tool access to campaign health, pacing, VAST validation, and brand-safety signals",
+        "RAG-grounded diagnosis with cited evidence and a labeled deterministic fallback",
+        "Deterministic risk scoring with human approval for high-risk actions",
+        "Full audit trail of tool calls, risk scores, and reviewer decisions",
       ],
       excluded: [
-        "Autonomous execution of pause, adjust, or spend actions",
-        "Cross-campaign predictive risk modeling",
-        "Client-facing transparency reporting",
+        "Autonomous execution of any campaign-changing action",
+        "MCP resources and prompts (only tools are exposed today)",
+        "Automated remediation without a human-initiated approval step",
       ],
     },
     measurementFocus: [
       {
-        label: "Campaign review speed",
-        description: "How quickly a flagged campaign moves from signal to a reviewed, actionable recommendation.",
+        label: "Diagnosis speed",
+        description: "How quickly a flagged campaign moves from risk signal to an evidence-backed diagnosis.",
       },
       {
-        label: "High-risk decision coverage",
-        description: "Share of high-risk campaign signals that reach a reviewer with evidence attached, not just a raw alert.",
+        label: "High-risk approval coverage",
+        description: "Share of high-risk recommendations that reach an authorized reviewer with full evidence before any action.",
       },
       {
-        label: "Approval throughput",
-        description: "How many flagged campaigns a reviewer can move through once triage and evidence are pre-assembled.",
+        label: "Audit completeness",
+        description: "Whether every tool call, risk score, and reviewer decision on a run is reconstructable after the fact.",
       },
       {
-        label: "Escalation reduction",
-        description: "Fewer tickets escalated without a clear next action already attached.",
+        label: "Governed tool adoption",
+        description: "How much of agent tool access runs through the governed MCP registry rather than ad hoc integration.",
       },
     ],
     riskDistribution: [
-      { name: "Delivery pacing", value: 34, color: "#818cf8" },
-      { name: "Brand safety", value: 26, color: "#ef4444" },
-      { name: "Policy ambiguity", value: 22, color: "#f59e0b" },
-      { name: "Spend variance", value: 18, color: "#10b981" },
+      { name: "Delivery pacing", value: 32, color: "#818cf8" },
+      { name: "VAST / creative quality", value: 26, color: "#f59e0b" },
+      { name: "Brand safety", value: 24, color: "#ef4444" },
+      { name: "Inventory / targeting", value: 18, color: "#10b981" },
     ],
     productModules: [
       {
-        name: "Campaign Risk Queue",
-        purpose: "Prioritizes campaigns with pacing, delivery, policy, or brand-safety risk.",
-        primaryUser: "AdOps Manager / Campaign Manager",
-        productValue: "Reduces manual triage and highlights revenue-risk campaigns.",
-        icon: "alertTriangle",
+        name: "Campaign Health Dashboard",
+        purpose: "Surfaces portfolio-level delivery, pacing, and risk status across the campaign book.",
+        primaryUser: "Campaign Operations Manager",
+        productValue: "Starts investigation from portfolio risk instead of a blank workspace.",
+        icon: "activity",
+        layer: "Insights Layer",
+      },
+      {
+        name: "MCP Tool Registry",
+        purpose: "Enumerates the governed, read-only tools an agent is allowed to call, with input and output contracts.",
+        primaryUser: "AdOps Specialist / Platform Owner",
+        productValue: "Makes agent tool access inspectable and governable instead of implicit.",
+        icon: "listTodo",
         layer: "Decision Layer",
       },
       {
-        name: "Policy & Brand-Safety Check",
-        purpose: "Checks campaign setup, creative signals, targeting, and publisher constraints against policy logic.",
-        primaryUser: "Policy Reviewer / AdOps Manager",
-        productValue: "Makes approval decisions more consistent and explainable.",
+        name: "Governed Tool Access",
+        purpose: "Restricts agent tool calls to a bounded, read-only surface with no direct database or write access.",
+        primaryUser: "AdOps Specialist",
+        productValue: "Keeps agent leverage controlled while still useful for diagnosis.",
         icon: "shieldCheck",
         layer: "Review Layer",
       },
       {
-        name: "Recommendation & Action Panel",
-        purpose: "Shows recommended next actions such as approve, hold, adjust targeting, review creative, or escalate.",
-        primaryUser: "Campaign Manager",
-        productValue: "Converts risk signals into operational action.",
-        icon: "lightbulb",
+        name: "AdOps Agent Interface",
+        purpose: "Lets an operator trigger a governed diagnosis run against a flagged campaign.",
+        primaryUser: "AdOps Specialist / Campaign Operations Manager",
+        productValue: "Converts a manual, cross-system investigation into one governed workflow.",
+        icon: "bot",
         layer: "Operator View",
       },
       {
-        name: "Human Approval Workflow",
-        purpose: "Keeps high-risk decisions accountable through review, approval, and audit trail.",
-        primaryUser: "AdOps Lead / Reviewer",
-        productValue: "Balances speed with brand, revenue, and compliance risk.",
+        name: "Delivery Risk Review",
+        purpose: "Reviews pacing, targeting, inventory, and delivery-gap evidence behind a flagged campaign.",
+        primaryUser: "Publisher Operations Lead",
+        productValue: "Separates delivery risk from creative or brand-safety risk for faster triage.",
+        icon: "alertTriangle",
+        layer: "Review Layer",
+      },
+      {
+        name: "VAST Validation",
+        purpose: "Checks creative runtime quality and VAST errors independently of creative approval state.",
+        primaryUser: "Publisher Operations Lead",
+        productValue: "Surfaces runtime creative issues an approval-status view alone would miss.",
+        icon: "fileSearch",
+        layer: "Review Layer",
+      },
+      {
+        name: "Approval Queue",
+        purpose: "Routes high-risk recommendations to an authorized reviewer and requires a written rationale on every decision.",
+        primaryUser: "Product / Compliance Reviewer",
+        productValue: "Keeps high-risk campaign actions accountable to a named human.",
         icon: "userCheck",
         layer: "Review Layer",
       },
       {
-        name: "Campaign Impact View",
-        purpose: "Links risk decisions to delivery gap, spend variance, SLA pressure, and affected campaigns.",
-        primaryUser: "Revenue Operations / Product Lead",
-        productValue: "Connects AdOps decisions to business impact.",
-        icon: "barChart",
-        layer: "Insights Layer",
+        name: "Policy / Brand-Safety Review",
+        purpose: "Checks campaign and creative signals against brand-safety and policy findings.",
+        primaryUser: "Product / Compliance Reviewer",
+        productValue: "Makes policy-sensitive decisions consistent and evidence-backed.",
+        icon: "shieldCheck",
+        layer: "Review Layer",
+      },
+      {
+        name: "Recommendation Explanation Layer",
+        purpose: "Translates evidence and tool output into a client-safe, plain-language brief.",
+        primaryUser: "Revenue Operations / Yield Manager",
+        productValue: "Lets teams communicate a diagnosis without exposing internal auction mechanics.",
+        icon: "lightbulb",
+        layer: "Operator View",
+      },
+      {
+        name: "Audit Logs",
+        purpose: "Records every tool call, risk score, policy check, and reviewer decision tied to a run.",
+        primaryUser: "Product / Compliance Reviewer",
+        productValue: "Makes any governed run fully reconstructable after the fact.",
+        icon: "scrollText",
+        layer: "Review Layer",
       },
     ],
     roadmap: [
       {
         version: "V1",
-        title: "Governed triage MVP",
-        items: ["Rule-based signal classification", "RAG-backed policy explanation", "Manual approval queue"],
+        title: "MCP governance MVP",
+        items: [
+          "Read-only MCP tool registry and governed tool access",
+          "RAG-grounded diagnosis with deterministic fallback",
+          "Deterministic risk scoring and human approval queue",
+        ],
       },
       {
         version: "V2",
-        title: "Portfolio-level decisioning",
+        title: "Governance at scale",
         items: [
+          "MCP resources and prompts, not just tools",
           "Cross-campaign risk correlation",
           "Reviewer performance and SLA analytics",
-          "Configurable escalation policies per client",
         ],
       },
       {
         version: "V3",
-        title: "Adaptive governance",
+        title: "Guarded automation",
         items: [
-          "Feedback loop from reviewer overrides into rule tuning",
-          "Predictive delivery-risk alerts before pacing breaks SLA",
+          "Policy-gated automation for proven low-risk, reversible actions",
+          "Predictive delivery-risk alerts ahead of SLA breach",
           "Client-facing transparency reporting",
         ],
       },
     ],
     productTakeaway: {
       judgment:
-        "Recognizing that AdOps' real bottleneck was inconsistent judgment across reviewers, not a lack of data — and designing a system that standardizes the explanation, not just the alert.",
+        "Recognized that agent tool access is only valuable if it's governable — enumerable, attributable, and auditable — and designed the tool registry and MCP layer around that requirement instead of wiring tools directly to the agent.",
       tradeoff:
-        "Chose slower, human-approved decisions over faster full automation, accepting reviewer-capacity cost in exchange for defensibility on revenue- and brand-safety-critical calls.",
+        "Chose a strictly read-only agent boundary and human-gated high-risk approval over broader automation, accepting slower remediation in exchange for a defensible audit trail.",
       businessRelevance:
-        "Ties directly to revenue protection, SLA exposure, and the audit trail enterprise buyers and compliance teams require before they'll adopt any AI-assisted approval workflow.",
+        "Directly addresses what AdTech compliance, revenue, and platform stakeholders ask for before trusting an agent near campaign delivery: enumerable tool access, deterministic risk scoring, and a reconstructable decision trail.",
       complexity:
-        "Required aligning AdOps, campaign management, policy/trust & safety, and revenue operations stakeholders around one shared, explainable decision record instead of four separate views of the same campaign.",
+        "Required designing one governance layer — tool registry, risk scoring, approval queue, audit log — that works the same way regardless of which agent or workflow calls it, rather than bespoke governance per feature.",
     },
   },
 
@@ -358,7 +439,7 @@ export const projects: Project[] = [
     positioning:
       "Governance layer for AI agents and LLM workflows, focused on traceability, approval controls, retrieval evidence, evaluation metrics, and auditability.",
     strategicContext:
-      "Most organizations adopting AI agents move faster on capability than on governance: agents get more tools and more autonomy before anyone can reliably answer what did this agent do, on what evidence, and who signed off. AgentOps Control Tower is a governance case study built on the opposite sequencing — instrument the run, ground the output in retrieved evidence, score it, and route anything high-risk to a named reviewer, before extending what an agent is allowed to do on its own. It is the direct counterpart to AdOps Signal: where that system governs a media-operations workflow, this one governs the AI systems themselves.",
+      "Most organizations adopting AI agents move faster on capability than on governance: agents get more tools and more autonomy before anyone can reliably answer what did this agent do, on what evidence, and who signed off. AgentOps Control Tower is a governance case study built on the opposite sequencing — instrument the run, ground the output in retrieved evidence, score it, and route anything high-risk to a named reviewer, before extending what an agent is allowed to do on its own. It is the direct counterpart to SignalOps AI: where that system governs an AdOps/MCP campaign-operations workflow, this one governs the AI systems themselves.",
     productChallenge:
       "Agent and LLM runs are opaque by default: prompts, tool calls, and retrieved context typically live in separate logs that are never reassembled into a single reviewable trace. When an agent produces a wrong or unsafe output, answering why usually means manually cross-referencing a prompt log, a vector-store query log, and a tool-call log — if they were even captured. Without consistent evaluation of groundedness and completeness, teams can't tell whether an agent is reliably correct or just usually lucky, and without role-based approval and an audit trail, no one can prove a high-risk agent action was actually reviewed. That combination blocks safe scaling of agentic workflows in any environment with real compliance, security, or brand exposure.",
     targetUsers: [

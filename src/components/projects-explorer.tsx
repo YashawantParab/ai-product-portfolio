@@ -8,7 +8,7 @@ import { FeaturedProjectCard } from "@/components/featured-project-card";
 import { ProjectCard } from "@/components/project-card";
 import type { Project, DomainFilter } from "@/types/project";
 
-const FEATURED_SLUGS = ["adops-signal", "agentops-control-tower"];
+const FEATURED_SLUGS = ["signalops-ai", "agentops-control-tower"];
 
 export function ProjectsExplorer({
   projects,
@@ -27,7 +27,7 @@ export function ProjectsExplorer({
     [projects, active],
   );
 
-  const flagship = projects.find((p) => p.slug === "adops-signal");
+  const flagship = projects.find((p) => p.slug === "signalops-ai");
   const strategic = projects.find((p) => p.slug === "agentops-control-tower");
   const domainProjects = projects.filter((p) => !FEATURED_SLUGS.includes(p.slug));
 

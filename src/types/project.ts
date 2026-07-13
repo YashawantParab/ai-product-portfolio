@@ -75,6 +75,11 @@ export interface ProductTakeaway {
   complexity: string;
 }
 
+export interface McpArchitectureLayer {
+  title: string;
+  description: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -85,6 +90,11 @@ export interface Project {
   businessProblem: string;
   outcome: string;
   accent: "ai" | "value" | "risk" | "danger" | "ops";
+  /** Link to the project's public GitHub repository, if one is being surfaced. */
+  githubUrl?: string;
+  /** Overrides for the auto-generated <title> / meta description on the case study page. */
+  metaTitle?: string;
+  metaDescription?: string;
 
   /** One-line positioning shown in the case study hero. */
   positioning: string;
@@ -104,6 +114,8 @@ export interface Project {
   aiNotUsed: string;
   /** Section 6.5 — Core product modules: the product surface, shown before architecture. */
   productModules: ProductModule[];
+  /** Section 6.75 — MCP Governance Architecture: how the frontend, backend, MCP layer, tool registry, and human review fit together. Optional; only used by MCP-enabled projects. */
+  mcpArchitecture?: McpArchitectureLayer[];
   /** Section 7 — Product Architecture & Decision Pipeline, framed from a product leader's perspective. */
   architectureFraming: string;
   /** Six-stage flow: Inputs/Signals, Processing/Decision Logic, AI/Automation Leverage, Human Review/Governance, Product Action, Measurement/Outcome. */

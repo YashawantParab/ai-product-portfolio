@@ -68,18 +68,20 @@ export function CaseStudyHero({ project }: { project: Project }) {
             className="h-11 w-full justify-center text-slate-400 hover:text-white sm:h-8 sm:w-auto"
             render={
               <a
-                href="https://github.com/YashawantParab"
+                href={project.githubUrl ?? "https://github.com/YashawantParab"}
                 target="_blank"
                 rel="noreferrer"
               />
             }
           >
             <GithubIcon className="size-4" />
-            View GitHub Profile
+            {project.githubUrl ? "View GitHub Repo" : "View GitHub Profile"}
           </Button>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Technical walkthrough available via GitHub profile or on request.
+          {project.githubUrl
+            ? "Source code available on GitHub."
+            : "Technical walkthrough available via GitHub profile or on request."}
         </p>
       </div>
     </section>

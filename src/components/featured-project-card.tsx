@@ -6,6 +6,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TagPill } from "@/components/tag-pill";
 import { accentText, accentBg, accentBgSoft, accentHex } from "@/lib/accent";
+import { GithubIcon } from "@/components/icons";
 
 export function FeaturedProjectCard({
   project,
@@ -27,11 +28,13 @@ export function FeaturedProjectCard({
         style={{ background: `radial-gradient(circle, ${accentHex[project.accent]}, transparent 70%)` }}
         aria-hidden
       />
-      <Link
-        href={`/projects/${project.slug}`}
-        className="group relative grid grid-cols-1 gap-6 p-6 sm:gap-8 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-center"
-      >
-        <div>
+      <div className="group relative grid grid-cols-1 gap-6 p-6 sm:gap-8 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="absolute inset-0 z-0"
+          aria-label={`Read case study: ${project.title}`}
+        />
+        <div className="pointer-events-none relative">
           <div className="flex items-center gap-2">
             <span className={`flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ${accentText[project.accent]}`}>
               <Star className="size-3" fill="currentColor" />
@@ -57,13 +60,26 @@ export function FeaturedProjectCard({
             ))}
           </div>
 
-          <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white">
-            Read case study
-            <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white">
+              Read case study
+              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pointer-events-auto relative z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <GithubIcon className="size-3.5" />
+                View GitHub Repo
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div className="pointer-events-none relative border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
             Measurement focus
           </p>
@@ -78,7 +94,7 @@ export function FeaturedProjectCard({
             ))}
           </ul>
         </div>
-      </Link>
+      </div>
       <div
         className={`absolute inset-x-0 bottom-0 h-0.5 ${accentBgSoft[project.accent]}`}
         aria-hidden

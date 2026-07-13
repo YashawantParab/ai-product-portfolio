@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/projects/adops-signal",
+        destination: "/projects/signalops-ai",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
