@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/types/project";
 import { TagPill } from "@/components/tag-pill";
 import { accentText, accentBgSoft } from "@/lib/accent";
@@ -73,11 +73,22 @@ export function ProjectOverviewCard({
           Read case study
           <ArrowUpRight className="size-3.5" />
         </Link>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <ExternalLink className="size-3.5" />
+            View Live Project
+          </a>
+        )}
         {project.githubUrl && (
           <a
             href={project.githubUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white"
           >
             <GithubIcon className="size-3.5" />

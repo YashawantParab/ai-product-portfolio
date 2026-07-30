@@ -18,7 +18,7 @@ export const ROLES: CareerRole[] = [
     location: "Berlin, Germany",
     period: "Jun 2023 – Sep 2025",
     bullets: [
-      "Scaled HEMS product direction toward a 30,000+ device base.",
+      "Scaled HEMS product direction toward a 10,000+ device base.",
       "Delivered €450K in annual savings through renegotiated supplier and partner terms.",
       "Improved a key partner service level to 99.1%.",
       "Sole product owner of a Home Energy Management System (HEMS) across DACH and wider European markets.",

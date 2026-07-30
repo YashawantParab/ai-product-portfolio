@@ -8,7 +8,7 @@ import { CTASection } from "@/components/cta-section";
 import { projects } from "@/data/projects";
 import { GithubIcon } from "@/components/icons";
 
-const PROOF_POINTS = ["Energy", "AdTech", "Telecom", "Media Platforms", "AI-enabled Product Systems"];
+const PROOF_POINTS = ["Energy", "AdTech", "Growth Systems", "Media Platforms", "AI-enabled Product Systems"];
 
 export default function Home() {
   return (
@@ -36,9 +36,9 @@ export default function Home() {
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
               I work at the intersection of product strategy, regulated
-              domains, platform complexity, and AI-enabled execution &mdash;
-              turning ambiguous business problems into clear product
-              direction, workflows, and measurable outcomes.
+              domains, growth systems, platform complexity, and AI-enabled
+              execution &mdash; turning ambiguous business problems into clear
+              product direction, workflows, and measurable outcomes.
             </p>
 
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.15em] text-slate-500">

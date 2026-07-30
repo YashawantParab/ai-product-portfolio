@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const KEY_ACHIEVEMENTS = [
-  "Scaled Home Energy Management System product direction toward a 30,000+ device base across DACH and wider European markets.",
+  "Scaled Home Energy Management System product direction toward a 10,000+ device base across DACH and wider European markets.",
   "Delivered €450K in annual savings through renegotiated supplier and partner terms.",
   "Improved a key partner service level to 99.1%.",
   "Owned an API-driven Big Data platform on Palantir Foundry and AWS, processing 10M+ daily events across 20+ integrated systems.",
@@ -25,7 +25,7 @@ const KEY_ACHIEVEMENTS = [
 ];
 
 const SELECTED_HIGHLIGHTS = [
-  "Scaled HEMS product direction toward a 30,000+ device base",
+  "Scaled HEMS product direction toward a 10,000+ device base",
   "Owned a 10M+ daily-event platform at BMW Group",
   "Delivered €450K annual savings through renegotiated supplier and partner terms",
   "Owned 7 regulated insurance products end to end",

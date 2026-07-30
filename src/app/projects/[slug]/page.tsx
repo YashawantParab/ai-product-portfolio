@@ -361,10 +361,8 @@ export default async function CaseStudyPage({
         description="Every case study follows the same discipline: real problem, real users, explainable AI, and a measurable impact model."
         primaryLabel="View all case studies"
         primaryHref="/projects"
-        secondaryLabel="Request Code Walkthrough"
-        secondaryHref={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
-          `Code walkthrough request - ${project.title}`,
-        )}`}
+        secondaryLabel="Contact"
+        secondaryHref="/contact"
       />
     </>
   );

@@ -92,6 +92,8 @@ export interface Project {
   accent: "ai" | "value" | "risk" | "danger" | "ops";
   /** Link to the project's public GitHub repository, if one is being surfaced. */
   githubUrl?: string;
+  /** Link to a real, live deployed project or demo, if one exists. Never a placeholder or invented URL. */
+  liveUrl?: string;
   /** Overrides for the auto-generated <title> / meta description on the case study page. */
   metaTitle?: string;
   metaDescription?: string;

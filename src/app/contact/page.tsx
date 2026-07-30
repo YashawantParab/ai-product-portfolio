@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Yashawant Parab — Senior / Lead Product roles in AI, energy, AdTech, telecom, and media platforms. Based in Berlin, Germany.",
+    "Get in touch with Yashawant Parab — Senior / Lead Product roles in AI, energy, AdTech, growth systems, and media platforms. Based in Berlin, Germany.",
 };
 
 const CONTACT_CHANNELS = [
@@ -37,7 +37,7 @@ export default function ContactPage() {
         <SectionHeader
           eyebrow="Contact"
           title="Get in touch"
-          description="Open to conversations about Senior and Lead Product roles focused on AI, energy, AdTech, telecom, and media platforms."
+          description="Open to conversations about Senior and Lead Product roles focused on AI, energy, AdTech, growth systems, and media platforms."
         />
 
         <div className="mt-10 space-y-3">
@@ -78,8 +78,8 @@ export default function ContactPage() {
               <p className="text-sm font-semibold">Availability</p>
             </div>
             <p className="mt-2 text-sm text-slate-400">
-              Senior / Lead Product roles in AI, energy, AdTech, telecom, and
-              media platforms.
+              Senior / Lead Product roles in AI, energy, AdTech, growth
+              systems, and media platforms.
             </p>
           </div>
         </div>

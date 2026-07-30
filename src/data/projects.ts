@@ -25,6 +25,7 @@ export const projects: Project[] = [
       "A prototype MCP-enabled governance control plane that structures campaign signals, governed tool access, and human-in-the-loop approvals into an audit-ready decision trail.",
     accent: "ops",
     githubUrl: "https://github.com/YashawantParab/adops-signal-mcp-governance",
+    liveUrl: "https://adops-signal-mcp-governance.vercel.app",
     metaTitle: "SignalOps AI | MCP Governance Control Plane for AdOps Agents",
     metaDescription:
       "SignalOps AI is a Senior Product Manager portfolio project showing an MCP-enabled governance control plane for AdOps agents, covering campaign operations, governed tool access, delivery risk, VAST validation, approval workflows, and audit-ready decision trails.",
@@ -1142,6 +1143,8 @@ export const projects: Project[] = [
     outcome:
       "Turns router, mesh, and device signals into root-cause diagnosis, remediation recommendations, and verification.",
     accent: "value",
+    githubUrl: "https://github.com/YashawantParab/homenet-assurance",
+    liveUrl: "https://homenet-assurance.vercel.app",
 
     positioning: "Closed-loop connectivity assurance product for telecom teams.",
     strategicContext:
@@ -1436,6 +1439,8 @@ export const projects: Project[] = [
       "Streaming platform teams deal with fragmented devices, inconsistent playback quality, and risky app rollouts.",
     outcome: "Helps product and platform teams decide when to release, pause, roll back, or investigate based on impact.",
     accent: "danger",
+    githubUrl: "https://github.com/YashawantParab/ott-control-plane",
+    liveUrl: "https://platform-dt.vercel.app",
 
     positioning: "OTT/SmartTV platform control product for release and quality decisions.",
     strategicContext:

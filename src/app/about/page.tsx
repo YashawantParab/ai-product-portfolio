@@ -27,7 +27,13 @@ export default function AboutPage() {
             workflows, and measurable execution. My work combines product
             strategy, technical architecture, hands-on prototyping, data/AI
             workflows, and stakeholder execution across energy, AdTech,
-            telecom, and media platforms.
+            growth systems, and media platforms.
+          </p>
+          <p className="mt-5 text-base leading-relaxed text-slate-400">
+            I focus on product systems where user journeys, operational
+            workflows, data signals, and business rules have to work
+            together &mdash; whether that means a customer-facing growth loop
+            or an internal operational decision pipeline.
           </p>
           <p className="mt-5 text-base leading-relaxed text-slate-400">
             The consistent thread across that work is decision quality:

@@ -79,7 +79,7 @@ export function Footer() {
                 <li>AI Strategy &amp; Governance</li>
                 <li>Energy &amp; Regulation</li>
                 <li>AdTech &amp; Campaign Operations</li>
-                <li>Telecom &amp; OTT Platforms</li>
+                <li>Growth &amp; OTT Platforms</li>
               </ul>
             </div>
           </div>

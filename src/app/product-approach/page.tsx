@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Brain, Workflow, Layers, LineChart } from "lucide-react";
+import { Brain, Workflow, Layers, LineChart, TrendingUp } from "lucide-react";
 import { SectionHeader } from "@/components/section-header";
 import { WorkflowDiagram } from "@/components/workflow-diagram";
 import { CTASection } from "@/components/cta-section";
@@ -35,6 +35,13 @@ const STRENGTHS = [
     description:
       "Connecting every product decision to revenue, compliance, or customer-experience outcomes.",
   },
+];
+
+const GROWTH_LENS = [
+  "I look at growth as a system, not only acquisition.",
+  "Strong product growth depends on activation, engagement, retention, monetization, lifecycle moments, and feedback loops.",
+  "In complex products, growth often comes from reducing friction, improving decision quality, increasing trust, and making workflows easier to repeat.",
+  "AI can support growth when it improves personalization, diagnosis, workflow speed, or decision support, but the product still needs clear metrics and accountability.",
 ];
 
 const OPERATING_MODEL = [
@@ -130,9 +137,29 @@ export default function ProductApproachPage() {
         </div>
       </section>
 
+      <section className="border-b border-white/10 bg-navy-deep">
+        <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+          <SectionHeader
+            eyebrow="Growth lens"
+            title="Growth, Lifecycle, and Operating Model Thinking"
+          />
+          <div className="mt-4 flex size-10 items-center justify-center rounded-full bg-white/10">
+            <TrendingUp className="size-5 text-white" />
+          </div>
+          <ul className="mt-6 space-y-4">
+            {GROWTH_LENS.map((point) => (
+              <li key={point} className="flex gap-3 text-base leading-relaxed text-slate-300">
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-500" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <CTASection
         title="See the operating model applied to real domains."
-        description="Each case study walks through this same discipline applied to energy, AdTech, telecom, and media platforms."
+        description="Each case study walks through this same discipline applied to energy, AdTech, growth systems, and media platforms."
       />
     </>
   );

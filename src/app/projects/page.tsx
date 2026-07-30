@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           <SectionHeader
             eyebrow="Case studies"
             title="Product systems built around real operational problems"
-            description="Filter by domain to see how the same product pattern — risk framing, workflow design, AI decisioning, and business impact — applies across AdTech, energy, telecom, and media."
+            description="Filter by domain to see how the same product pattern — risk framing, workflow design, AI decisioning, and business impact — applies across AdTech, energy, growth systems, and media."
           />
         </div>
       </section>

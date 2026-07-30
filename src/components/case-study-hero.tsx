@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Mail, Compass, FileText } from "lucide-react";
+import { ArrowLeft, Mail, Compass, FileText, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TagPill } from "@/components/tag-pill";
 import type { Project } from "@/types/project";
@@ -77,44 +77,33 @@ export function CaseStudyHero({
             </>
           ) : (
             <>
-              <Button
-                variant="outline"
-                className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-8 sm:w-auto"
-                render={
-                  <a
-                    href={`mailto:yashawant.parab07@gmail.com?subject=${encodeURIComponent(
-                      `Code walkthrough request - ${project.title}`,
-                    )}`}
-                  />
-                }
-              >
-                <Mail className="size-4" />
-                Request Code Walkthrough
-              </Button>
-              <Button
-                variant="ghost"
-                className="h-11 w-full justify-center text-slate-400 hover:text-white sm:h-8 sm:w-auto"
-                render={
-                  <a
-                    href={project.githubUrl ?? "https://github.com/YashawantParab"}
-                    target="_blank"
-                    rel="noreferrer"
-                  />
-                }
-              >
-                <GithubIcon className="size-4" />
-                {project.githubUrl ? "View GitHub Repo" : "View GitHub Profile"}
-              </Button>
+              {project.liveUrl && (
+                <Button
+                  variant="outline"
+                  className="h-11 w-full justify-center border-white/15 bg-transparent text-slate-100 hover:bg-white/5 sm:h-8 sm:w-auto"
+                  render={
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" />
+                  }
+                >
+                  <ExternalLink className="size-4" />
+                  View Live Project
+                </Button>
+              )}
+              {project.githubUrl && (
+                <Button
+                  variant="ghost"
+                  className="h-11 w-full justify-center text-slate-400 hover:text-white sm:h-8 sm:w-auto"
+                  render={
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" />
+                  }
+                >
+                  <GithubIcon className="size-4" />
+                  View GitHub Repo
+                </Button>
+              )}
             </>
           )}
         </div>
-        {variant === "code" && (
-          <p className="mt-3 text-xs text-slate-500">
-            {project.githubUrl
-              ? "Source code available on GitHub."
-              : "Technical walkthrough available via GitHub profile or on request."}
-          </p>
-        )}
       </div>
     </section>
   );

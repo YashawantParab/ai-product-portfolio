@@ -23,7 +23,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 const SITE_URL = "https://yashawantparab.dev";
 const TITLE = "Yashawant Parab | Product Portfolio";
 const DESCRIPTION =
-  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, technical product architecture, and product systems across energy, AdTech, telecom, media platforms, and AI governance.";
+  "Senior Product Manager portfolio covering product strategy, AI-enabled workflows, decision pipelines, technical product architecture, and product systems across energy, AdTech, growth systems, media platforms, and AI governance.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     "VPP Product Manager",
     "Energy Product Manager",
     "AdTech Product Strategy",
-    "Telecom Product Manager",
+    "Growth Product Manager",
     "OTT Product Manager",
   ],
   authors: [{ name: "Yashawant Parab" }],
