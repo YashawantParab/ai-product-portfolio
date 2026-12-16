@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Mail, Compass, FileText, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TagPill } from "@/components/tag-pill";
@@ -31,6 +32,17 @@ export function CaseStudyHero({
           Back to projects
         </Link>
 
+        {project.logo && (
+          <Image
+            src={project.logo.src}
+            alt={project.logo.alt}
+            width={project.logo.width}
+            height={project.logo.height}
+            className="mt-8 h-9 w-auto"
+            preload
+          />
+        )}
+
         <p className={`mt-8 text-xs font-semibold uppercase tracking-[0.2em] ${accentText[project.accent]}`}>
           {project.domain}
         </p>
@@ -40,6 +52,11 @@ export function CaseStudyHero({
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">
           {project.positioning}
         </p>
+        {project.availabilityNote && (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
+            {project.availabilityNote}
+          </p>
+        )}
 
         <div className="mt-6 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
@@ -86,7 +103,7 @@ export function CaseStudyHero({
                   }
                 >
                   <ExternalLink className="size-4" />
-                  View Live Project
+                  {project.liveLabel ?? "View Live Project"}
                 </Button>
               )}
               {project.githubUrl && (

@@ -8,7 +8,7 @@ import { FeaturedProjectCard } from "@/components/featured-project-card";
 import { ProjectCard } from "@/components/project-card";
 import type { Project, DomainFilter } from "@/types/project";
 
-const FEATURED_SLUGS = ["signalops-ai", "qcells-hems-vpp-smgw"];
+const FEATURED_SLUGS = ["ai-evaluation-engine", "signalops-ai", "qcells-hems-vpp-smgw"];
 
 export function ProjectsExplorer({
   projects,
@@ -27,6 +27,7 @@ export function ProjectsExplorer({
     [projects, active],
   );
 
+  const product = projects.find((p) => p.slug === "ai-evaluation-engine");
   const flagship = projects.find((p) => p.slug === "signalops-ai");
   const strategic = projects.find((p) => p.slug === "qcells-hems-vpp-smgw");
   const domainProjects = projects.filter((p) => !FEATURED_SLUGS.includes(p.slug));
@@ -41,6 +42,9 @@ export function ProjectsExplorer({
             Featured Projects
           </p>
           <div className="mt-4 flex flex-col gap-5">
+            {product && (
+              <FeaturedProjectCard project={product} eyebrow="Featured product" />
+            )}
             <FeaturedProjectCard project={flagship} eyebrow="Flagship case study" />
             <FeaturedProjectCard project={strategic} eyebrow="Strategic focus" />
           </div>

@@ -90,7 +90,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Selected work"
             title="Product systems built from real operational complexity"
-            description="Five product systems, each covering a distinct domain and a distinct pattern of product judgment under regulatory, platform, or operational constraint."
+            description="Six product systems, each covering a distinct domain and a distinct pattern of product judgment under regulatory, platform, or operational constraint."
           />
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {projects.map((project, i) => (

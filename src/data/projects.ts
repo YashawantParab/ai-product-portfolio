@@ -2,6 +2,393 @@ import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------------
+  // 0. AI Evaluation Engine (AIEE)
+  // Evidence figures: aiee-product-website docs/specifications/
+  // platform-administration/FINAL_REPORT.md §5 and ACCEPTANCE_MATRIX.md
+  // (commit b998684), saas-foundation/SECURITY_ACCEPTANCE.md, and the metric
+  // registry in docs/IMPLEMENTATION_STATUS.md (119 total, 99 implemented).
+  // ---------------------------------------------------------------------
+  {
+    slug: "ai-evaluation-engine",
+    title: "AI Evaluation Engine — AIEE",
+    domain: "AI Infrastructure · AI Evaluation · Agentic AI · SaaS",
+    domainFilter: "ai-infrastructure",
+    oneLiner:
+      "Evaluation infrastructure for reliable, measurable and governed AI systems — a domain-independent platform for evaluating LLMs, RAG systems and AI agents, from behaviour contracts to release decisions.",
+    tags: [
+      "LLM, RAG & Agent Evaluation",
+      "Golden Behaviour Contracts",
+      "AI Governance",
+      "Model Routing",
+      "Multi-tenant SaaS",
+      "Failure Intelligence",
+      "Human-in-the-loop",
+    ],
+    businessProblem:
+      "Teams ship LLM, RAG and agent features without a repeatable way to define expected behaviour, prove it with evidence, and decide whether a release is safe.",
+    outcome:
+      "An independently built evaluation platform with a live public demo, plus a multi-tenant SaaS layer verified locally and moving toward commercial release.",
+    accent: "ops",
+    liveUrl: "https://aievaluationengine.duckdns.org",
+    liveLabel: "Explore AIEE",
+    logo: {
+      src: "/projects/aiee/aiee-logo.svg",
+      alt: "AIEE logo",
+      width: 118,
+      height: 40,
+    },
+    ogImage: "https://www.yashawantparab.com/projects/aiee/aiee-social.png",
+    availabilityNote:
+      "Public demo live. The SaaS identity, tenancy and platform administration layer is verified locally and not yet in production.",
+    verifiedEvidence: {
+      metrics: [
+        { value: "4,390", label: "Passing backend tests" },
+        { value: "216/216", label: "SaaS tests on SQLite and PostgreSQL" },
+        { value: "131/131", label: "Platform administration browser checks" },
+        { value: "13/13", label: "SaaS Foundation security gates" },
+        { value: "14/14", label: "Platform administration acceptance gates" },
+        { value: "99/99", label: "Customer journey checks" },
+        { value: "282/282", label: "Marketing website checks" },
+        { value: "99", label: "Implemented evaluation metrics (of 119 registered)" },
+      ],
+      note: "Automated software verification from the latest local runs — not a measure of AI evaluation accuracy. Security and acceptance gates are developer self-review; no third-party assessment.",
+    },
+    contribution: [
+      "Product vision, strategy and commercialization direction",
+      "Business requirements, product architecture and acceptance criteria",
+      "AI evaluation framework design and Golden Behaviour Contracts",
+      "Model benchmarking and evaluator qualification approach",
+      "AI governance, release controls and security requirements",
+      "Multi-tenant SaaS architecture, customer experience and product design",
+      "Specification-driven, AI-assisted implementation: I wrote the specifications and acceptance gates, and directed and reviewed AI coding agents that produced much of the code",
+    ],
+    metaTitle: "AI Evaluation Engine (AIEE) | Evaluation Infrastructure for AI Systems",
+    metaDescription:
+      "AIEE is an independently developed AI evaluation platform for LLMs, RAG systems and AI agents: behaviour contracts, evidence-grounded validation, model routing, failure intelligence and release governance, with a locally verified multi-tenant SaaS foundation.",
+
+    positioning:
+      "Evaluation infrastructure for reliable, measurable and governed AI systems.",
+    strategicContext:
+      "Organizations are moving LLM features, RAG assistants and agents into customer-facing workflows faster than they can prove those systems behave correctly. AIEE is an independently developed AI infrastructure product, now being prepared for commercialization, that turns AI quality from ad hoc spot checks into a repeatable, evidence-backed process: define the behaviour you expect, generate and select the cases that test it, evaluate with validated metrics, and make a governed release decision.",
+    productChallenge:
+      "AI evaluation is hard to productize. Quality is domain-specific, automated judges can be wrong, test sets go stale, model behaviour drifts, and a single aggregate score hides the failures that matter. A credible platform has to stay domain-independent while still grounding every verdict in evidence, and it has to make the limits of its own measurements visible instead of hiding them.",
+    targetUsers: [
+      {
+        role: "AI Product Manager",
+        description:
+          "Needs to define what good behaviour means for an AI feature and decide, with evidence, whether a release is ready.",
+      },
+      {
+        role: "ML / AI Engineer",
+        description:
+          "Needs repeatable evaluation of models, prompts, retrieval and agents, with clear failure analysis instead of a single score.",
+      },
+      {
+        role: "QA / Evaluation Lead",
+        description:
+          "Owns test datasets and human review, and needs coverage, case selection and disagreement between automated and human verdicts surfaced.",
+      },
+      {
+        role: "AI Governance / Risk Owner",
+        description:
+          "Needs release controls, audit trails and documented limitations before an AI system is exposed to customers.",
+      },
+      {
+        role: "Platform Owner / Administrator",
+        description:
+          "Operates the multi-tenant service: customer organizations, limits, feature controls, notifications and audit.",
+      },
+    ],
+    productStrategy:
+      "AIEE treats evaluation as infrastructure, not a dashboard. The product bet is that behaviour contracts, evidence-grounded validation and release governance, applied the same way across domains and model providers, are more valuable than any single metric. Every result carries its evidence and its limitations, and automated verdicts stay reviewable by humans.",
+    workflow: [
+      {
+        title: "Knowledge and behaviour contracts",
+        description:
+          "Domain knowledge is ingested and expected behaviour is written as Golden Behaviour Contracts — explicit, testable statements of what the AI system must and must not do.",
+      },
+      {
+        title: "Synthetic dataset generation",
+        description:
+          "Evaluation cases are generated from the contracts and knowledge base, so coverage follows the behaviour that matters rather than whatever examples were at hand.",
+      },
+      {
+        title: "Intelligent case selection",
+        description:
+          "Cases are selected for coverage and risk, so each evaluation run spends effort where failures are most likely and most costly.",
+      },
+      {
+        title: "Evaluation and independent validation",
+        description:
+          "LLM, RAG and agent outputs are scored with registered metrics, and verdicts are checked by an independent validation step and human review where confidence is low.",
+      },
+      {
+        title: "Failure and knowledge intelligence",
+        description:
+          "Failures are classified and explained, and knowledge coverage gaps behind them are traced back to the source content or behaviour contract.",
+      },
+      {
+        title: "Governed release decision",
+        description:
+          "Results feed release controls: a release proceeds, holds or is blocked on documented evidence, with the limitations of each measurement stated.",
+      },
+    ],
+    aiSystem: [
+      {
+        title: "Evidence-grounded evaluation",
+        description:
+          "Model-based judgments must cite evidence from the case, the retrieved context or the contract; unsupported verdicts are not accepted at face value.",
+      },
+      {
+        title: "Evaluator qualification",
+        description:
+          "Automated evaluators are themselves qualified against blind, attested human review, and stay limited in scope until enough independent reviewers have labelled.",
+      },
+      {
+        title: "Intelligent model routing",
+        description:
+          "Generation and judging requests are routed across models and execution environments, with the backend recorded per attempt so results stay attributable.",
+      },
+      {
+        title: "Model performance and drift monitoring",
+        description:
+          "Model behaviour is tracked over time so quality regressions and drift show up as signals rather than surprises.",
+      },
+      {
+        title: "Human-in-the-loop review",
+        description:
+          "Low-confidence and disputed verdicts are routed to human reviewers, and disagreement between human and automated verdicts is tracked.",
+      },
+      {
+        title: "Agent and MCP evaluation",
+        description:
+          "Agentic systems are evaluated on tool use and multi-step behaviour, including MCP-based tool interfaces.",
+      },
+    ],
+    aiNotUsed:
+      "AI does not make release decisions, approve its own verdicts or administer customers. Release controls, tenant isolation, authorization and platform administration are deterministic and audited, and evaluation metrics that cannot yet be validated are labelled planned or experimental rather than reported.",
+    architectureFraming:
+      "The architecture answers one question a release owner asks: can I trust this AI system's behaviour enough to ship it, and what is that judgment based on? Each stage adds evidence or a control, and the SaaS layer wraps the engine in tenant isolation and least-privilege administration without changing how evaluations are computed.",
+    decisionPipeline: [
+      "Domain knowledge, Golden Behaviour Contracts, model outputs, retrieval traces and agent tool calls",
+      "Synthetic dataset generation, intelligent case selection and metric computation across registered evaluators",
+      "Evidence-grounded model judging, independent evaluator validation and intelligent model routing",
+      "Human review of low-confidence and disputed verdicts, with human–automated disagreement tracked",
+      "Governed release decision: proceed, hold or block, with stated measurement limitations",
+      "Failure, knowledge and business intelligence, plus model performance and drift over time",
+    ],
+    techStack: [
+      {
+        category: "Evaluation engine / API",
+        tools: "Python, FastAPI, Pydantic",
+        relevance: "Runs the evaluation lifecycle — contracts, datasets, selection, metrics and reports — behind a typed API and CLI.",
+      },
+      {
+        category: "Product UI",
+        tools: "Next.js, TypeScript",
+        relevance: "Serves the evaluation console, the marketing site, the customer workspace and the platform administration portal.",
+      },
+      {
+        category: "Data / tenancy",
+        tools: "PostgreSQL with row-level security, SQLite",
+        relevance: "Stores evaluation and SaaS records; PostgreSQL row-level security enforces organization isolation in the SaaS layer.",
+      },
+      {
+        category: "AI / agents",
+        tools: "LLM and RAG evaluation, AI agents, MCP",
+        relevance: "Evaluates model, retrieval and agent behaviour, including tool use through MCP interfaces.",
+      },
+      {
+        category: "Identity / security",
+        tools: "Argon2id, session cookies with CSRF, role-based access control",
+        relevance: "Customer authentication, deny-by-default authorization and separate least-privilege platform roles.",
+      },
+      {
+        category: "Delivery",
+        tools: "Docker, scripted quality and release gates",
+        relevance: "Containerized hosting for the public demo, and local gate scripts that run the test suites before a change is accepted.",
+      },
+    ],
+    decisions: [
+      {
+        decision: "Express expected AI behaviour as Golden Behaviour Contracts before writing any metric.",
+        why: "Metrics without an agreed definition of correct behaviour produce numbers nobody can act on.",
+        tradeoff: "Requires upfront work from domain owners before the first evaluation runs.",
+        impact: "Every score traces back to a behaviour someone explicitly committed to.",
+      },
+      {
+        decision: "Validate the evaluators, not just the AI system under test.",
+        why: "An LLM judge can be confidently wrong; trusting it unchecked moves the risk instead of reducing it.",
+        tradeoff: "Extra validation runs and human review add cost and time to each evaluation.",
+        impact: "Automated verdicts carry a stated level of trust instead of implied certainty.",
+      },
+      {
+        decision: "Label metrics as implemented, planned or experimental, and report only what is implemented.",
+        why: "A platform that measures trust cannot overstate its own coverage.",
+        tradeoff: "The headline metric count is lower than the full registry (99 of 119).",
+        impact: "Customers can see exactly which measurements are production-grade.",
+      },
+      {
+        decision: "Keep release decisions deterministic and governed, with AI as evidence rather than approver.",
+        why: "A release gate has to be explainable and reproducible under audit.",
+        tradeoff: "Less automation at the final step than a fully model-driven pipeline.",
+        impact: "Release decisions are defensible to risk and governance owners.",
+      },
+      {
+        decision: "Block production activation of platform administration until operator sign-in has a second factor.",
+        why: "Operator access spans every customer organization; a single factor is not an acceptable control.",
+        tradeoff: "The locally verified SaaS layer stays out of production for now.",
+        impact: "Security requirements gate commercialization instead of being traded away for speed.",
+      },
+      {
+        decision: "Build the SaaS layer around the engine rather than inside it.",
+        why: "Tenancy and identity should not change how evaluations are computed or qualified.",
+        tradeoff: "A separate identity and tenancy store to maintain alongside the engine.",
+        impact: "Engine behaviour and evaluator qualification stay unchanged as the product becomes multi-tenant.",
+      },
+    ],
+    mvpScope: {
+      included: [
+        "Public demo of the evaluation console: overview, analytics, business intelligence, governance, evaluation, AI and knowledge intelligence",
+        "LLM, RAG and agent evaluation lifecycle with 99 implemented metrics",
+        "Golden Behaviour Contracts, synthetic datasets and intelligent case selection",
+        "Locally verified SaaS foundation: customer identity, organizations, workspaces, roles and audit",
+        "Locally verified platform administration: limits, feature controls, suspension and notifications",
+      ],
+      excluded: [
+        "Production activation of the SaaS layer (blocked until operator sign-in has a second factor)",
+        "Third-party security assessment or certification",
+        "Customer evaluation workloads in the SaaS layer",
+        "Per-tenant cost, token and storage reporting",
+      ],
+    },
+    measurementFocus: [
+      {
+        label: "Evaluator agreement",
+        description: "How closely automated verdicts agree with human review on the same cases.",
+      },
+      {
+        label: "Behaviour coverage",
+        description: "Share of Golden Behaviour Contract clauses exercised by selected evaluation cases.",
+      },
+      {
+        label: "Release decision traceability",
+        description: "Whether every proceed, hold or block decision can be traced to its evidence and stated limitations.",
+      },
+      {
+        label: "Failure detection before release",
+        description: "How many behaviour failures are caught in evaluation rather than reported after release.",
+      },
+    ],
+    riskDistribution: [],
+    productModules: [
+      {
+        name: "Golden Behaviour Contracts",
+        purpose: "Defines expected and forbidden AI behaviour as explicit, testable clauses.",
+        primaryUser: "AI Product Manager",
+        productValue: "Gives every evaluation an agreed definition of correct.",
+        icon: "fileSearch",
+        layer: "Decision Layer",
+      },
+      {
+        name: "Synthetic Dataset Generation",
+        purpose: "Generates evaluation cases from contracts and domain knowledge.",
+        primaryUser: "QA / Evaluation Lead",
+        productValue: "Coverage follows the behaviour that matters.",
+        icon: "listTodo",
+        layer: "Decision Layer",
+      },
+      {
+        name: "Evaluation & Validation",
+        purpose: "Scores LLM, RAG and agent outputs and validates the evaluators themselves.",
+        primaryUser: "ML / AI Engineer",
+        productValue: "Verdicts arrive with evidence and a stated level of trust.",
+        icon: "shieldCheck",
+        layer: "Review Layer",
+      },
+      {
+        name: "Model Routing",
+        purpose: "Routes generation and judging across models and execution environments.",
+        primaryUser: "ML / AI Engineer",
+        productValue: "Results stay attributable to the model and backend that produced them.",
+        icon: "activity",
+        layer: "Operator View",
+      },
+      {
+        name: "Failure & Knowledge Intelligence",
+        purpose: "Classifies failures and traces them to knowledge coverage gaps or contract clauses.",
+        primaryUser: "QA / Evaluation Lead",
+        productValue: "Turns failed cases into specific fixes.",
+        icon: "lightbulb",
+        layer: "Insights Layer",
+      },
+      {
+        name: "Business Intelligence",
+        purpose: "Reports AI usage, cost and value alongside quality for product and business owners.",
+        primaryUser: "AI Product Manager",
+        productValue: "Connects AI quality to cost and product decisions.",
+        icon: "activity",
+        layer: "Insights Layer",
+      },
+      {
+        name: "Governance & Release Controls",
+        purpose: "Applies release gates and records the evidence behind each decision.",
+        primaryUser: "AI Governance / Risk Owner",
+        productValue: "Makes AI releases defensible under review.",
+        icon: "userCheck",
+        layer: "Review Layer",
+      },
+      {
+        name: "Customer Workspace & Platform Administration",
+        purpose: "Multi-tenant identity, organizations, roles, limits and audit for the SaaS product.",
+        primaryUser: "Platform Owner / Administrator",
+        productValue: "The foundation for offering AIEE as a service.",
+        icon: "scrollText",
+        layer: "Operator View",
+      },
+    ],
+    roadmap: [
+      {
+        version: "V1",
+        title: "Evaluation engine and public demo",
+        items: [
+          "LLM, RAG and agent evaluation lifecycle",
+          "Golden Behaviour Contracts and synthetic datasets",
+          "Public demo of the evaluation console",
+        ],
+      },
+      {
+        version: "V2",
+        title: "SaaS foundation (verified locally)",
+        items: [
+          "Customer identity, organizations and workspaces",
+          "Role-based authorization and tenant isolation",
+          "Platform administration portal",
+        ],
+      },
+      {
+        version: "V3",
+        title: "Commercial release",
+        items: [
+          "Second factor for operator sign-in before production activation",
+          "Independent security assessment and evaluator qualification",
+          "Customer evaluation workloads on the SaaS layer",
+        ],
+      },
+    ],
+    productTakeaway: {
+      judgment:
+        "Framed AI evaluation as infrastructure with explicit behaviour contracts and validated evaluators, rather than another scoring dashboard.",
+      tradeoff:
+        "Chose to report only implemented metrics and to keep the SaaS layer out of production until operator sign-in has a second factor, accepting a slower path to market for claims that hold up.",
+      businessRelevance:
+        "Gives teams shipping LLM, RAG and agent features an evidence-backed way to decide whether a release is safe, and a governance record to show for it.",
+      complexity:
+        "Required one domain-independent evaluation model that works across LLMs, retrieval and agents, plus a multi-tenant SaaS layer that leaves engine behaviour unchanged.",
+    },
+  },
+
+  // ---------------------------------------------------------------------
   // 1. SignalOps AI
   // ---------------------------------------------------------------------
   {
@@ -1712,6 +2099,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export const domainFilters: { value: Project["domainFilter"]; label: string }[] = [
+  { value: "ai-infrastructure", label: "AI infrastructure / evaluation" },
   { value: "adtech-campaign-ops", label: "AdTech / campaign ops" },
   { value: "energy-hems", label: "Energy / HEMS" },
   { value: "energy-regulation", label: "Energy / regulation" },

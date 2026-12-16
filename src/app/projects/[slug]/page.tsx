@@ -23,6 +23,7 @@ import { ProductModules } from "@/components/product-modules";
 import { RoadmapTimeline } from "@/components/roadmap-timeline";
 import { ProductLeadershipTakeaway } from "@/components/product-leadership-takeaway";
 import { CTASection } from "@/components/cta-section";
+import { accentText, accentBg } from "@/lib/accent";
 
 const AI_ICONS = [Sparkles, ShieldCheck, Gauge, UserCheck, FileSearch, GitBranch];
 
@@ -53,6 +54,9 @@ export async function generateMetadata({
     openGraph: {
       title: openGraphTitle,
       description,
+      ...(project.ogImage && {
+        images: [{ url: project.ogImage, width: 1200, height: 630, alt: project.title }],
+      }),
     },
   };
 }
@@ -69,6 +73,52 @@ export default async function CaseStudyPage({
   return (
     <>
       <CaseStudyHero project={project} />
+
+      {/* Verified engineering evidence (only for projects with documented results) */}
+      {project.verifiedEvidence && (
+        <section id="verified-evidence" className="scroll-mt-24 border-b border-white/10 bg-navy-deep">
+          <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+            <SectionHeader
+              eyebrow="Verified engineering evidence"
+              title="What has been verified"
+              description={project.verifiedEvidence.note}
+            />
+            <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {project.verifiedEvidence.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-xl border border-white/10 bg-slate-section/60 p-5"
+                >
+                  <dt className="sr-only">{metric.label}</dt>
+                  <dd className={`text-2xl font-semibold tracking-tight tabular-nums ${accentText[project.accent]}`}>
+                    {metric.value}
+                  </dd>
+                  <dd className="mt-1.5 text-sm leading-snug text-slate-400">
+                    {metric.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {/* My role (only for projects that list a personal contribution) */}
+      {project.contribution && (
+        <section id="my-role" className="scroll-mt-24 border-b border-white/10 bg-navy">
+          <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+            <SectionHeader eyebrow="My role" title="AI & Technical Product Manager and AI Builder" />
+            <ul className="mt-8 space-y-3">
+              {project.contribution.map((item) => (
+                <li key={item} className="flex gap-3 text-base leading-relaxed text-slate-300">
+                  <span className={`mt-2.5 size-1.5 shrink-0 rounded-full ${accentBg[project.accent]}`} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Strategic context */}
       <section id="strategic-context" className="scroll-mt-24 border-b border-white/10 bg-navy">
@@ -327,9 +377,11 @@ export default async function CaseStudyPage({
               <MeasurementFocusCard key={item.label} item={item} index={i} />
             ))}
           </div>
-          <div className="mt-6 max-w-xl">
-            <RiskDonutChart slices={project.riskDistribution} />
-          </div>
+          {project.riskDistribution.length > 0 && (
+            <div className="mt-6 max-w-xl">
+              <RiskDonutChart slices={project.riskDistribution} />
+            </div>
+          )}
         </div>
       </section>
 

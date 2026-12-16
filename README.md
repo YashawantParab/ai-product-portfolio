@@ -54,9 +54,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Updating project / case study content
 
-All copy for the five case studies (SignalOps AI, Qcells HEMS, VPP & Smart
-Meter Gateway Platform, Regulatory Impact Agent, HomeNet Assurance MVP,
-StreamOS Control Plane) lives in a single file:
+All copy for the case studies (AI Evaluation Engine — AIEE, SignalOps AI,
+Qcells HEMS, VPP & Smart Meter Gateway Platform, Regulatory Impact Agent,
+HomeNet Assurance MVP, StreamOS Control Plane) lives in a single file:
 
 ```
 src/data/projects.ts
@@ -83,6 +83,13 @@ duplicate-route conflict at build time. Its `Project` object in
 `src/data/projects.ts` still exists and is used for the homepage/projects-page
 cards, the hero, and a few shared sections (workflow, decisions, roadmap,
 measurement focus, tech stack).
+
+The AIEE entry additionally uses optional fields (`logo`, `liveLabel`,
+`availabilityNote`, `verifiedEvidence`, `contribution`, `ogImage`). Its
+`verifiedEvidence` figures are observed automated-verification results taken
+from the AIEE repository's own reports, not AI accuracy or business results;
+re-verify them against those reports before changing them. Projects with an
+empty `riskDistribution` skip the illustrative risk chart.
 
 The **Measurement focus** section on each case study is a qualitative
 framework describing what the system's output would be measured against

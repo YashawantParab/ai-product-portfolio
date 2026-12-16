@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
 import type { Project } from "@/types/project";
@@ -47,6 +48,16 @@ export function FeaturedProjectCard({
             </span>
           </div>
 
+          {project.logo && (
+            <Image
+              src={project.logo.src}
+              alt={project.logo.alt}
+              width={project.logo.width}
+              height={project.logo.height}
+              className="mt-5 h-7 w-auto sm:h-8"
+            />
+          )}
+
           <h3 className="mt-4 text-xl font-semibold tracking-tight text-white sm:text-3xl">
             {project.title}
           </h3>
@@ -73,7 +84,7 @@ export function FeaturedProjectCard({
                 className="pointer-events-auto relative z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white"
               >
                 <ExternalLink className="size-3.5" />
-                View Live Project
+                {project.liveLabel ?? "View Live Project"}
               </a>
             )}
             {project.githubUrl && (
@@ -91,19 +102,47 @@ export function FeaturedProjectCard({
         </div>
 
         <div className="pointer-events-none relative border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Measurement focus
-          </p>
-          <ul className="mt-3 space-y-2.5">
-            {project.measurementFocus.slice(0, 4).map((item) => (
-              <li key={item.label} className="flex items-baseline gap-2 text-sm">
-                <span
-                  className={`mt-1.5 size-1 shrink-0 rounded-full ${accentBg[project.accent]}`}
-                />
-                <span className="text-slate-200">{item.label}</span>
-              </li>
-            ))}
-          </ul>
+          {project.verifiedEvidence ? (
+            <>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                Verified engineering evidence
+              </p>
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
+                {project.verifiedEvidence.metrics.slice(0, 4).map((metric) => (
+                  <div key={metric.label}>
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd className={`text-xl font-semibold tracking-tight tabular-nums ${accentText[project.accent]}`}>
+                      {metric.value}
+                    </dd>
+                    <dd className="mt-0.5 text-xs leading-snug text-slate-400">
+                      {metric.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {project.availabilityNote && (
+                <p className="mt-4 text-xs leading-relaxed text-slate-400">
+                  {project.availabilityNote}
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                Measurement focus
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {project.measurementFocus.slice(0, 4).map((item) => (
+                  <li key={item.label} className="flex items-baseline gap-2 text-sm">
+                    <span
+                      className={`mt-1.5 size-1 shrink-0 rounded-full ${accentBg[project.accent]}`}
+                    />
+                    <span className="text-slate-200">{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
       <div

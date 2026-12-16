@@ -3,7 +3,8 @@ export type DomainFilter =
   | "energy-hems"
   | "energy-regulation"
   | "telecom-connectivity"
-  | "ott-platform";
+  | "ott-platform"
+  | "ai-infrastructure";
 
 export interface Persona {
   role: string;
@@ -80,6 +81,30 @@ export interface McpArchitectureLayer {
   description: string;
 }
 
+export interface ProjectLogo {
+  /** Path under /public. */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface EvidenceMetric {
+  value: string;
+  label: string;
+}
+
+/**
+ * Verified engineering evidence: observed automated-verification results taken
+ * from the project's own reports. Not AI accuracy, adoption or revenue figures.
+ */
+export interface VerifiedEvidence {
+  /** The first four are shown on project cards; all are shown on the case study. */
+  metrics: EvidenceMetric[];
+  /** Scope statement shown next to the metrics. */
+  note: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -94,6 +119,18 @@ export interface Project {
   githubUrl?: string;
   /** Link to a real, live deployed project or demo, if one exists. Never a placeholder or invented URL. */
   liveUrl?: string;
+  /** Label for the liveUrl button. Defaults to "View Live Project". */
+  liveLabel?: string;
+  /** Product logo shown on the featured card and case study hero. */
+  logo?: ProjectLogo;
+  /** Social sharing image for the case study page (absolute URL on the live domain). */
+  ogImage?: string;
+  /** Short availability statement, e.g. what is public versus verified locally. */
+  availabilityNote?: string;
+  /** Observed verification results. Only for projects with documented evidence. */
+  verifiedEvidence?: VerifiedEvidence;
+  /** Personal contribution, shown as a "My role" section on the case study. */
+  contribution?: string[];
   /** Overrides for the auto-generated <title> / meta description on the case study page. */
   metaTitle?: string;
   metaDescription?: string;
